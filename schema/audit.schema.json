@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Precision audit result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stage", "seed", "verdicts", "unreachable", "declined_only_findings", "assessment"],
+  "properties": {
+    "stage": {
+      "type": "string",
+      "enum": ["gate-2", "summary"],
+      "description": "Which audit point this is. gate-2 tests the collectors, summary tests the conclusion"
+    },
+    "seed": {
+      "type": "string",
+      "description": "Copied verbatim from audit_sample.py so the draw can be reproduced"
+    },
+    "verdicts": {
+      "type": "array",
+      "description": "One per sampled record you were able to open. Never invent a verdict for a record you could not reach",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "verdict", "reasoning"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^EV-\\d+$" },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "paraphrase_drift",
+              "out_of_context",
+              "contradicts",
+              "wrong_target",
+              "moved_since_retrieval"
+            ]
+          },
+          "reasoning": {
+            "type": "string",
+            "description": "What the source actually says, in your words, and how it differs from the record if it does"
+          },
+          "quote": {
+            "type": "string",
+            "description": "The line in the source that decides it. Roles only — never a personal name or email"
+          }
+        }
+      }
+    },
+    "unreachable": {
+      "type": "array",
+      "description": "Sampled records you could not open, with why. These are NOT failures and NOT passes",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "reason"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^EV-\\d+$" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "declined_only_findings": {
+      "type": "array",
+      "description": "Summary stage only. Declined-only records that bear against the recommendation. Empty is a valid and common answer",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "bears_on", "finding"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^EV-\\d+$" },
+          "bears_on": {
+            "type": "string",
+            "description": "Which part of the recommendation it undercuts"
+          },
+          "finding": { "type": "string" }
+        }
+      }
+    },
+    "scan_incomplete": {
+      "type": "integer",
+      "description": "Declined-only records not read because of --scan-cap. Report it; never present a truncated scan as complete"
+    },
+    "assessment": {
+      "type": "string",
+      "description": "Two or three sentences: the pass fraction, whether failures cluster in one source, and what that means for the ledger"
+    }
+  }
+}

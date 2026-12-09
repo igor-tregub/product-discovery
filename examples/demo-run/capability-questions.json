@@ -1,0 +1,6 @@
+[
+  {"question": "Can a pre-order line hold a remaining-allocation quantity, reusing the at-once stock field, without order confirmation treating it as stock on hand?", "would_change": "SOL-1 under OPP-1, SOL-3 under OPP-2 and SOL-4 under OPP-3: all three need a quantity on the pre-order line."},
+  {"question": "Which ERPs do brands with allocation caps run, and does each expose remaining-to-sell per style and size through an API?", "would_change": "SOL-5 under OPP-3."},
+  {"question": "How many units do off-platform agent orders move per window, and how late do they reach Tallyloom?", "would_change": "SOL-1 under OPP-1 and SOL-3 under OPP-2: a band or cap is wrong by that much between uploads."},
+  {"question": "Will retailers consent to sharing till sell-through, and through which point-of-sale systems?", "would_change": "SOL-7 under OPP-5."}
+]

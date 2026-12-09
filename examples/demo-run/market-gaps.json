@@ -1,0 +1,7 @@
+{
+  "gaps": [
+    {"id": "GAP-1", "statement": "Ordervane shows retailers an availability band (Available, Limited, Final units) on pre-order lines; Tallyloom shows nothing.", "evidence": ["EV-33", "EV-34"], "opportunity": "OPP-1"},
+    {"id": "GAP-2", "statement": "Stocklark syncs remaining allocation from two ERPs on its Enterprise plan; Tallyloom has no way to receive allocation at all.", "evidence": ["EV-35", "EV-36"], "opportunity": "OPP-3"},
+    {"id": "GAP-3", "statement": "Linenkite notifies buyers when cancelled pre-order units return to the pool; Tallyloom has no such alert.", "evidence": ["EV-37"], "declined_reason": "One vendor blog post, and no retailer or brand in the calls, tickets or interviews asked for it. It needs allocation data Tallyloom does not hold yet, so it waits on OPP-3; revisit after that ships."}
+  ]
+}

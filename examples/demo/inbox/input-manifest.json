@@ -1,0 +1,54 @@
+{
+  "files": [
+    {
+      "filename": "calls.csv",
+      "step": "feedback",
+      "what_it_is": "call snippet export from the call tool, brand and retailer calls, Sep-Nov 2026",
+      "date": "2026-11-18",
+      "placed": "2026-12-09",
+      "source": "local",
+      "url": null,
+      "account": null
+    },
+    {
+      "filename": "interview-fernhollow-2026-10-07.md",
+      "step": "feedback",
+      "what_it_is": "PM interview notes, Fernhollow Knitwear wholesale operations lead, 2026-10-07",
+      "date": "2026-10-07",
+      "placed": "2026-12-09",
+      "source": "local",
+      "url": null,
+      "account": "Fernhollow Knitwear"
+    },
+    {
+      "filename": "interview-halden-2026-10-21.md",
+      "step": "feedback",
+      "what_it_is": "PM interview notes, Halden Goods owner, 2026-10-21",
+      "date": "2026-10-21",
+      "placed": "2026-12-09",
+      "source": "local",
+      "url": null,
+      "account": "Halden Goods"
+    },
+    {
+      "filename": "market-notes.md",
+      "step": "market_research",
+      "what_it_is": "PM's competitor notes with source links, compiled 2026-11-24",
+      "date": "2026-11-24",
+      "placed": "2026-12-09",
+      "source": "local",
+      "url": null,
+      "account": null
+    },
+    {
+      "filename": "tickets.csv",
+      "step": "feedback",
+      "what_it_is": "support desk ticket export, Aug-Nov 2026",
+      "date": "2026-11-25",
+      "placed": "2026-12-09",
+      "source": "local",
+      "url": null,
+      "account": null
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["files"],
+  "properties": {
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["filename", "step", "what_it_is", "date", "placed"],
+        "properties": {
+          "filename": {"type": "string", "minLength": 1},
+          "step": {"enum": ["feedback", "market_research", "solutioning"]},
+          "what_it_is": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the file IS, never what it says. 'Call transcript, Acme, 2026-05-14'. Never 'shows customers want X'."
+          },
+          "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                   "description": "When the material was created — the meeting, the survey, the report. Never the day it was placed."},
+          "placed": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                     "description": "When the PM put the file in the folder. Becomes export_date."},
+          "source": {"enum": ["jira", "confluence", "gdrive", "productboard", "gong",
+                              "hubspot", "web", "local"]},
+          "url": {"type": ["string", "null"], "pattern": "^https?://",
+                  "description": "The online original, if one exists. Null makes every record from this file unverifiable."},
+          "account": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

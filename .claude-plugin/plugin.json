@@ -1,0 +1,11 @@
+{
+  "name": "product-discovery",
+  "version": "0.1.0",
+  "description": "Evidence-led product discovery: from a brief and your feedback sources to an opportunity tree, solutions, a critique and a summary.",
+  "license": "MIT",
+  "author": {
+    "name": "Igor Tregub"
+  },
+  "repository": "https://github.com/igor-tregub/product-discovery",
+  "homepage": "https://github.com/igor-tregub/product-discovery"
+}

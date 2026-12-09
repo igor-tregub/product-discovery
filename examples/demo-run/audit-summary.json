@@ -1,0 +1,19 @@
+{
+  "stage": "summary",
+  "seed": "demo-run:summary",
+  "verdicts": [],
+  "unreachable": [
+    {"id": "EV-2", "reason": "access_mode file; call recording in the call tool, no connector."},
+    {"id": "EV-16", "reason": "access_mode file; call recording in the call tool, no connector."},
+    {"id": "EV-35", "reason": "access_mode file; the url is a competitor release page that the run did not fetch (live web research was scoped out at Gate 1)."},
+    {"id": "EV-22", "reason": "No online original: PM interview notes, not retained after the run. Nobody can re-open it."},
+    {"id": "EV-27", "reason": "No online original: PM interview notes, not retained after the run. Nobody can re-open it."}
+  ],
+  "declined_only_findings": [
+    {"id": "EV-30", "bears_on": "SOL-1", "finding": "A retailer says one band that reads 'plenty' followed by a cut ends his trust in it. It is cited only through OPP-2, the runner-up, yet it is the failure mode of the shortlisted bands."},
+    {"id": "EV-15", "bears_on": "OUT-1 counter-metric", "finding": "A brand expects a cap at checkout to remove half its cut lines. The shortlist shows bands but still accepts reorders past allocation, so the short-confirm counter-metric may not move."},
+    {"id": "EV-9", "bears_on": "OUT-1", "finding": "A retailer decides reorders on three to four weeks of till data. If that is the binding constraint, visibility raises the reorder rate less than the target assumes."}
+  ],
+  "scan_incomplete": 0,
+  "assessment": "0 of 5 sampled records could be opened: 3 are file-mode records whose originals sit in systems with no connector, and 2 have no online original at all. There is no pass rate. Of 19 declined-only records, 3 bear against the recommendation and are carried into the critique and the summary."
+}

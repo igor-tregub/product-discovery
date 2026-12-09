@@ -1,0 +1,336 @@
+{
+  "records": [
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4801",
+      "date": "2026-08-20",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Brightwater Mercantile",
+      "source_ref": "row 2: T-4801",
+      "speaker_role": "retailer buyer",
+      "voice": "customer",
+      "excerpt": "Before I add 12 more of the cardigan in oat, can someone confirm the brand still has them? I don't want another cut line.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "availability",
+        "reorder"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4807",
+      "date": "2026-08-27",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Halden Goods",
+      "source_ref": "row 3: T-4807",
+      "speaker_role": "retailer store owner",
+      "voice": "customer",
+      "excerpt": "My reorder for 18 units was confirmed at 6. I had already moved stock around for the full 18.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4812",
+      "date": "2026-09-03",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Fernhollow Knitwear",
+      "source_ref": "row 4: T-4812",
+      "speaker_role": "brand wholesale operations lead",
+      "voice": "customer",
+      "excerpt": "Is there a way to cap how many of a style retailers can order during pre-order? I can't find a field for it.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "allocation",
+        "catalogue"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4819",
+      "date": "2026-09-12",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Northgate Wardrobe",
+      "source_ref": "row 6: T-4819",
+      "speaker_role": "retailer head buyer",
+      "voice": "customer",
+      "excerpt": "The product page let me reorder the jacket. Two days later the brand cancelled the line as sold out. Why does it show as available?",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "availability",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4823",
+      "date": "2026-09-17",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Northgate Wardrobe",
+      "source_ref": "row 7: T-4823",
+      "speaker_role": "Tallyloom support agent (internal note)",
+      "voice": "internal",
+      "excerpt": "Third short-confirm complaint this week. Pre-order lines have no quantity, so the platform accepts any reorder. Escalating to product.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "short-confirm",
+        "internal-note"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4830",
+      "date": "2026-09-24",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Odile Studio",
+      "source_ref": "row 8: T-4830",
+      "speaker_role": "brand founder",
+      "voice": "customer",
+      "excerpt": "We get five or six is-it-still-available messages a day in the last month of the window. Can Tallyloom show something?",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4838",
+      "date": "2026-10-06",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "The Ashby Closet",
+      "source_ref": "row 10: T-4838",
+      "speaker_role": "retailer store owner",
+      "voice": "customer",
+      "excerpt": "I meant to reorder the linen shirts and the window shut. Is there any way to add them now?",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "window-close"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4842",
+      "date": "2026-10-09",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Saltmarsh Linen",
+      "source_ref": "row 11: T-4842",
+      "speaker_role": "brand operations manager",
+      "voice": "customer",
+      "excerpt": "Can I upload a spreadsheet with remaining units per style and size? Editing each product is not realistic.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "allocation",
+        "csv"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4846",
+      "date": "2026-10-14",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Brightwater Mercantile",
+      "source_ref": "row 12: T-4846",
+      "speaker_role": "retailer buyer",
+      "voice": "customer",
+      "excerpt": "Reorder confirmed at zero units. I only found out when the shipment notice came.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4851",
+      "date": "2026-10-20",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Kestrelwick Denim",
+      "source_ref": "row 13: T-4851",
+      "speaker_role": "brand wholesale manager",
+      "voice": "customer",
+      "excerpt": "Our ERP holds available-to-sell for pre-order styles. Is there an API endpoint to push it into Tallyloom?",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "allocation",
+        "api"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4860",
+      "date": "2026-10-29",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Halden Goods",
+      "source_ref": "row 15: T-4860",
+      "speaker_role": "retailer store owner",
+      "voice": "customer",
+      "excerpt": "Where do I see when Fernhollow's window closes? It isn't on the line sheet.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "window-close"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4864",
+      "date": "2026-11-03",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": null,
+      "source_ref": "row 16: T-4864",
+      "speaker_role": "Tallyloom support agent (internal note)",
+      "voice": "internal",
+      "excerpt": "Macro availability-check used 212 times in October, up from 64 in August. Most are retailers asking whether a pre-order style can still be reordered.",
+      "kind": "metric",
+      "tags": [
+        "internal",
+        "availability",
+        "internal-note"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4869",
+      "date": "2026-11-06",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Juniper Row Apparel",
+      "source_ref": "row 17: T-4869",
+      "speaker_role": "brand wholesale coordinator",
+      "voice": "customer",
+      "excerpt": "Could pre-order lines show something like few left that we switch on? We do not want to publish quantities.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "availability",
+        "bands"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4873",
+      "date": "2026-11-12",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Northgate Wardrobe",
+      "source_ref": "row 18: T-4873",
+      "speaker_role": "retailer head buyer",
+      "voice": "customer",
+      "excerpt": "Please cancel the attached 9 lines from our first pre-order. We doubled up in case reorders got cut.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "cancellation"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4880",
+      "date": "2026-11-20",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "The Ashby Closet",
+      "source_ref": "row 20: T-4880",
+      "speaker_role": "retailer store owner",
+      "voice": "customer",
+      "excerpt": "Could you email a reminder a few days before a window closes? I'd happily reorder if I remembered.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "window-close"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "tickets.csv",
+      "url": "https://support.tallyloom.example.com/tickets/T-4886",
+      "date": "2026-11-25",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-08-20 to 2026-11-25",
+      "account": "Odile Studio",
+      "source_ref": "row 21: T-4886",
+      "speaker_role": "brand founder",
+      "voice": "customer",
+      "excerpt": "We added LIMITED to product names by hand so retailers would reorder sooner. It worked but it breaks our exports.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "bands",
+        "workaround"
+      ]
+    }
+  ],
+  "inference": [],
+  "sources_failed": [],
+  "coverage_note": "tickets.csv held 20 tickets. All 20 read in full. 16 became records. Skipped as out of scope: T-4815 (delivery address), T-4834 (payment terms), T-4855 (login), T-4877 (invoice copy). Two rows are support agents' internal notes and are filed as internal; T-4864 is a macro count and is filed as a metric. No adapter exists for the support desk; ran on local.md defaults. Absence: no ticket asks for exact unit counts; the two brand tickets that ask for visibility ask for bands or bulk upload."
+}

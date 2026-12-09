@@ -1,0 +1,394 @@
+{
+  "records": [
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2041?t=312",
+      "date": "2026-09-08",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Halden Goods",
+      "source_ref": "row 2: c-2041 at 312s",
+      "speaker_role": "store owner and buyer",
+      "voice": "customer",
+      "excerpt": "I reorder on gut feel. If I could see a style was nearly gone I would put the reorder in that week, not wait for the rep to come back to me.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2041?t=655",
+      "date": "2026-09-08",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Halden Goods",
+      "source_ref": "row 3: c-2041 at 655s",
+      "speaker_role": "Tallyloom customer success manager",
+      "voice": "internal",
+      "excerpt": "Halden reordered on 3 of their 41 lines last window, which is low for a store their size.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2047?t=140",
+      "date": "2026-09-15",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Fernhollow Knitwear",
+      "source_ref": "row 4: c-2047 at 140s",
+      "speaker_role": "wholesale operations lead",
+      "voice": "customer",
+      "excerpt": "Our caps per style live in a shared spreadsheet that two of us update. Nobody updates Tallyloom because there is nowhere in Tallyloom to put them.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2047?t=488",
+      "date": "2026-09-15",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Fernhollow Knitwear",
+      "source_ref": "row 5: c-2047 at 488s",
+      "speaker_role": "wholesale operations lead",
+      "voice": "customer",
+      "excerpt": "When a retailer reorders a style we have already sold out of, I cut the line and write an apology. In October that was most of my Mondays.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2052?t=95",
+      "date": "2026-09-22",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Pell & Quill",
+      "source_ref": "row 6: c-2052 at 95s",
+      "speaker_role": "buyer",
+      "voice": "customer",
+      "excerpt": "I message the rep on every reorder to ask if it is still there. Half the time the answer comes after I have already planned the rail.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2058?t=233",
+      "date": "2026-09-29",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Odile Studio",
+      "source_ref": "row 8: c-2058 at 233s",
+      "speaker_role": "founder and head of sales",
+      "voice": "customer",
+      "excerpt": "I do not want a retailer seeing that we made 140 of a coat. A word like limited I could live with.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2058?t=601",
+      "date": "2026-09-29",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Odile Studio",
+      "source_ref": "row 9: c-2058 at 601s",
+      "speaker_role": "founder and head of sales",
+      "voice": "customer",
+      "excerpt": "We make a few more of our bestsellers on purpose so reorders can land. The problem is nobody knows that buffer exists.",
+      "kind": "verbatim",
+      "tags": [
+        "brand"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2063?t=188",
+      "date": "2026-10-06",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Northgate Wardrobe",
+      "source_ref": "row 10: c-2063 at 188s",
+      "speaker_role": "head buyer (three stores)",
+      "voice": "customer",
+      "excerpt": "We place a bigger first pre-order than we need, because we assume reorders will be cut. Then we cancel in November.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "short-confirm",
+        "hedging"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2063?t=410",
+      "date": "2026-10-06",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Northgate Wardrobe",
+      "source_ref": "row 11: c-2063 at 410s",
+      "speaker_role": "head buyer (three stores)",
+      "voice": "customer",
+      "excerpt": "I only know what is selling after three or four weeks of till data, by which time the window is nearly shut.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "sell-through"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2063?t=902",
+      "date": "2026-10-06",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Northgate Wardrobe",
+      "source_ref": "row 12: c-2063 at 902s",
+      "speaker_role": "Tallyloom customer success manager",
+      "voice": "internal",
+      "excerpt": "Northgate cancelled 22 pre-order lines last November, most of them first-order lines they had doubled up.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "hedging"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2070?t=77",
+      "date": "2026-10-13",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Kestrelwick Denim",
+      "source_ref": "row 13: c-2070 at 77s",
+      "speaker_role": "wholesale manager",
+      "voice": "customer",
+      "excerpt": "Our ERP knows exactly what is left to sell. If Tallyloom could read it we would never touch a spreadsheet.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "availability",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2070?t=350",
+      "date": "2026-10-13",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Kestrelwick Denim",
+      "source_ref": "row 14: c-2070 at 350s",
+      "speaker_role": "wholesale manager",
+      "voice": "customer",
+      "excerpt": "We tried typing quantities into the product editor last season and gave up after a week. Forty styles, eight sizes each.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2076?t=260",
+      "date": "2026-10-20",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "The Ashby Closet",
+      "source_ref": "row 15: c-2076 at 260s",
+      "speaker_role": "store owner",
+      "voice": "customer",
+      "excerpt": "The window closed on a Friday and I found out on the Monday. Nothing told me.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "availability",
+        "window-close"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2081?t=134",
+      "date": "2026-10-27",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Saltmarsh Linen",
+      "source_ref": "row 17: c-2081 at 134s",
+      "speaker_role": "operations manager",
+      "voice": "customer",
+      "excerpt": "Every Monday I send my top ten retailers an email listing what is running low. It works, but only for ten of them.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2081?t=502",
+      "date": "2026-10-27",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Saltmarsh Linen",
+      "source_ref": "row 18: c-2081 at 502s",
+      "speaker_role": "operations manager",
+      "voice": "customer",
+      "excerpt": "If the reorder screen stopped people ordering past what we have, half my cut lines would disappear.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2088?t=219",
+      "date": "2026-11-10",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Merrow Lane",
+      "source_ref": "row 19: c-2088 at 219s",
+      "speaker_role": "buyer",
+      "voice": "customer",
+      "excerpt": "If I saw last units I would order that day. If I saw nothing I would assume it is fine and get cut.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "availability",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2088?t=744",
+      "date": "2026-11-10",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Merrow Lane",
+      "source_ref": "row 20: c-2088 at 744s",
+      "speaker_role": "Tallyloom customer success manager",
+      "voice": "internal",
+      "excerpt": "Brands asked for bands rather than numbers in four of the six allocation calls I ran this quarter.",
+      "kind": "verbatim",
+      "tags": [
+        "retailer",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2093?t=168",
+      "date": "2026-11-18",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Juniper Row Apparel",
+      "source_ref": "row 21: c-2093 at 168s",
+      "speaker_role": "wholesale coordinator",
+      "voice": "customer",
+      "excerpt": "We would update a CSV once a week, maybe twice in the last fortnight of a window. Daily is not happening.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "calls.csv",
+      "url": "https://calls.tallyloom.example.com/c-2093?t=455",
+      "date": "2026-11-18",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": "unknown: the export carries no filter header; it spans 2026-09-08 to 2026-11-18",
+      "account": "Juniper Row Apparel",
+      "source_ref": "row 22: c-2093 at 455s",
+      "speaker_role": "wholesale coordinator",
+      "voice": "customer",
+      "excerpt": "Our agent in Paris takes orders off-platform too, so whatever Tallyloom shows would be wrong by a few units.",
+      "kind": "verbatim",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    }
+  ],
+  "inference": [
+    {
+      "claim": "Brands refuse exact counts because counts expose production volume, not because they fear retailer panic.",
+      "basis": "Two brand speakers object to numbers in volume terms (calls.csv row 8, Odile Studio; the Fernhollow interview notes say the same); no brand mentions panic. Two voices is thin."
+    }
+  ],
+  "sources_failed": [],
+  "coverage_note": "calls.csv held 21 rows (one quoted snippet each, 10 calls). All 21 read in full; no triage script needed at this size. 19 became records. Skipped as out of scope: row 7 (payment terms on the reorder screen) and row 16 (VAT on the invoice PDF). Searched from the outcome first, then the brief's terms. No adapter exists for the call tool; ran on local.md defaults. speaker_side decided voice per row: three Tallyloom customer success lines are internal."
+}

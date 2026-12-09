@@ -1,0 +1,13 @@
+{
+  "name": "product-discovery",
+  "owner": {
+    "name": "Igor Tregub"
+  },
+  "plugins": [
+    {
+      "name": "product-discovery",
+      "source": "./",
+      "description": "Evidence-led product discovery: from a brief and your feedback sources to an opportunity tree, solutions, a critique and a summary."
+    }
+  ]
+}

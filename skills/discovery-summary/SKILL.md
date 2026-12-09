@@ -1,0 +1,138 @@
+---
+name: discovery-summary
+description: Write the final Product Discovery summary — a generated outcome, tree and shortlist, then the argument for the selection, the top three alternatives, the risks, and the tasks that validate and mitigate them. Use when discovery-run reaches the summary phase of a discovery run.
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/*")
+---
+
+# Discovery Summary
+
+**Before writing, read [writing-style.md](../discovery-run/references/writing-style.md).**
+
+Write `$RUN/summary.md`. This document gets quoted in a prioritisation meeting, so every claim
+must survive someone clicking its citation.
+
+## Precondition
+
+Before writing, run the integrity checklist in
+`discovery-run/references/merge-and-check.md`. If any check fails, **report the failures and
+stop.** A summary built on an invalid tree is worse than no summary.
+
+The summary-stage precision audit must also have run. If it has not, stop and say so — the
+checklist proves every citation *resolves*, which is not the same as the source saying what the
+record claims, and this document exists to be quoted with its citations clicked.
+
+`render_summary.py <slug> --check` must exit 0 before the summary is considered done. It catches
+a generated section edited by hand and an over-budget argument, and it is the only mechanical
+check on this document.
+
+## The frame is generated; you write between the blocks
+
+Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_summary.py" <slug>` before you write a word. It lays
+out the whole document — both part headings, every generated section, and the empty headings you
+fill in. Run it again whenever `ost.json` changes: it replaces the generated regions in place and
+leaves everything else exactly as it found it.
+
+**Write below each generated block, outside the sentinels. Never inside one.** Everything between
+a `<!-- generated:x -->` and its `<!-- /generated:x -->` is rewritten from `ost.json` at the next
+render, so a paragraph typed inside a block is destroyed — and until it is destroyed it is
+invisible: the word count ignores it, and so does every check that reads what you wrote. Sections
+5, 6 and 7 are question sheets, not forms. Each block states what the tree already knows and lists
+what is owed; the answers go **underneath** it.
+
+If the script refuses instead of writing, it names the cause, and neither cause is repaired by
+running it again:
+
+- `SUMMARY_PREDATES_FRAME` — `summary.md` was written against an older frame and has no region
+  where this one puts sections 5 to 7. Move the file aside, run the script to write a fresh frame,
+  and move your argument into the new sections yourself. Appending the missing regions would land
+  those sections after the appendices, below the headings they replace, and the document would
+  pass `--check` while reading out of order.
+- `SUMMARY_UNPARSEABLE` — a sentinel comment is opened and never closed, which hides everything
+  after it from both the drift check and the word count. Repair the comment.
+
+## Structure
+
+The document has two parts, and the boundary is about content, not about flattering an audience.
+Part 1 carries the argument. Part 2 says how the conclusion was reached.
+
+### Part 1 — For everyone
+
+1. **Outcome** — generated.
+2. **The tree** — generated: the diagram and a disposition table for every opportunity.
+3. **Selected opportunities and solutions** — generated from `disposition: "shortlisted"`.
+4. **Why this, and not the others.** The argument, with evidence ids inline. Name the two or
+   three records doing the real work. State the objections that survived the challenge, in words
+   a reader outside the run would follow: name what was challenged and what the answer was, not
+   the mechanism that produced it. Say how much of the evidence came from where, and say it even
+   when the answer is reassuring.
+5. **Top three alternative solutions.** A generated block per solution, each naming the
+   opportunity it sits under; your paragraph beneath each. Each needs the specific reason it lost,
+   measured against the same outcome — evidence weight, feasibility, or effort. The block lists
+   the first three sketched solutions in tree order because the tree holds no ranking. The ranking
+   is your argument: if those are not the three worth answering, say which are and why, and make
+   it attackable.
+6. **Risks.** A generated row per pursued solution per category — delivery, commercial, platform;
+   your paragraph under each. Say what could go wrong, why it is plausible in *this* run rather
+   than in general, and what it would cost. The surviving objections that bear on delivery belong
+   here, in the same ordinary words.
+7. **Tasks to validate and mitigate.** A generated block per assumption, riskiest first; your task
+   under each. Each names how the assumption could be falsified and the cheapest test that would
+   do it — cheapest in days and access, not in ambition.
+
+**Part 1 names nothing from inside the tool.** No field name, no script name, no phase name: not
+`survives_scrutiny`, not `INF-`, not "the red-team pass", not "the ledger". Someone who has never
+heard of this tool reads part 1 and follows the argument. Evidence ids stay, because they are what
+a reader clicks.
+
+### Part 2 — How this conclusion was reached
+
+8. **Method and what it rests on.** How the conclusion was reached, and how much weight the
+   evidence under it will bear. **Not the argument again** — two copies of one argument drift
+   apart, and a reader then has to work out which is the real one. (`render.py` shares
+   `lines_for_graph()` with the summary for the same reason: one drawing of the tree, not two.)
+   Section 8 covers the following, none of which the renderer can derive:
+   - The precision audit: how many records were sampled, how many the auditor could open, and the
+     verdicts. Report the fraction that could not be checked at all as its own number — a pass
+     rate quoted over only the reachable records reads as a property of the ledger when it is a
+     property of the connectors.
+   - Which accounts dominate the evidence, and any snapshot exports with their dates.
+   - Uncited analyst inference, clearly separated and marked as not load-bearing. This is the only
+     place in the document where `INF-` claims may appear.
+   - What the unreachable sources would have changed. The generated evidence-base appendix names
+     them already, from `state.json`, so do not repeat the list: say which conclusion each failure
+     would most affect. That is the judgement no renderer can make.
+
+Appendices — generated, and they close part 2: the evidence base, and how to reproduce.
+
+Only objections with `survives_scrutiny: true` may appear anywhere in the document — either part,
+under any wording.
+
+**Part 2 is where the tool's vocabulary is allowed, and that is all it is.** Field names, script
+names and file names are readable to the PM who ran the discovery, and that is who part 2 is for.
+It is not an exemption from `writing-style.md`: a sentence here is as short, as plain and as
+willing to say the uncomfortable thing as one in part 1.
+
+## Judgement
+
+**State confidence honestly.** "Three of five accounts we could reach raised this" is more
+useful than "customers want this."
+
+**Never promote inference.** `INF-` claims may appear in section 8. They may not appear anywhere
+in part 1.
+
+**Commit to one.** A hedge is not usable for prioritisation. Section 3 is generated from
+`disposition: "shortlisted"`, so the commitment is recorded in the tree before you write —
+your job in section 4 is to defend it, not to reopen it.
+
+**Surface every gap.** If a source was unreachable, say so and say which conclusion would be
+most affected. A confident document with a silent hole is the failure mode this whole flow
+exists to avoid.
+
+**Keep it short enough to be read.** The budget is derived from how much there is to say:
+500 words for the argument, 60 for each alternative, risk and task, and 500 for part 2.
+`render_summary.py --check` prints it beside your word count, as `N words of argument against a
+budget of M`. It is not a target — a shorter summary is a better one — but it is no longer a
+flat limit that squeezed nine risks into 207 words.
+
+Everything you write counts: section 4, section 8, and every paragraph below a generated block.
+The blocks themselves do not.

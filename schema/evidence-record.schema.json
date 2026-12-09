@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["records", "inference", "sources_failed", "coverage_note"],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "access_mode", "source_ref", "date", "retrieved", "excerpt", "kind", "voice"],
+        "properties": {
+          "source": {"enum": ["jira", "confluence", "gdrive", "productboard", "gong", "hubspot", "web", "local", "mcp"]},
+          "access_mode": {"enum": ["mcp", "rest", "file"]},
+          "voice": {
+            "enum": ["customer", "partner", "internal", "vendor", "published"],
+            "description": "Whose mouth the words came from, not whose opinion they describe. Someone at your own company relaying customer feedback is internal."
+          },
+          "source_ref": {"type": "string", "description": "Issue key, page id, call id or row id"},
+          "url": {"type": ["string", "null"], "pattern": "^https?://"},
+          "local_ref": {"type": ["string", "null"], "description": "Filename of a dropped input file, when the record was read from one. Null for records read live."},
+          "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "When the material was created or the conversation happened"},
+          "retrieved": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "export_date": {"type": ["string", "null"], "description": "Required when access_mode is file"},
+          "export_filter": {"type": ["string", "null"], "description": "What view or filter the human applied when exporting"},
+          "account": {"type": ["string", "null"], "description": "Real customer account name, or null"},
+          "speaker_role": {"type": ["string", "null"], "description": "Role only, never a person's name. Required and non-empty when kind is verbatim or summary; null only for artifact and metric"},
+          "excerpt": {"type": "string", "minLength": 1, "description": "Short quotation or tight paraphrase; never a whole transcript"},
+          "kind": {"enum": ["verbatim", "summary", "metric", "artifact"]},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "inference": {
+      "type": "array",
+      "description": "Claims with no citable source. Quarantined: tree nodes may not cite these.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "basis"],
+        "properties": {
+          "claim": {"type": "string"},
+          "basis": {"type": "string"}
+        }
+      }
+    },
+    "sources_failed": {
+      "type": "array",
+      "description": "Sources that could not be reached, with the reason. Never silently omit.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "reason"],
+        "properties": {
+          "source": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "coverage_note": {
+      "type": "string",
+      "description": "What was searched, with which terms, and what was deliberately not searched"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "records": [
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "market-notes.md",
+      "url": "https://ordervane.example.com/changelog/2026-06-availability-indicators",
+      "date": "2026-06-10",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": null,
+      "source_ref": "section: Ordervane, changelog 2026-06-10",
+      "excerpt": "Brands can now set a cap per style on pre-order lines. Buyers see Available, Limited or Final units instead of a number.",
+      "kind": "summary",
+      "speaker_role": "vendor changelog, quoted in PM market notes",
+      "voice": "vendor",
+      "tags": [
+        "ordervane",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "market-notes.md",
+      "url": "https://ordervane.example.com/help/availability-indicators",
+      "date": "2026-11-24",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": null,
+      "source_ref": "section: Ordervane, help centre (undated)",
+      "excerpt": "Indicators update when the brand edits a cap or confirms an order. Ordervane does not read ERP stock for pre-order collections.",
+      "kind": "summary",
+      "speaker_role": "vendor primary documentation, quoted in PM market notes (page undated; date is the notes' date)",
+      "voice": "vendor",
+      "tags": [
+        "ordervane",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "market-notes.md",
+      "url": "https://stocklark.example.com/releases/2026-09",
+      "date": "2026-09-02",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": null,
+      "source_ref": "section: Stocklark, release notes 2026-09-02",
+      "excerpt": "Allocation sync for pre-order collections from two supported ERPs, refreshed every four hours.",
+      "kind": "summary",
+      "speaker_role": "vendor release notes, quoted in PM market notes",
+      "voice": "vendor",
+      "tags": [
+        "stocklark",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "market-notes.md",
+      "url": "https://stocklark.example.com/pricing",
+      "date": "2026-11-24",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": null,
+      "source_ref": "section: Stocklark, pricing page (undated)",
+      "excerpt": "Allocation sync is included in the Enterprise plan.",
+      "kind": "summary",
+      "speaker_role": "vendor marketing content, quoted in PM market notes (page undated; date is the notes' date)",
+      "voice": "vendor",
+      "tags": [
+        "stocklark"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "market-notes.md",
+      "url": "https://linenkite.example.com/blog/2026-03-allocation-alerts",
+      "date": "2026-03-18",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": null,
+      "source_ref": "section: Linenkite, blog 2026-03-18",
+      "excerpt": "Buyers who missed a style are notified when cancelled pre-order units return to the pool.",
+      "kind": "summary",
+      "speaker_role": "vendor marketing content (blog), quoted in PM market notes",
+      "voice": "vendor",
+      "tags": [
+        "linenkite",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "market-notes.md",
+      "url": "https://trellisbuy.example.com/changelog",
+      "date": "2026-11-20",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": null,
+      "source_ref": "section: Trellisbuy, changelog checked 2026-11-20",
+      "excerpt": "I found nothing on pre-order availability in the changelog or the help centre.",
+      "kind": "summary",
+      "speaker_role": "Tallyloom PM, own reading of a competitor changelog",
+      "voice": "internal",
+      "tags": [
+        "trellisbuy",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "market-notes.md",
+      "url": "https://boutiquetrade.example.net/2026/buyer-survey",
+      "date": "2026-05-14",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": null,
+      "source_ref": "section: Trade press, survey 2026-05-14",
+      "excerpt": "41% of independent buyers said they reduced reorders this year because they could not confirm availability with the brand.",
+      "kind": "summary",
+      "speaker_role": "trade press survey, quoted in PM market notes",
+      "voice": "published",
+      "tags": [
+        "trade-press",
+        "availability"
+      ]
+    }
+  ],
+  "inference": [
+    {
+      "claim": "Ordervane's indicators are fed by brand-entered caps, so it has solved display, not data supply; that it works end to end for brands is unverified.",
+      "basis": "Ordervane changelog and help centre only, both vendor primary documentation quoted in market-notes.md. No customer of Ordervane in the ledger."
+    },
+    {
+      "claim": "No competitor in the notes shows exact remaining units on pre-order lines.",
+      "basis": "Absence across four competitors' pages as summarised in market-notes.md; the PM did not test any product hands-on."
+    }
+  ],
+  "sources_failed": [],
+  "coverage_note": "market-notes.md: one page, read whole, 7 records. Each record carries the url of the page the PM quoted, so a reader can re-open the original; dates are the page's own, and the two undated pages carry the notes' date with that said in speaker_role. Live web research was not run (scoped out at Gate 1); nothing here was fetched by the collector. Trellisbuy is an absence the PM recorded, filed as internal."
+}

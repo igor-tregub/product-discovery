@@ -1,0 +1,228 @@
+{
+  "phase": "done",
+  "awaiting": null,
+  "iterations_used": 0,
+  "iterations_max": 2,
+  "input_files_dispatched": {
+    "calls.csv": {
+      "rounds": [
+        1
+      ],
+      "entry": {
+        "filename": "calls.csv",
+        "step": "feedback",
+        "what_it_is": "call snippet export from the call tool, brand and retailer calls, Sep-Nov 2026",
+        "date": "2026-11-18",
+        "placed": "2026-12-09",
+        "source": "local",
+        "url": null,
+        "account": null
+      }
+    },
+    "interview-fernhollow-2026-10-07.md": {
+      "rounds": [
+        1
+      ],
+      "entry": {
+        "filename": "interview-fernhollow-2026-10-07.md",
+        "step": "feedback",
+        "what_it_is": "PM interview notes, Fernhollow Knitwear wholesale operations lead, 2026-10-07",
+        "date": "2026-10-07",
+        "placed": "2026-12-09",
+        "source": "local",
+        "url": null,
+        "account": "Fernhollow Knitwear"
+      }
+    },
+    "interview-halden-2026-10-21.md": {
+      "rounds": [
+        1
+      ],
+      "entry": {
+        "filename": "interview-halden-2026-10-21.md",
+        "step": "feedback",
+        "what_it_is": "PM interview notes, Halden Goods owner, 2026-10-21",
+        "date": "2026-10-21",
+        "placed": "2026-12-09",
+        "source": "local",
+        "url": null,
+        "account": "Halden Goods"
+      }
+    },
+    "market-notes.md": {
+      "rounds": [
+        1
+      ],
+      "entry": {
+        "filename": "market-notes.md",
+        "step": "market_research",
+        "what_it_is": "PM's competitor notes with source links, compiled 2026-11-24",
+        "date": "2026-11-24",
+        "placed": "2026-12-09",
+        "source": "local",
+        "url": null,
+        "account": null
+      }
+    },
+    "tickets.csv": {
+      "rounds": [
+        1
+      ],
+      "entry": {
+        "filename": "tickets.csv",
+        "step": "feedback",
+        "what_it_is": "support desk ticket export, Aug-Nov 2026",
+        "date": "2026-11-25",
+        "placed": "2026-12-09",
+        "source": "local",
+        "url": null,
+        "account": null
+      }
+    }
+  },
+  "source_access": {
+    "calls.csv": "file-drop available (placed 2026-12-09); call snippet export, no live connector",
+    "tickets.csv": "file-drop available (placed 2026-12-09); support desk export, no live connector",
+    "interview-fernhollow-2026-10-07.md": "file-drop available (placed 2026-12-09); no online original",
+    "interview-halden-2026-10-21.md": "file-drop available (placed 2026-12-09); no online original",
+    "market-notes.md": "file-drop available (placed 2026-12-09); quotes carry the competitor page urls",
+    "product docs (https://docs.tallyloom.example.com)": "unreachable: the one probe was refused; the host is a reserved example domain and serves nothing",
+    "web research": "not dispatched: PM scoped market research to market-notes.md at Gate 1",
+    "mcp servers": "none proposed: no connector in this session exposes a read tool for Tallyloom's systems"
+  },
+  "scope": {
+    "sources": [
+      "calls.csv",
+      "tickets.csv",
+      "interview-fernhollow-2026-10-07.md",
+      "interview-halden-2026-10-21.md",
+      "market-notes.md"
+    ],
+    "terms": [
+      "reorder",
+      "still available",
+      "what's left",
+      "sold out",
+      "cut",
+      "short-confirmed",
+      "cap",
+      "allocation",
+      "limited",
+      "window close",
+      "deadline",
+      "spreadsheet",
+      "ERP"
+    ],
+    "out_of_scope": [
+      "at-once (in-stock) ordering",
+      "payments and terms",
+      "invoicing"
+    ]
+  },
+  "gate_log": [
+    {
+      "gate": "gate-1",
+      "date": "2026-12-09",
+      "decision": "proceed",
+      "presented": "Brief diagnosed as solution-shaped (leadership's 'live stock counter on the pre-order product page'). Three candidate outcomes offered: (a) in-window reorder rate with a short-confirm counter-metric, recommended; (b) fewer 'is it still available' contacts per window; (c) fewer short-confirmed reorder lines. Seeded OPP-1 and OPP-2, both unsupported. brief_check: no section missing. validate_run: exit 0, 2 warnings (UNSUPPORTED_NODE on OPP-1, OPP-2). Source table: five file drops, product docs unreachable, no live connectors. Write protection disclosed: the PreToolUse hook denies non-read MCP tools in interview and research, and asks before each write from solutioning on. Outcome stated as provisional; it returns at Gate 2.",
+      "pm_answer": "Go with (a). Keep the counter as a candidate solution, not the root. Market research from my notes only, no live web search. Proceed with the five files as declared; product docs being unreachable is accepted, the Product context section is the ground truth for feasibility."
+    },
+    {
+      "gate": "gate-2",
+      "date": "2026-12-09",
+      "decision": "proceed to solutioning",
+      "presented": "ost.md with OPP-3, OPP-4 and OPP-5 new and OPP-1, OPP-2 now evidenced. Merge: 55 added, 0 duplicates, all source local. validate_run exit 0, 0 warnings; disclosures read out, including SOURCE CONCENTRATION naming all 5 nodes because every record came through one system (file drop). Audit: 0 of 5 opened, all unreachable for want of a call-tool or support-desk connector, sent to the PM as a click-list. Sources failed: product docs, which most affects the feasibility of any solution that changes the catalogue model. Gaps GAP-1 to GAP-3 disposed. Outcome review via gate2_outcome.py. Iteration triggers: none uncovered; OPP-5 rests on 2 records and could take a round on retailer sell-through, estimated one collector pass.",
+      "pm_answer": "Keep the outcome as worded. All five click-list records match the exports. No iteration: OPP-5 is the analytics team's ground and I will hand it over rather than research it. Proceed."
+    },
+    {
+      "gate": "gate-3",
+      "date": "2026-12-09",
+      "decision": "shortlist SOL-1 and SOL-4",
+      "presented": "Sketch table: 7 solutions across 5 opportunities. Recommended SOL-1 with SOL-4 as one pairing, SOL-3 as runner-up. gate3_questions.py for SOL-1, SOL-3, SOL-4: 2 questions each; the shared one is whether a pre-order line can hold a quantity at all. No unmapped questions. validate_run exit 0, 0 warnings.",
+      "pm_answer": "Shortlist SOL-1 and SOL-4 together; neither ships alone. SOL-3 waits until bands have run one window, because a hard stop on stale data turns away good orders. SOL-6 is cheap, and customer success can run it as a manual email for AW27 without roadmap time. SOL-2 is declined on the Product context constraint. OPP-5 goes to the analytics team."
+    }
+  ],
+  "sources_failed": [
+    {
+      "source": "product docs (https://docs.tallyloom.example.com)",
+      "reason": "Named in the brief's Product context; the one probe was refused and the host serves nothing. Feasibility in the sketch and design passes rests on the brief's Product context alone."
+    }
+  ],
+  "outcome_confirmed": {
+    "statement": "More retailers reorder during pre-order windows, and the reorders they place are confirmed as ordered.",
+    "metric": "Share of active retailers placing at least one reorder before the window closes; counter-metric: share of reorder lines the brand short-confirms or cuts to zero.",
+    "round": 0,
+    "decision": "kept",
+    "date": "2026-12-09"
+  },
+  "merge_report": {
+    "round": 1,
+    "added": 55,
+    "duplicates_skipped": 0,
+    "total": 55,
+    "per_source": {
+      "local": 55
+    },
+    "inference_added": 3
+  },
+  "audits": {
+    "gate-2": {
+      "file": "audit-gate-2.json",
+      "sampled": 5,
+      "opened_by_auditor": 0,
+      "unreachable": 5,
+      "pm_click_list": [
+        {
+          "id": "EV-6",
+          "verdict": "supports",
+          "how": "PM compared the record with row 8 of calls.csv; the recording itself was not replayed"
+        },
+        {
+          "id": "EV-8",
+          "verdict": "supports",
+          "how": "compared with row 10 of calls.csv; recording not replayed"
+        },
+        {
+          "id": "EV-16",
+          "verdict": "supports",
+          "how": "compared with row 19 of calls.csv; recording not replayed"
+        },
+        {
+          "id": "EV-18",
+          "verdict": "supports",
+          "how": "compared with row 21 of calls.csv; recording not replayed"
+        },
+        {
+          "id": "EV-40",
+          "verdict": "supports",
+          "how": "compared with row 2 of tickets.csv; the ticket itself was not opened"
+        }
+      ]
+    },
+    "summary": {
+      "file": "audit-summary.json",
+      "sampled": 5,
+      "opened_by_auditor": 0,
+      "unreachable": 5,
+      "declined_only_scanned": 19,
+      "declined_only_findings": [
+        "EV-30",
+        "EV-15",
+        "EV-9"
+      ],
+      "pm_click_list": "not requested: no gate follows the design pass; the three human-checkable records (EV-2, EV-16, EV-35) are listed in section 8 of summary.md for the PM to open"
+    }
+  },
+  "shortlist": [
+    "SOL-1",
+    "SOL-4"
+  ],
+  "shortlist_note": "PM's decision, matching the recommendation. SOL-1 and SOL-4 are one bet: bands need allocation data, and the upload is worthless without a surface. The design pass must resolve how stale an upload may be before a band is hidden, and whether pre-order lines can hold a quantity.",
+  "checklist": {
+    "date": "2026-12-09",
+    "validate_run": "exit 0, 0 warnings",
+    "render_summary_check": "exit 0, 1217 words of argument against a budget of 1780",
+    "render_critique_check": "exit 0",
+    "render_ost": "in sync"
+  }
+}

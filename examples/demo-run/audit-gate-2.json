@@ -1,0 +1,14 @@
+{
+  "stage": "gate-2",
+  "seed": "demo-run:gate-2",
+  "verdicts": [],
+  "unreachable": [
+    {"id": "EV-6", "reason": "access_mode file. The url is a call recording in Tallyloom's call tool, and this run has no connector for it; the export row is the only copy the auditor can read, and reading the export back would check the collector against itself."},
+    {"id": "EV-8", "reason": "access_mode file; call recording, no connector for the call tool."},
+    {"id": "EV-16", "reason": "access_mode file; call recording, no connector for the call tool."},
+    {"id": "EV-18", "reason": "access_mode file; call recording, no connector for the call tool."},
+    {"id": "EV-40", "reason": "access_mode file. The url is a ticket in Tallyloom's support desk, and this run has no connector for it."}
+  ],
+  "declined_only_findings": [],
+  "assessment": "0 of 5 sampled records could be opened, so this audit gives no pass rate. All five are unreachable for one reason, not five: every record in the ledger came from a file drop and no source system is connected. The click-list goes to the PM. A clean result here would have been a check that could not fail."
+}

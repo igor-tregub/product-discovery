@@ -1,0 +1,128 @@
+{
+  "records": [
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-halden-2026-10-21.md",
+      "url": null,
+      "date": "2026-10-21",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Halden Goods",
+      "source_ref": "section: How he reorders",
+      "excerpt": "Texts each brand's rep before reordering. Replies take one to three days.",
+      "kind": "summary",
+      "speaker_role": "Tallyloom PM paraphrasing the retailer owner and buyer",
+      "voice": "internal",
+      "tags": [
+        "retailer",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-halden-2026-10-21.md",
+      "url": null,
+      "date": "2026-10-21",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Halden Goods",
+      "source_ref": "section: How he reorders",
+      "excerpt": "By the time the rep answers, I have usually decided not to bother.",
+      "kind": "verbatim",
+      "speaker_role": "retailer owner and buyer, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "retailer",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-halden-2026-10-21.md",
+      "url": null,
+      "date": "2026-10-21",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Halden Goods",
+      "source_ref": "section: What would change it",
+      "excerpt": "If it said last units, I would order there and then.",
+      "kind": "verbatim",
+      "speaker_role": "retailer owner and buyer, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "retailer",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-halden-2026-10-21.md",
+      "url": null,
+      "date": "2026-10-21",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Halden Goods",
+      "source_ref": "section: What would change it",
+      "excerpt": "If it says plenty and I get cut anyway, I stop believing it. Once is enough.",
+      "kind": "verbatim",
+      "speaker_role": "retailer owner and buyer, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "retailer",
+        "availability",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-halden-2026-10-21.md",
+      "url": null,
+      "date": "2026-10-21",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Halden Goods",
+      "source_ref": "section: What would change it",
+      "excerpt": "but only if it tells me what I actually sold",
+      "kind": "verbatim",
+      "speaker_role": "retailer owner and buyer, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "retailer",
+        "window-close"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-halden-2026-10-21.md",
+      "url": null,
+      "date": "2026-10-21",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Halden Goods",
+      "source_ref": "section: Not about visibility",
+      "excerpt": "He judges reorders by his own till data after two to three weeks, and does not want Tallyloom to see his sales.",
+      "kind": "summary",
+      "speaker_role": "Tallyloom PM paraphrasing the retailer owner and buyer",
+      "voice": "internal",
+      "tags": [
+        "retailer",
+        "sell-through"
+      ]
+    }
+  ],
+  "inference": [],
+  "sources_failed": [],
+  "coverage_note": "One page of PM notes from a 30-minute shop visit. Read whole. 6 records, same voice split as the Fernhollow notes. No url."
+}

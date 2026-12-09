@@ -1,0 +1,51 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["objections", "sampling_bias", "verdict", "unverifiable"],
+  "properties": {
+    "objections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "objection", "survives_scrutiny", "what_would_make_it_wrong"],
+        "properties": {
+          "target": {"type": "string", "description": "Node id or 'recommendation'"},
+          "objection": {"type": "string"},
+          "survives_scrutiny": {"type": "boolean", "description": "False if you tried to make this stick and could not"},
+          "what_would_make_it_wrong": {"type": "string"}
+        }
+      }
+    },
+    "sampling_bias": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["concentration", "survives_dropping_top_accounts", "assessment"],
+      "properties": {
+        "concentration": {"type": "string", "description": "Which accounts or sources dominate the cited evidence"},
+        "survives_dropping_top_accounts": {"type": "boolean"},
+        "assessment": {"type": "string"}
+      }
+    },
+    "unverifiable": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Records citing a dropped file with no online original (local_ref set, url null). Nobody can re-open them, so they are excluded from the precision audit sample and this is the only examination they get.",
+      "required": ["share", "survives_if_wrong", "assessment"],
+      "properties": {
+        "share": {"type": "string", "description": "How many of the load-bearing records are unverifiable, e.g. '6 of 14 load-bearing records'. State it even when the answer is none."},
+        "survives_if_wrong": {"type": "boolean", "description": "If every one of those records misreported its source, would the recommendation still hold?"},
+        "assessment": {"type": "string", "description": "Which of them carry the decision, and what corroborates them"}
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recommendation_holds", "reason"],
+      "properties": {
+        "recommendation_holds": {"type": "boolean"},
+        "reason": {"type": "string"}
+      }
+    }
+  }
+}

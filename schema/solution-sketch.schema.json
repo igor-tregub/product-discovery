@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sketches", "capability_questions"],
+  "properties": {
+    "sketches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["opportunity", "summary", "feasibility", "effort", "evidence", "rationale"],
+        "properties": {
+          "opportunity": {"type": "string", "pattern": "^OPP-\\d+$"},
+          "summary": {"type": "string", "maxLength": 300},
+          "label": {"type": "string", "maxLength": 60, "description": "The title the diagram box shows for this solution in ost.md, which is what the PM is shown at every gate. Required in practice — validate.py raises MISSING_SHORT_LABEL when the summary is longer than the box — so supply one whenever the summary runs past 60 characters, which it almost always does. 60 rather than 56: lines_for_graph draws the `[!] ` unsupported marker inside opportunity boxes only, so a solution is never charged for it and check_label applies the full LABEL_MAX. If that marker ever reaches solution boxes, this number has to drop with it, or the contract would accept a label the validator rejects."},
+          "feasibility": {"enum": ["low", "medium", "high", "unknown"]},
+          "effort": {"enum": ["S", "M", "L", "XL"]},
+          "evidence": {"type": "array", "items": {"type": "string", "pattern": "^EV-\\d+$"}},
+          "unsupported": {"type": "boolean", "description": "True when nothing in the ledger supports this sketch. An assertion that you looked and found nothing — not a value derived from an empty evidence array. Omit or set false when evidence exists."},
+          "rationale": {"type": "string", "description": "Why this is feasible or not, citing dev docs, Confluence, or — for an integration — the counterparty platform's own documentation. Rendered under the solution in ost.md, so write it for the PM."}
+        }
+      }
+    },
+    "capability_questions": {
+      "type": "array",
+      "description": "Platform questions raised by solutioning that no source has answered. These are the iteration triggers.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "would_change"],
+        "properties": {
+          "question": {"type": "string"},
+          "would_change": {"type": "string", "description": "Which sketch's feasibility the answer would change"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "records": [
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-fernhollow-2026-10-07.md",
+      "url": null,
+      "date": "2026-10-07",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Fernhollow Knitwear",
+      "source_ref": "section: How allocation works today",
+      "excerpt": "of ten to fifteen percent so reorders have somewhere to land",
+      "kind": "verbatim",
+      "speaker_role": "brand wholesale operations lead, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-fernhollow-2026-10-07.md",
+      "url": null,
+      "date": "2026-10-07",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Fernhollow Knitwear",
+      "source_ref": "section: How allocation works today",
+      "excerpt": "The caps live in a spreadsheet that Maren and one colleague update on Tuesdays and Fridays. Tallyloom has no field for them.",
+      "kind": "summary",
+      "speaker_role": "Tallyloom PM paraphrasing the brand wholesale operations lead",
+      "voice": "internal",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-fernhollow-2026-10-07.md",
+      "url": null,
+      "date": "2026-10-07",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Fernhollow Knitwear",
+      "source_ref": "section: How allocation works today",
+      "excerpt": "Agents in two markets take orders off-platform and phone them in, \"usually a day late\".",
+      "kind": "summary",
+      "speaker_role": "Tallyloom PM paraphrasing the brand wholesale operations lead",
+      "voice": "internal",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-fernhollow-2026-10-07.md",
+      "url": null,
+      "date": "2026-10-07",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Fernhollow Knitwear",
+      "source_ref": "section: What goes wrong",
+      "excerpt": "Retailers reorder blind, so I spend Monday mornings cutting lines and apologising.",
+      "kind": "verbatim",
+      "speaker_role": "brand wholesale operations lead, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "brand",
+        "short-confirm"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-fernhollow-2026-10-07.md",
+      "url": null,
+      "date": "2026-10-07",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Fernhollow Knitwear",
+      "source_ref": "section: Showing what is left",
+      "excerpt": "I am not telling a shop we made ninety of a jumper.",
+      "kind": "verbatim",
+      "speaker_role": "brand wholesale operations lead, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "brand",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-fernhollow-2026-10-07.md",
+      "url": null,
+      "date": "2026-10-07",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Fernhollow Knitwear",
+      "source_ref": "section: Showing what is left",
+      "excerpt": "if we decide where the lines are, not Tallyloom",
+      "kind": "verbatim",
+      "speaker_role": "brand wholesale operations lead, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "brand",
+        "availability"
+      ]
+    },
+    {
+      "source": "local",
+      "access_mode": "file",
+      "local_ref": "interview-fernhollow-2026-10-07.md",
+      "url": null,
+      "date": "2026-10-07",
+      "retrieved": "2026-12-09",
+      "export_date": "2026-12-09",
+      "export_filter": null,
+      "account": "Fernhollow Knitwear",
+      "source_ref": "section: Showing what is left",
+      "excerpt": "twice a week in the last fortnight if it saves me the Mondays",
+      "kind": "verbatim",
+      "speaker_role": "brand wholesale operations lead, quoted in PM interview notes",
+      "voice": "customer",
+      "tags": [
+        "brand",
+        "allocation-data"
+      ]
+    }
+  ],
+  "inference": [],
+  "sources_failed": [],
+  "coverage_note": "One page of PM notes from a 40-minute call. Read whole. 7 records. Quoted lines are filed as the interviewee's (customer); the PM's paraphrase is filed as internal. Excerpts are copied as written. No url: the notes have no online original."
+}

@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["gaps"],
+  "properties": {
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement", "evidence"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^GAP-[0-9]+$"},
+          "statement": {"type": "string", "description": "Where the product is behind, in one sentence"},
+          "evidence": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "opportunity": {"type": "string", "description": "The OPP- id this gap became"},
+          "declined_reason": {"type": "string", "description": "Why this gap did not become an opportunity"}
+        }
+      }
+    }
+  }
+}
