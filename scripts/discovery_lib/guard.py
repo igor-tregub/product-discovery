@@ -95,6 +95,17 @@ def _holds_a_run(folder: Path) -> bool:
     return any(is_run_dir(folder / name, unknown=False) for name in names)
 
 
+def _may_hold_a_run(folder: Path) -> bool:
+    """Whether `folder` holds a run or might: it cannot be listed (other than being absent), or
+    a child's status cannot be told. Fails closed, for the one folder a session is rooted in."""
+    try:
+        with os.scandir(str(folder)) as it:
+            names = [entry.name for entry in it]
+    except OSError as exc:
+        return exc.errno not in _ABSENT
+    return any(_run_status(folder / name) is not False for name in names)
+
+
 def runs_dirs_for(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Path]:
     """Every runs directory a session at `cwd` might be working under, deduplicated.
 
@@ -103,7 +114,9 @@ def runs_dirs_for(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Path
 
     - `runs_dir_for(cwd)`: `DISCOVERY_RUNS_DIR`, else `cwd/discovery`;
     - `$CLAUDE_PROJECT_DIR/discovery`, when Claude Code names the project;
-    - `cwd` or any ancestor of it named `discovery` that holds a run;
+    - `cwd` named `discovery` that holds a run or might (it, or a child of it, cannot be
+      listed or searched): the session is rooted there, so unknown fails closed;
+    - any ancestor of `cwd` named `discovery` that plainly holds a run;
     - the parent of `cwd` or of any ancestor that is a run (see `is_run_dir`), which finds
       a runs directory with a custom name.
 
@@ -117,8 +130,9 @@ def runs_dirs_for(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Path
         found.append(Path(project).expanduser() / "discovery")
     here = _real(cwd)
     for folder in [here] + list(here.parents):
-        if folder.name == "discovery" and _holds_a_run(folder):
-            found.append(folder)
+        if folder.name == "discovery":
+            if _may_hold_a_run(folder) if folder == here else _holds_a_run(folder):
+                found.append(folder)
         if folder.parent != folder and is_run_dir(folder, unknown=False):
             found.append(folder.parent)
     unique: List[Path] = []

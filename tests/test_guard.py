@@ -180,6 +180,26 @@ class TestUnreadable(TempDirCase):
         res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(repo / "svc")})
         self.assertEqual("", res.stdout)
 
+    def test_cwd_named_discovery_that_cannot_be_listed_denies(self):
+        _make_run(self.runs, "x", "research")
+        os.chmod(self.runs, 0o311)  # searchable, not listable
+        self.addCleanup(os.chmod, self.runs, 0o755)
+        res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(self.runs)})
+        self.assertEqual("deny", json.loads(res.stdout)["hookSpecificOutput"]["permissionDecision"])
+
+    def test_cwd_named_discovery_with_an_unsearchable_child_denies(self):
+        _make_run(self.runs, "x", "research")
+        self.lock(self.runs / "x")
+        res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(self.runs)})
+        out = json.loads(res.stdout)["hookSpecificOutput"]
+        self.assertEqual("deny", out["permissionDecision"])
+        self.assertIn('"x"', out["permissionDecisionReason"])
+
+    def test_cwd_named_discovery_fully_readable_without_runs_passes(self):
+        (self.runs / "notes").mkdir(parents=True)
+        res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(self.runs)})
+        self.assertEqual("", res.stdout)
+
     def test_git_guard_still_applies_to_a_locked_runs_dir(self):
         _make_run(self.runs, "x", "done")
         self.lock(self.runs)
