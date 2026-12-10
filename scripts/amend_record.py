@@ -21,6 +21,7 @@ That is deliberate. The runs directory is a git repository and every amendment i
 the full history is in `git log -p evidence.json`; this field is a convenience for a reader
 holding the file without the history, not the system of record.
 """
+from __future__ import annotations
 import argparse
 import json
 import sys

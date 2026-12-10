@@ -1,4 +1,5 @@
 """Shared setup every CLI entry point in scripts/ performs before it prints anything."""
+from __future__ import annotations
 import sys
 
 

@@ -11,6 +11,7 @@ the vendor's own documentation, and both sat on solutions rated high.
 
 So the filter is relevance to the candidates, and feasibility does not enter into it.
 """
+from __future__ import annotations
 import re
 
 OPP_PATTERN = re.compile(r"\bOPP-\d+\b")

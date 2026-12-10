@@ -10,6 +10,7 @@ Its trip-wire in the Phase D table was "the first time the two disagree", which 
 observe. That is the same shape as the three checks-that-cannot-fail this project has already
 found, so the module is justified by the check rather than by the convenience.
 """
+from __future__ import annotations
 from .validate import LABEL_MAX, Problem, graph_prefix
 
 

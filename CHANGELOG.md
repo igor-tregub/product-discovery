@@ -6,6 +6,13 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-10
+
+### Changed
+- Python 3.9 is now the minimum, so the `python3` that stock macOS ships runs the scripts with
+  nothing to install. Every script module postpones annotation evaluation, a test keeps it that
+  way, and CI runs the suite on Python 3.9 to 3.13.
+
 ## [0.1.1] - 2026-12-10
 
 ### Added

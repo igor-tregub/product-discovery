@@ -11,6 +11,7 @@ Both are seeded and reproducible. That is the point rather than a convenience: a
 choosing its own five chooses the five it remembers, and a sample nobody can re-derive is a
 result nobody can dispute.
 """
+from __future__ import annotations
 import random
 
 # How a record was obtained, not which source it came from. These two axes agreed while

@@ -25,6 +25,7 @@ Per label, never per record. A correction reaching one passage is no evidence it
 another: in run A EV-27's Gate-3 correction reached ost.json's SOL-6 rationale and never
 reached feedback.md, and both cite it.
 """
+from __future__ import annotations
 import argparse
 import sys
 from datetime import date

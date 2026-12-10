@@ -1,13 +1,14 @@
 """Refuse an interpreter older than the plugin supports, with a message instead of a traceback.
 
-Skills run the CLIs with whatever `python3` the user has, and on stock macOS that is 3.9. This
-module is imported before any other discovery_lib module, so it must parse and run on 3.6+:
-no `|` unions, no f-string features newer than 3.6.
+Skills run the CLIs with whatever `python3` the user has. The floor is 3.9 because that is what
+stock macOS ships, and the plugin's users are mostly on it. This module is imported before any
+other discovery_lib module, so it must parse and run on 3.6+: no `|` unions, no
+`from __future__ import annotations` (3.7+), no f-string features newer than 3.6.
 """
 import sys
 
 
-def require_python(min_version=(3, 10)):
+def require_python(min_version=(3, 9)):
     if tuple(sys.version_info[:2]) >= tuple(min_version):
         return
     sys.stderr.write(

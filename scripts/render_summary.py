@@ -8,6 +8,7 @@ Writing is not a full overwrite. The agent's prose lives outside the generated r
 re-render that discarded it would make the renderer the thing that destroys the argument. Existing
 regions are replaced in place; everything else is left exactly as found.
 """
+from __future__ import annotations
 import argparse
 import json
 import sys

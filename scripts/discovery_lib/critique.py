@@ -12,6 +12,7 @@ Runs on whatever the subagent returned rather than on a validated object, so eve
 rendered in three states — stated, stated as false, and absent. Collapsing the third into either
 of the first two puts words in the critic's mouth.
 """
+from __future__ import annotations
 
 KILLED_HEADING = "## Objections the critic killed itself"
 UNVERIFIABLE_HEADING = "## Unverifiable evidence"

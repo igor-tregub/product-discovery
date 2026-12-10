@@ -14,6 +14,7 @@ ordinary case and prints `{"files": []}` in silence.
 Writes to stdout, never to the manifest. The manifest is the PM's document; a generator that
 overwrote it would discard hand-written provenance the moment somebody re-ran it out of habit.
 """
+from __future__ import annotations
 import argparse
 import json
 import stat

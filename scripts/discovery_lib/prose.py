@@ -10,6 +10,7 @@ a test that compares two lists would only notice the next drift after it shipped
 The tree's prose is not read here: it comes from `citations.tree_prose` over a tree both callers
 have already loaded, and `validate_run.py` needs the documents apart from it to count paragraphs.
 """
+from __future__ import annotations
 from . import paths, summary
 from .citations import SYNTHESIS_DOCUMENTS
 from .validate import Problem
