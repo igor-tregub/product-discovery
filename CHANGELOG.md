@@ -6,8 +6,25 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-10
+
+### Added
+- `validate_run.py` reports `RUN_MARKER_INCOMPLETE` when a run has lost `ost.json` or
+  `evidence.json`; the README states the rule (#3).
+
 ### Changed
 - CI uses `actions/checkout@v7` and `actions/setup-python@v7` (Node 24).
+- The summary drops "Owed" prompts and the write-below instruction once the prose below a block
+  names each item; the demo is re-rendered and its test pins `--today` (#6, #7).
+- Skill references state rules and their reasons instead of change history (#8).
+- Tighter tests: require-python ordering, a Python 3.8 syntax floor for every CLI, and
+  manifest/schema source parity (#9).
+
+### Fixed
+- The guard fails closed when Claude Code starts inside an unreadable `discovery` runs folder (#2).
+- The git rule lets `git config` reads and unsets of a run's remote URL through; writes stay
+  blocked, and `-c remote.x.url=... push` is pinned by a test (#4).
+- The scaffold ignores inherited `GIT_DIR` and `GIT_WORK_TREE` (#5).
 
 ## [0.1.0] - 2026-12-09
 
