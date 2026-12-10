@@ -136,7 +136,8 @@ The plugin ships a `PreToolUse` hook ([`hooks/write_guard.py`](hooks/write_guard
 run in every runs directory it can find from the session (`DISCOVERY_RUNS_DIR` or `./discovery`,
 `$CLAUDE_PROJECT_DIR/discovery`, and the runs directory holding the folder you started in) and
 applies the strictest rule any of them asks for. A run is a folder holding `state.json`,
-`ost.json` and `evidence.json`, as the run skill creates them. A project with no such folder in
+`ost.json` and `evidence.json`, as the run skill creates them. If `ost.json` or `evidence.json` is deleted from a run, the
+guard stops treating it as a run; `validate_run.py` reports this as `RUN_MARKER_INCOMPLETE`. A project with no such folder in
 reach is left alone, even one whose own folder is named `discovery`:
 
 - An MCP tool counts as a **read** only if its name contains a read verb (`get`, `list`, `search`,
