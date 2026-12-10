@@ -29,9 +29,8 @@ only provenance differs.
    view and the rows you then read in full do. This is the same technique that handles an
    oversized API response — extract, then fetch selectively.
 
-   **Corrected 2026-08-11.** This step previously told you to refuse any export over roughly 200
-   rows. That number was a guess written before any real export existed, and refusing was the
-   wrong response: it pushes a human into hand-picking rows to fit an arbitrary ceiling, which
+   **Do not refuse an export for its row count** (for example, over roughly 200 rows): a ceiling
+   like that is arbitrary, and refusing pushes a human into hand-picking rows to fit it, which
    silently makes their selection the corpus boundary. Scripted triage removes the need. If an
    export is genuinely too large to triage this way, say so in `sources_failed` with the row
    count — but try the script first.

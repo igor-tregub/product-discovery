@@ -5,8 +5,8 @@ OAuth. Your workspace is the one at `<workspace>.productboard.com`. The record s
 [../evidence-record.md](../evidence-record.md); this file adds only the ProductBoard-side facts
 that cannot be derived from it.
 
-This adapter replaced a CSV file-drop path. The figures below were measured on one live
-workspace against the export it replaced; they show the *shape* of the gaps to expect, not the
+The figures below were measured on one live workspace, against the CSV export of the same
+feedback; they show the *shape* of the gaps to expect, not the
 numbers you will see. Measure your own and report them in `coverage_note`.
 
 ## What this connector can and cannot see
@@ -89,7 +89,7 @@ Archived feedback is hidden unless you pass `archived: true`; make one extra cal
 
 ## Who was speaking
 
-**This adapter used to say `speaker_role` is "usually null".** It was followed exactly: on one
+**Do not treat `speaker_role` as "usually null".** A rule saying so is followed exactly: on one
 past run most ProductBoard records carried no role, some of them direct quotations. The rule and
 the data agreed perfectly, which is why nothing noticed for a month.
 

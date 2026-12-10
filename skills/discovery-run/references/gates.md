@@ -114,16 +114,16 @@ Then, per candidate, **every capability question bearing on it — whatever its 
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/gate3_questions.py" <slug> SOL-1 SOL-25
 ```
 
-**Corrected.** This previously read "any capability question that left feasibility
-unknown", which filters on the wrong attribute: it surfaces the doubt a sketcher *admitted* and
+**Do not select "any capability question that left feasibility unknown".** That filters on the
+wrong attribute: it surfaces the doubt a sketcher *admitted* and
 hides the belief a sketcher *resolved wrongly* — and a wrong resolution reads as `high`. On one
 past run **21 of 29 capability questions attached only to high or medium solutions**, and
-**7 bore on the two the PM went on to shortlist**. The old rule would have shown 8 questions and
+**7 bore on the two the PM went on to shortlist**. That rule would have shown 8 questions and
 none of those 7.
 
 One of the seven, a single capability question about a platform limit, became **the riskiest
 assumption in the entire run**: its failure invalidated the whole shortlist at once. It was
-available at Gate 3 and invisible under the old rule.
+available at Gate 3 and invisible under that rule.
 
 Report `unmapped` questions too. A question naming no opportunity appears under no candidate, so
 without saying so it leaves the run unseen.

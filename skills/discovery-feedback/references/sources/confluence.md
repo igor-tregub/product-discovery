@@ -42,11 +42,11 @@ cheaper than redacting it afterwards.
    spaces are titled with a person's name. That is a space title, not evidence about a customer:
    do not put it in `account`, and do not let it reach an excerpt.
 
-## Dates — corrected 2026-08-11
+## Dates
 
-**An earlier version of this file said the connector cannot return a creation date. That was
-wrong, and it is worth knowing why: it was written from one probe of one response shape and
-generalised.** Both paths carry it, verified live 2026-08-11:
+**The connector can return a creation date. Do not conclude otherwise from one probe of one
+response shape: that is how the opposite, wrong belief arises.** Both paths carry it, verified
+live 2026-08-11:
 
 - **CQL search** → `results[].content.history.createdDate`, ISO (`2026-07-29T12:06:22.177Z`)
 - **Page fetch** → top-level `createdAt`, ISO, same format

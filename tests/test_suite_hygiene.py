@@ -98,5 +98,32 @@ class MainBlockIsLastTests(unittest.TestCase):
         self.assertGreater(len(names), 10)
 
 
+REPO = TESTS.parent
+CHANGE_HISTORY = re.compile(
+    r"(?i)corrected:? \d{4}-\d\d-\d\d|\*\*corrected\.\*\*|corrected away from"
+    r"|\bpreviously\b|\bused to (say|be|read)\b|\breplaced a\b"
+)
+
+
+class SkillsCarryNoChangeHistoryTests(unittest.TestCase):
+    """Skill files are instructions to a model mid-run, not a changelog.
+
+    "Corrected on <date>" and "this used to say" make the reader weigh two versions of a rule
+    instead of following one. State the rule and its reason; the history lives in git. The
+    pattern stays narrow on purpose: ordinary uses of "corrected" are legal.
+    """
+
+    def test_no_skill_file_narrates_its_own_corrections(self):
+        files = sorted((REPO / "skills").rglob("*.md"))
+        self.assertGreater(len(files), 10, "the scan is not looking at the skill files")
+        hits = []
+        for path in files:
+            lines = path.read_text(encoding="utf-8").splitlines()
+            for number, line in enumerate(lines, 1):
+                if CHANGE_HISTORY.search(line):
+                    hits.append(f"{path.relative_to(REPO)}:{number}")
+        self.assertEqual([], hits, f"change-history phrasing in skill files: {hits}")
+
+
 if __name__ == "__main__":
     unittest.main()

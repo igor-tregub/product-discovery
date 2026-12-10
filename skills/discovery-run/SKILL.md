@@ -253,7 +253,7 @@ and the plugin's hook asks the PM before each one.
 
    Write the file even when the array is empty. It is the file the next step reads, and a missing
    one makes the helper exit 2 — at which point Gate 3 falls back on the doubts the sketches
-   happened to admit, which is the rule it was corrected away from. These are also the run's
+   happened to admit, which filters on the wrong attribute. These are also the run's
    iteration triggers, so they reach Gate 2 on any later round.
 2. Re-render, run the checklist, commit (`git -C`, see
    [references/merge-and-check.md](references/merge-and-check.md)). **Gate 3.**
@@ -284,8 +284,8 @@ Set `phase: "critique"` in `state.json` first.
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_critique.py" <slug>
    ```
 
-   The returned object is the document. `critique.md` used to be free prose an agent invented,
-   which is what the PM was reading when they asked what the skill was for.
+   The returned object is the document. `critique.md` is never free prose an agent invents:
+   that is what the PM was reading when they asked what the skill was for.
 3. Draw `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/audit_sample.py" <slug> --stage summary --json` and dispatch `discovery-audit`.
    This draw is the recommendation's own evidence, plus a full scan of records the tree cites
    only through declined nodes. Amend the draft on what it finds, and carry unreachable records
