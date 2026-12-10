@@ -16,6 +16,8 @@ All notable changes to this project are recorded here. The format follows
 - CI uses `actions/checkout@v7` and `actions/setup-python@v7` (Node 24).
 - The summary drops "Owed" prompts and the write-below instruction once the prose below a block
   names each item; the demo is re-rendered and its test pins `--today` (#6, #7).
+- Summaries rendered by 0.1.0 whose prose answers their items fail `render_summary.py --check`
+  with SUMMARY_DRIFT until re-rendered once (`render_summary.py <slug>`).
 - Skill references state rules and their reasons instead of change history (#8).
 - Tighter tests: require-python ordering, a Python 3.8 syntax floor for every CLI, and
   manifest/schema source parity (#9).

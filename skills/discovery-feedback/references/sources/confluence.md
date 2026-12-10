@@ -81,7 +81,7 @@ problem that does not exist, since both paths return the date.
   **This defect would have emitted zero records, not bad ones.** No `webUrl` means no `url`, and
   a Confluence record read over MCP has no other citation available to it — `local_ref` belongs
   only to records read from a dropped file. So a collector that went looking for a `webUrl` would
-  report Confluence in `sources_failed` and looked like a source with nothing to say.
+  report Confluence in `sources_failed` and look like a source with nothing to say.
 
   **That refusal is correct, and it is not to be worked around.** A collector that cannot build a
   resolvable url does not reach for `local_ref` instead; naming a file you did not read fails

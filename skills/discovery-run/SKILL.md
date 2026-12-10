@@ -284,8 +284,8 @@ Set `phase: "critique"` in `state.json` first.
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_critique.py" <slug>
    ```
 
-   The returned object is the document. `critique.md` is never free prose an agent invents:
-   that is what the PM was reading when they asked what the skill was for.
+   The returned object is the document. `critique.md` is generated from the returned object, never
+   free prose an agent invents, because free prose left the PM unable to say what the skill was for.
 3. Draw `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/audit_sample.py" <slug> --stage summary --json` and dispatch `discovery-audit`.
    This draw is the recommendation's own evidence, plus a full scan of records the tree cites
    only through declined nodes. Amend the draft on what it finds, and carry unreachable records

@@ -194,6 +194,19 @@ class TestUnreadable(TempDirCase):
         out = json.loads(res.stdout)["hookSpecificOutput"]
         self.assertEqual("deny", out["permissionDecision"])
         self.assertIn('"x"', out["permissionDecisionReason"])
+        # Not provably a run: the reason says it could not be checked and how to release it,
+        # and does not tell the user to delete a folder that may not be a run.
+        self.assertIn("could not be checked", out["permissionDecisionReason"])
+        self.assertIn("start the session elsewhere", out["permissionDecisionReason"])
+        self.assertNotIn("delete", out["permissionDecisionReason"])
+
+    def test_unreadable_state_in_a_real_run_keeps_the_run_wording(self):
+        run = _make_run(self.runs, "bad", "done")
+        (run / "state.json").write_text("{not json", encoding="utf-8")
+        decision, reason = guard.decide(self.WRITE, self.runs)
+        self.assertEqual("deny", decision)
+        self.assertIn("unreadable state.json", reason)
+        self.assertIn("delete the run folder", reason)
 
     def test_cwd_named_discovery_fully_readable_without_runs_passes(self):
         (self.runs / "notes").mkdir(parents=True)
@@ -250,6 +263,12 @@ class TestGitRemote(TempDirCase):
             f"git -C {self.runs}/x config remote.origin.url https://e.example/x.git")[0])
         self.assertEqual("deny", self.decide("git config --add remote.o.pushurl u",
                                              cwd=self.runs / "x")[0])
+
+    def test_modern_config_subcommands(self):
+        cwd = self.runs / "x"
+        self.assertEqual("deny", self.decide("git config set remote.o.url u", cwd=cwd)[0])
+        self.assertIsNone(self.decide("git config get remote.o.url", cwd=cwd))
+        self.assertIsNone(self.decide("git config unset remote.o.url", cwd=cwd))
 
     def test_config_reads_on_a_run_pass(self):
         for command in ("git config --get remote.o.url", "git config --get-all remote.o.url",

@@ -37,7 +37,10 @@ a `<!-- generated:x -->` and its `<!-- /generated:x -->` is rewritten from `ost.
 render, so a paragraph typed inside a block is destroyed — and until it is destroyed it is
 invisible: the word count ignores it, and so does every check that reads what you wrote. Sections
 5, 6 and 7 are question sheets, not forms. Each block states what the tree already knows and lists
-what is owed; the answers go **underneath** it.
+what is still owed; the answers go **underneath** it. Open each paragraph with the item's ID in
+bold, for example `**SOL-2, the live counter**` (`SOL-n` in sections 5 and 6, `ASM-n` in section
+7). Each `Owed:` prompt drops on the next render once its ID is named in the prose directly below
+the block, and a block's instruction and guidance go once every item in it is named.
 
 If the script refuses instead of writing, it names the cause, and neither cause is repaired by
 running it again:
@@ -82,7 +85,8 @@ Part 1 carries the argument. Part 2 says how the conclusion was reached.
 **Part 1 names nothing from inside the tool.** No field name, no script name, no phase name: not
 `survives_scrutiny`, not `INF-`, not "the red-team pass", not "the ledger". Someone who has never
 heard of this tool reads part 1 and follows the argument. Evidence ids stay, because they are what
-a reader clicks.
+a reader clicks. So do the `SOL-` and `ASM-` ids that open each paragraph in sections 5 to 7: the
+render reads them to know an item is answered, and they are the one exception to the rule above.
 
 ### Part 2 — How this conclusion was reached
 

@@ -194,10 +194,15 @@ def _runs(runs: Path) -> Tuple[Optional[str], List[Tuple[str, Optional[str]]]]:
         try:
             text = (run / "state.json").read_text(encoding="utf-8")
         except (OSError, ValueError):
-            found.append((name, None))
+            # Not provably a run when the folder could not be searched at all.
+            found.append((name, _UNCHECKED if _run_status(run) is None else None))
             continue
         found.append((name, _phase_in(text)))
     return None, found
+
+
+# Phase stand-in for a child of the runs folder whose run status could not be checked.
+_UNCHECKED = "<unchecked>"
 
 
 def _phase_in(text: str) -> Optional[str]:
@@ -219,6 +224,11 @@ def _reason(tool_name: str, runs: Path, slug: str, phase: Optional[str], decisio
     if phase in ("interview", "research"):
         return (f'{_PREFIX}run "{slug}" is in {phase}; sources are read-only until '
                 f"solutioning. {tool_name} is not a read.{release}")
+    if phase == _UNCHECKED:
+        return (f'{_PREFIX}the folder "{slug}" in {runs} could not be checked (it cannot be '
+                f"searched), so it may be a run; sources stay read-only until it can be. "
+                f"{tool_name} is not a read. To release, make {Path(runs) / slug} readable or "
+                f"start the session elsewhere.")
     shown = "an unreadable state.json" if phase is None else f'unknown phase "{phase}"'
     return (f'{_PREFIX}run "{slug}" has {shown}; sources stay read-only until its '
             f"state.json names a phase. {tool_name} is not a read.{release}")

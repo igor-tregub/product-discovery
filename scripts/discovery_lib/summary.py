@@ -676,7 +676,8 @@ def drift(tree, document, ledger=None, state=None):
         if want.strip() != got.strip():
             return Problem(
                 "SUMMARY_DRIFT",
-                f"summary.md's generated region {name!r} disagrees with ost.json. Regenerate it "
-                f"— the prioritisation meeting reads summary.md and every agent reads ost.json",
+                f"summary.md's generated region {name!r} is out of date with ost.json or the prose "
+                f"below it. Re-render it — the prioritisation meeting reads summary.md and every "
+                f"agent reads ost.json",
             )
     return None
