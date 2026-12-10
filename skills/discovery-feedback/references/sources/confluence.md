@@ -63,15 +63,15 @@ Resolve `date` in this order:
 3. **`lastModified`**, only when you are recording what the page *currently asserts* rather than
    when it was written. Say so in the excerpt — a 2023 page edited last week otherwise looks new.
 
-The old step 3 (bracketing `created` with repeated CQL probes) is deleted. It was an expensive
-workaround for a problem that does not exist.
+Do not bracket `created` with repeated CQL probes: that is an expensive workaround for a
+problem that does not exist, since both paths return the date.
 
 ## Source-side choices
 
 - **`source_ref`** — the page id, never the page title (titles change; ids do not, and dedup
   keys on this).
-- **`url`** — **construct it. There is no `webUrl` field**; verified 2026-08-11, an earlier
-  version of this file named one that does not exist. The search result carries a relative
+- **`url`** — **construct it. There is no `webUrl` field**; verified 2026-08-11; do not look for
+  one, none exists. The search result carries a relative
   `url` (and an identical `content._links.webui`) such as
   `/spaces/ABC/pages/1234567890/Page+Title`. Prefix it with
   `https://<your-site-host>/wiki` to get an openable link. The page *fetch* response
@@ -80,8 +80,8 @@ workaround for a problem that does not exist.
 
   **This defect would have emitted zero records, not bad ones.** No `webUrl` means no `url`, and
   a Confluence record read over MCP has no other citation available to it — `local_ref` belongs
-  only to records read from a dropped file. So a collector following the old text would have
-  reported Confluence in `sources_failed` and looked like a source with nothing to say.
+  only to records read from a dropped file. So a collector that went looking for a `webUrl` would
+  report Confluence in `sources_failed` and looked like a source with nothing to say.
 
   **That refusal is correct, and it is not to be worked around.** A collector that cannot build a
   resolvable url does not reach for `local_ref` instead; naming a file you did not read fails

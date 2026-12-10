@@ -300,7 +300,7 @@ Set `phase: "critique"` in `state.json` first.
    Then dispatch `discovery-summary`. It refuses to write while the checklist fails.
 5. Re-run `render_summary.py <slug>` to refresh the generated regions, then
    `render_summary.py <slug> --check`. It must exit 0: the generated sections match the tree, and
-   what the agent wrote is within the budget derived from that tree. That budget is no longer a
+   what the agent wrote is within the budget derived from that tree. That budget is not a
    number anybody carries in their head — a run with more solutions buys more words — so
    `--check` prints it beside the count. `SUMMARY_TOO_LONG` is an error and not advice, and the
    run does not advance past it: the previous run's summary was 5,807 words against a stated

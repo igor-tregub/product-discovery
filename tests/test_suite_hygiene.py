@@ -102,6 +102,7 @@ REPO = TESTS.parent
 CHANGE_HISTORY = re.compile(
     r"(?i)corrected:? \d{4}-\d\d-\d\d|\*\*corrected\.\*\*|corrected away from"
     r"|\bpreviously\b|\bused to (say|be|read)\b|\breplaced a\b"
+    r"|\bearlier version\b|\bold rule\b|\bno longer a\b|\bearlier draft\b|\bthe old (text|step)\b"
 )
 
 
@@ -110,7 +111,10 @@ class SkillsCarryNoChangeHistoryTests(unittest.TestCase):
 
     "Corrected on <date>" and "this used to say" make the reader weigh two versions of a rule
     instead of following one. State the rule and its reason; the history lives in git. The
-    pattern stays narrow on purpose: ordinary uses of "corrected" are legal.
+    pattern catches the recurring phrasings only (dated corrections, "previously", "used to say",
+    "earlier version", "old rule", "no longer a"), and stays narrow on purpose so ordinary uses
+    of "corrected" or "no longer" stay legal. It is a floor, not proof the files are clean;
+    review still has to catch new phrasings.
     """
 
     def test_no_skill_file_narrates_its_own_corrections(self):

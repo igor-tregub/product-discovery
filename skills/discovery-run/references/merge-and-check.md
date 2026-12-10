@@ -171,7 +171,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_ost.py" <slug>
 ```
 
 Regenerate after every change — never edit `ost.md` directly, and never let it carry wording the
-JSON does not. **`validate_run.py` now fails on drift** (`OST_MD_DRIFT`, with the first differing
+JSON does not. **`validate_run.py` fails on drift** (`OST_MD_DRIFT`, with the first differing
 line), so a forgotten re-render is caught at the next gate rather than presented to the PM. This
 matters because the gate shows `ost.md` while every agent reads `ost.json`: a stale view lets a
 shortlist be approved against a tree that no longer exists, and nothing about the approval looks

@@ -145,7 +145,7 @@ with tests, which is a better answer than desk research: it produces something f
 than an opinion. ASM-3 in that run is a capability question with a three-day API experiment
 attached. Reserving a research round for them was considered and rejected — many are not
 researchable by an agent at all, needing client data or the partner channel. What they needed was
-to be *visible at the decision*, which is what this section now does.
+to be *visible at the decision*, which is what this section does.
 
 ## After Gate 3
 

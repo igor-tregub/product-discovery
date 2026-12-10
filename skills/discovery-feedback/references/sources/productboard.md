@@ -76,7 +76,7 @@ Archived feedback is hidden unless you pass `archived: true`; make one extra cal
 
 | Record field | From | Notes |
 |---|---|---|
-| `source_ref` | the trailing number in `displayUrl` | the note id, the same id space the old export used |
+| `source_ref` | the trailing number in `displayUrl` | the note id, the same id space the CSV export used |
 | `url` | `displayUrl`, verbatim | **Do not construct it.** The API returns the canonical one |
 | `date` | `createdAt`, first 10 chars | Not any updated timestamp, which moves when someone re-tags a note years later |
 | `excerpt` | `content` | Conversation feedback arrives with `**Customer:**`/`**Agent:**` turn prefixes; opportunity feedback as `Key: value` lines |

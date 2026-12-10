@@ -131,8 +131,8 @@ exists to avoid.
 **Keep it short enough to be read.** The budget is derived from how much there is to say:
 500 words for the argument, 60 for each alternative, risk and task, and 500 for part 2.
 `render_summary.py --check` prints it beside your word count, as `N words of argument against a
-budget of M`. It is not a target — a shorter summary is a better one — but it is no longer a
-flat limit that squeezed nine risks into 207 words.
+budget of M`. It is not a target — a shorter summary is a better one — but it is not a
+flat limit, which squeezed nine risks into 207 words.
 
 Everything you write counts: section 4, section 8, and every paragraph below a generated block.
 The blocks themselves do not.
