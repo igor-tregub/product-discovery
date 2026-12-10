@@ -12,6 +12,7 @@ the evidence behind a recommendation. The same shape of duplication put three co
 disclosure lines at 2 of 11, of 10 and of 11 for one ledger, which is why `ledger_size` and
 `graph_prefix` exist. One definition cannot drift from itself.
 """
+from __future__ import annotations
 import difflib
 import re
 

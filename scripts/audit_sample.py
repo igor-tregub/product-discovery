@@ -8,6 +8,7 @@ The sample is seeded from the slug and the stage, so it is identical on every re
 anyone can re-derive it to check the audit. Never pick the records by hand: an auditor
 choosing its own five chooses the five it already remembers.
 """
+from __future__ import annotations
 import argparse
 import json
 import sys

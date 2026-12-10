@@ -9,6 +9,7 @@ trip-wire for this module — "the first time the two disagree" — could never 
 presents ost.md and every agent reads ost.json, so a tree edited without a re-render lets a
 shortlist be approved against a view that no longer exists.
 """
+from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path

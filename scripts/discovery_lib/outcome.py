@@ -32,6 +32,7 @@ consecutive disclosure lines. `supporting` is the one figure this adds, taken fr
 `citations.node_ids`, because "how much of the research hangs off this outcome" is the question
 being asked and the reach line answers a different one.
 """
+from __future__ import annotations
 from . import citations
 from .validate import normalise
 

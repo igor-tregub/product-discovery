@@ -13,6 +13,7 @@ started and no answer is on file. The only exit code other than 0 is 2, for file
 
 Sibling of `gate3_questions.py`, which does the same job one gate later.
 """
+from __future__ import annotations
 import argparse
 import json
 import sys

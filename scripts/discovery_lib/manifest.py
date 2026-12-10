@@ -8,6 +8,7 @@ Rules are hand-written here rather than checked against `input-manifest.schema.j
 nothing in this repo validates JSON Schema in Python — the schemas are structured-output
 contracts for subagents. Same division as `market-gaps.schema.json` and `check_gaps`.
 """
+from __future__ import annotations
 import re
 
 # parse_date is borrowed rather than reimplemented so a manifest date and the record date it

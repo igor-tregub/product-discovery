@@ -8,6 +8,7 @@ Matching is on the heading text only, case-insensitive, after any leading number
 "### problem" and "## PROBLEM" are the same section. Optional sections are not checked; a brief
 that omits them has simply chosen not to say.
 """
+from __future__ import annotations
 import argparse
 import json
 import re

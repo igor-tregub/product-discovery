@@ -8,6 +8,7 @@ critique.md. That is not so: `discovery-summary` folds the surviving objections 
 (discovery-summary/SKILL.md:39), so the PM reads the objections here and the meeting reads them
 there. Two readers of one set of facts is exactly the condition that makes drift worth catching.
 """
+from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path

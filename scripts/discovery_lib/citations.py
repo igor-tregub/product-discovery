@@ -60,6 +60,7 @@ a reader the thing that actually goes wrong had been examined, when it had not â
 cannot fail in the way that matters, which is the defect this project keeps finding in its own
 instruments.
 """
+from __future__ import annotations
 import re
 
 from .validate import Problem, ledger_size

@@ -1,4 +1,4 @@
-"""The 3.10 floor: every CLI must refuse an old interpreter with a message, not a traceback."""
+"""The 3.9 floor: every CLI must refuse an old interpreter with a message, not a traceback."""
 import ast
 import io
 import sys
@@ -17,13 +17,20 @@ class RequirePythonTests(unittest.TestCase):
     def test_old_python_exits_2_with_message(self):
         from scripts.discovery_lib import requires
         err = io.StringIO()
-        fake = (3, 9, 6, "final", 0)
+        fake = (3, 8, 10, "final", 0)
         with mock.patch.object(sys, "version_info", fake), redirect_stderr(err):
             with self.assertRaises(SystemExit) as caught:
                 requires.require_python()
         self.assertEqual(caught.exception.code, 2)
-        self.assertIn("3.10", err.getvalue())
-        self.assertIn("this is 3.9", err.getvalue())
+        self.assertIn("needs Python 3.9 or newer", err.getvalue())
+        self.assertIn("this is 3.8", err.getvalue())
+
+    def test_stock_macos_python_39_passes_silently(self):
+        from scripts.discovery_lib import requires
+        err = io.StringIO()
+        with mock.patch.object(sys, "version_info", (3, 9, 6, "final", 0)), redirect_stderr(err):
+            requires.require_python()
+        self.assertEqual(err.getvalue(), "")
 
     def test_a_new_enough_python_passes_silently(self):
         from scripts.discovery_lib import requires
@@ -67,6 +74,21 @@ class RequirePythonTests(unittest.TestCase):
             with self.subTest(cli=path.name):
                 ast.parse(path.read_text(encoding="utf-8"), filename=str(path),
                           feature_version=(3, 8))
+
+    def test_every_module_postpones_annotations(self):
+        # The 3.9 floor: `str | None` in a signature is evaluated at import time on 3.9 and
+        # raises TypeError, unless the module postpones annotations. requires.py is exempt: it
+        # must parse on 3.6, which has no `from __future__ import annotations`.
+        modules = [p for p in sorted(REPO.glob("scripts/**/*.py"))
+                   if p.name != "__init__.py" and p != REQUIRES]
+        self.assertTrue(modules)
+        for path in modules:
+            with self.subTest(module=str(path.relative_to(REPO))):
+                tree = ast.parse(path.read_text(encoding="utf-8"))
+                future = [n for n in tree.body if isinstance(n, ast.ImportFrom)
+                          and n.module == "__future__"
+                          and "annotations" in [a.name for a in n.names]]
+                self.assertTrue(future, "add `from __future__ import annotations`")
 
 
 if __name__ == "__main__":

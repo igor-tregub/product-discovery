@@ -4,6 +4,7 @@ Every rule here exists because an LLM under a long context will otherwise
 violate it silently: citations get dropped, inference gets promoted to
 evidence, and named individuals leak into the ledger.
 """
+from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass

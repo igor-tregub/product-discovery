@@ -54,10 +54,9 @@ The demo critique was produced in the same pass as the run, so it is not an inde
 ## Requirements
 
 - **Claude Code.**
-- **Python 3.10 or newer**, standard library only: nothing to `pip install`. Stock macOS ships
-  `python3` 3.9; install a newer one from [python.org](https://www.python.org/downloads/) or with
-  Homebrew (`brew install python@3.12`). If `python3` is too old, the scripts say so in one line
-  and stop. The hook itself runs on Python 3.8+, so an interpreter that is merely old does not
+- **Python 3.9 or newer**, standard library only: nothing to `pip install`. The `python3` that
+  stock macOS ships (3.9) is enough. If `python3` is older, the scripts say so in one line and
+  stop. The hook itself runs on Python 3.8+, so an interpreter that is merely old does not
   disable it; a missing `python3` does (see [Safety model](#safety-model)).
 - **git**, since each run is a repo.
 
@@ -92,7 +91,7 @@ The run's own copy of the inputs is flat, as in
 cannot contain folders. The run lands in `./discovery/tallyloom`, which this repo's
 `.gitignore` already excludes. Answer the three gates as you would on a real discovery.
 
-To check the committed run against the same gates a live run must pass (needs Python 3.10+, see
+To check the committed run against the same gates a live run must pass (needs Python 3.9+, see
 [Requirements](#requirements)):
 
 ```bash
@@ -188,7 +187,7 @@ reasoning.
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
 ```
 
-CI runs the suite on Python 3.10 to 3.13.
+CI runs the suite on Python 3.9 to 3.13.
 
 ## License
 

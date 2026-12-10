@@ -6,6 +6,7 @@ expensive. This filters on relevance to the candidates and deliberately ignores 
 rating — a sketcher that resolved a capability question wrongly records `high`, and the old rule
 ("show questions that left feasibility unknown") hid exactly those.
 """
+from __future__ import annotations
 import argparse
 import json
 import sys

@@ -11,6 +11,7 @@ working directory, so the CLIs and the hook cannot disagree about where runs are
 it and each one had to decide, alone, whether a path it could not stat was absent. They
 answered differently, and the ones that answered "absent" said nothing at all.
 """
+from __future__ import annotations
 import errno
 import os
 from pathlib import Path

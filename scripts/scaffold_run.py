@@ -19,6 +19,7 @@ The initial commit must work for someone who has never configured git. A configu
 is used as it is; only a missing name or email is filled in, for that one commit and not
 written to any config: `product-discovery <product-discovery@localhost>`.
 """
+from __future__ import annotations
 import argparse
 import json
 import os

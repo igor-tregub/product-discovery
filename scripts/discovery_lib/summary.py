@@ -17,6 +17,7 @@ the two halves of the fix here: sections 5 to 7 are generated question sheets so
 answers rather than invents a container, and the budget is derived from how many questions the
 tree poses rather than fixed at a number that cannot tell one run from another.
 """
+from __future__ import annotations
 import re
 
 from . import sample, validate

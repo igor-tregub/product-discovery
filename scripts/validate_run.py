@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate a discovery run. Exit 0 = usable, 1 = invariant violated, 2 = run unreadable."""
+from __future__ import annotations
 import argparse
 import json
 import sys

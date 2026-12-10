@@ -4,6 +4,7 @@
 Fragment file shape: {"records": [...], "inference": [...]}
 Reads *.json in sorted order so merges are reproducible.
 """
+from __future__ import annotations
 import argparse
 import json
 import sys
