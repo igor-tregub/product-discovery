@@ -9,7 +9,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Python 3.9 is past end of life and has no builds for the newest Ubuntu image, so its job
+    # stays on 24.04. Stock macOS still ships 3.9, which is why the plugin keeps supporting it.
+    runs-on: ${{ matrix.python-version == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
