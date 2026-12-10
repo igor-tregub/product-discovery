@@ -9,6 +9,7 @@ from unittest import mock
 
 REPO = Path(__file__).resolve().parents[1]
 REQUIRES = REPO / "scripts" / "discovery_lib" / "requires.py"
+LIB = "scripts.discovery_lib"
 CLIS = [p for p in sorted(REPO.glob("scripts/*.py")) if p.name != "__init__.py"]
 
 
@@ -39,19 +40,33 @@ class RequirePythonTests(unittest.TestCase):
         for path in CLIS:
             with self.subTest(cli=path.name):
                 tree = ast.parse(path.read_text(encoding="utf-8"))
-                lib_imports = [
-                    n for n in tree.body
-                    if isinstance(n, ast.ImportFrom) and (n.module or "").startswith("scripts.discovery_lib")
-                ]
+                lib_imports = []  # (lineno, module, names) for every library import, nested too
+                for n in ast.walk(tree):
+                    if isinstance(n, ast.ImportFrom) and (n.module or "").startswith(LIB):
+                        lib_imports.append((n.lineno, n.module, [a.name for a in n.names]))
+                    elif isinstance(n, ast.Import):
+                        for a in n.names:
+                            if a.name.startswith(LIB):
+                                lib_imports.append((n.lineno, a.name, None))
+                lib_imports.sort(key=lambda t: t[0])
                 self.assertTrue(lib_imports)
                 first = lib_imports[0]
-                self.assertEqual(first.module, "scripts.discovery_lib.requires")
-                self.assertEqual([a.name for a in first.names], ["require_python"])
+                self.assertEqual(first[1], "scripts.discovery_lib.requires")
+                self.assertEqual(first[2], ["require_python"])
                 call_line = next((n.lineno for n in tree.body
                                   if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)
                                   and getattr(n.value.func, "id", None) == "require_python"), None)
                 self.assertIsNotNone(call_line, "require_python() is never called at module level")
-                self.assertLess(call_line, lib_imports[1].lineno)
+                for lineno, module, _ in lib_imports[1:]:
+                    self.assertLess(call_line, lineno,
+                                    f"{module} is imported at line {lineno}, before require_python()")
+
+    def test_every_cli_parses_as_py38(self):
+        # On an old interpreter newer syntax is a SyntaxError before the friendly check runs.
+        for path in CLIS:
+            with self.subTest(cli=path.name):
+                ast.parse(path.read_text(encoding="utf-8"), filename=str(path),
+                          feature_version=(3, 8))
 
 
 if __name__ == "__main__":

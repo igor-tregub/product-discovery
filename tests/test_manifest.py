@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from scripts.discovery_lib import manifest
+from scripts.discovery_lib import manifest, validate
 
 
 def entry(**over):
@@ -327,6 +327,20 @@ class SchemaParityTests(unittest.TestCase):
         schema = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(set(schema["properties"]["files"]["items"]["required"]),
                          manifest.REQUIRED_KEYS)
+
+    def test_manifest_sources_match_schema(self):
+        # SOURCES lives in validate.py, the schema's enum in JSON, and check() accepts
+        # SOURCES minus "mcp" (an mcp record is reached live, never placed as a file).
+        path = Path(__file__).resolve().parents[1] / "schema" / "input-manifest.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        enum = schema["properties"]["files"]["items"]["properties"]["source"]["enum"]
+        self.assertEqual(len(enum), len(set(enum)))
+        self.assertEqual(set(enum), validate.SOURCES - {"mcp"})
+
+    def test_mcp_source_is_refused_in_a_manifest(self):
+        problems = manifest.check({"files": [entry(source="mcp")]})
+        self.assertTrue([p for p in problems if "source" in p.message],
+                        "an mcp source in a manifest was not reported as a source problem")
 
 
 class PlacedIsRequiredTests(unittest.TestCase):
