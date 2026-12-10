@@ -89,19 +89,12 @@ Where the evidence comes from: 29 records carry this recommendation, 20 of them 
 <!-- generated:alternatives -->
 ## 5. Top three alternative solutions
 
-_Write one paragraph per solution below this block, not inside it: everything between the sentinels is regenerated from `ost.json`, and only what you write outside counts towards the word budget._
-
-_The first 3 solutions not taken to design, in tree order. The tree holds no ranking, so this is a list and not one — reorder what you write if these are not the three worth answering. Each needs the specific reason it lost: evidence weight, feasibility or effort, against the same outcome._
-
 - **SOL-2** — Leadership's live stock counter: show exact remaining units per size on the pre-order product page.
   - Opportunity OPP-1 · feasibility low · effort M
-  - Owed: **why it lost**
 - **SOL-3** — Stop a reorder at the brand's remaining allocation at checkout, and offer a 'request more' message to the brand for the excess.
   - Opportunity OPP-2 · feasibility medium · effort M
-  - Owed: **why it lost**
 - **SOL-5** — Accept remaining allocation through the Stock API so a brand's ERP can push it, the way at-once stock levels are pushed today.
   - Opportunity OPP-3 · feasibility unknown · effort L
-  - Owed: **why it lost**
 
 _Not listed here: 2 further sketched solutions. `ost.md` has the full list._
 <!-- /generated:alternatives -->
@@ -115,10 +108,6 @@ _Not listed here: 2 further sketched solutions. `ost.md` has the full list._
 
 <!-- generated:risks -->
 ## 6. Risks
-
-_Write one paragraph per row below this block, not inside it: everything between the sentinels is regenerated from `ost.json`, and only what you write outside counts towards the word budget._
-
-_One row per pursued solution per category. Each paragraph says what could go wrong, why it is plausible in this run and not in general, and what it would cost. Fold in the critique's surviving objections that bear on delivery._
 
 - **SOL-1** — Show a band (Available, Limited, Last units) on each pre-order style, with thresholds the brand sets, computed from the brand's remaining allocation.
   - **delivery**
@@ -146,26 +135,18 @@ _One row per pursued solution per category. Each paragraph says what could go wr
 <!-- generated:tasks -->
 ## 7. Tasks to validate and mitigate
 
-_Write one task per assumption below this block, not inside it: everything between the sentinels is regenerated from `ost.json`, and only what you write outside counts towards the word budget._
-
-_Riskiest first, then tree order. Each task names **how it could be falsified** and **the cheapest test** that would do it — cheapest in days and access, not in ambition._
-
 - **ASM-1** _(riskiest)_ — During an open window, most brands with caps upload remaining allocation at least weekly, so no band is more than seven days out of date.
   - Type: usability · tests SOL-4
   - The tree records a test for this one; read it in `ost.md`
-  - Owed: **how it could be falsified**, **the cheapest test**
 - **ASM-2** — Brands with caps will switch bands on for their collections when they set the thresholds themselves.
   - Type: desirability · tests SOL-1
   - The tree records a test for this one; read it in `ost.md`
-  - Owed: **how it could be falsified**, **the cheapest test**
 - **ASM-3** — A Limited or Last units band brings reorders forward rather than putting retailers off, so the in-window reorder rate rises and the short-confirm rate does not.
   - Type: viability · tests SOL-1
   - The tree records a test for this one; read it in `ost.md`
-  - Owed: **how it could be falsified**, **the cheapest test**
 - **ASM-4** — A pre-order line can carry a quantity through the at-once stock import without order confirmation treating it as stock on hand.
   - Type: feasibility · tests SOL-4
   - The tree records a test for this one; read it in `ost.md`
-  - Owed: **how it could be falsified**, **the cheapest test**
 <!-- /generated:tasks -->
 
 **ASM-1, the riskiest.** Falsified if fewer than five of eight randomly chosen brands with caps send their allocation twice a week for two weeks running, or if more than one line in five differs from what they later confirm. Cheapest test: ten working days of email, no build, in the last fortnight of an AW27 window.

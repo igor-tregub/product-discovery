@@ -45,9 +45,9 @@ units, and recommends brand-controlled availability bands fed by a CSV allocatio
 | [`audit-gate-2.json`](examples/demo-run/audit-gate-2.json) | The precision audit, which honestly reports that it could open none of its sample |
 | [`brief.md`](examples/demo-run/brief.md), [`input-manifest.json`](examples/demo-run/input-manifest.json), [`state.json`](examples/demo-run/state.json) | What went in, and the run's own record of its gates |
 
-In `summary.md`, the regions between `<!-- generated:… -->` markers are rendered from the tree
-and list what each section owes (for example "Owed: **why it lost**"); the prose written under
-each block is what supplies it.
+In `summary.md`, the regions between `<!-- generated:… -->` markers are rendered from the tree.
+While a section is being written they list what it owes (for example "Owed: **why it lost**"),
+and each prompt disappears once the prose below the block names that item.
 
 The demo critique was produced in the same pass as the run, so it is not an independent review.
 
