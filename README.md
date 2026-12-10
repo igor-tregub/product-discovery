@@ -45,9 +45,9 @@ units, and recommends brand-controlled availability bands fed by a CSV allocatio
 | [`audit-gate-2.json`](examples/demo-run/audit-gate-2.json) | The precision audit, which honestly reports that it could open none of its sample |
 | [`brief.md`](examples/demo-run/brief.md), [`input-manifest.json`](examples/demo-run/input-manifest.json), [`state.json`](examples/demo-run/state.json) | What went in, and the run's own record of its gates |
 
-In `summary.md`, the regions between `<!-- generated:… -->` markers are rendered from the tree
-and list what each section owes (for example "Owed: **why it lost**"); the prose written under
-each block is what supplies it.
+In `summary.md`, the regions between `<!-- generated:… -->` markers are rendered from the tree.
+While a section is being written they list what it owes (for example "Owed: **why it lost**"),
+and each prompt disappears once the prose below the block names that item.
 
 The demo critique was produced in the same pass as the run, so it is not an independent review.
 
@@ -136,8 +136,13 @@ The plugin ships a `PreToolUse` hook ([`hooks/write_guard.py`](hooks/write_guard
 run in every runs directory it can find from the session (`DISCOVERY_RUNS_DIR` or `./discovery`,
 `$CLAUDE_PROJECT_DIR/discovery`, and the runs directory holding the folder you started in) and
 applies the strictest rule any of them asks for. A run is a folder holding `state.json`,
-`ost.json` and `evidence.json`, as the run skill creates them. A project with no such folder in
-reach is left alone, even one whose own folder is named `discovery`:
+`ost.json` and `evidence.json`, as the run skill creates them. If `ost.json` or `evidence.json`
+is deleted from a run, the guard stops treating it as a run; `validate_run.py` reports this as
+`RUN_MARKER_INCOMPLETE`. A project with no such folder in reach is left alone, even one whose own
+folder is named `discovery`. The one exception: if you start a session in a folder named
+`discovery` that cannot be listed, or that holds a child whose status cannot be checked (a folder
+you cannot read, a symlink loop), every non-read MCP call is denied, because that child may be a
+run. To release it, make the child readable, or start the session elsewhere.
 
 - An MCP tool counts as a **read** only if its name contains a read verb (`get`, `list`, `search`,
   `fetch`, …) and no write verb (`create`, `update`, `send`, …).
@@ -146,8 +151,9 @@ reach is left alone, even one whose own folder is named `discovery`:
   constrains nothing.
 - A tool it cannot classify is treated as a write. That includes tools that write nothing, such
   as a browser's `navigate`, which are blocked while a run is in its early phases.
-- In every phase it blocks `git push`, `git bundle`, `git remote add`, and setting a remote URL
-  on a repo inside a folder holding a run.
+- In every phase it blocks `git push`, `git bundle`, `git remote add`, `git remote set-url`, and
+  setting a remote URL through `git config` (reading or unsetting one is fine) on a repo inside a
+  folder holding a run.
 
 The limits, plainly. The hook is a `python3` command: if no `python3` is on your `PATH`, the
 hook cannot run and nothing is guarded. It covers MCP tools only, so a REST call made with `curl`

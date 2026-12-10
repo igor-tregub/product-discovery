@@ -33,8 +33,8 @@ and is worth writing into `source_access` — and leave the searching to collect
    - `text ~ "<term>" ORDER BY created DESC`
    - Add `AND project IN (…)` only if the interview named projects.
 
-   **Always pass a narrow `fields` list — and do not include `project`.** Corrected 2026-08-11:
-   the previously recommended `["key","summary","created","project"]` **still overflows**
+   **Always pass a narrow `fields` list — and do not include `project`.** The list
+   `["key","summary","created","project"]` **still overflows**
    (73k characters, 1,230 lines for 50 issues) because `project` expands to a full object with
    avatar urls. Use `["key","summary","created"]` and scope the project in the JQL instead
    (`AND project = DTCT`), which returns inline. Verified both directions live.

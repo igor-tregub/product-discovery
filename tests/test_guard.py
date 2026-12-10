@@ -180,6 +180,39 @@ class TestUnreadable(TempDirCase):
         res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(repo / "svc")})
         self.assertEqual("", res.stdout)
 
+    def test_cwd_named_discovery_that_cannot_be_listed_denies(self):
+        _make_run(self.runs, "x", "research")
+        os.chmod(self.runs, 0o311)  # searchable, not listable
+        self.addCleanup(os.chmod, self.runs, 0o755)
+        res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(self.runs)})
+        self.assertEqual("deny", json.loads(res.stdout)["hookSpecificOutput"]["permissionDecision"])
+
+    def test_cwd_named_discovery_with_an_unsearchable_child_denies(self):
+        _make_run(self.runs, "x", "research")
+        self.lock(self.runs / "x")
+        res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(self.runs)})
+        out = json.loads(res.stdout)["hookSpecificOutput"]
+        self.assertEqual("deny", out["permissionDecision"])
+        self.assertIn('"x"', out["permissionDecisionReason"])
+        # Not provably a run: the reason says it could not be checked and how to release it,
+        # and does not tell the user to delete a folder that may not be a run.
+        self.assertIn("could not be checked", out["permissionDecisionReason"])
+        self.assertIn("start the session elsewhere", out["permissionDecisionReason"])
+        self.assertNotIn("delete", out["permissionDecisionReason"])
+
+    def test_unreadable_state_in_a_real_run_keeps_the_run_wording(self):
+        run = _make_run(self.runs, "bad", "done")
+        (run / "state.json").write_text("{not json", encoding="utf-8")
+        decision, reason = guard.decide(self.WRITE, self.runs)
+        self.assertEqual("deny", decision)
+        self.assertIn("unreadable state.json", reason)
+        self.assertIn("delete the run folder", reason)
+
+    def test_cwd_named_discovery_fully_readable_without_runs_passes(self):
+        (self.runs / "notes").mkdir(parents=True)
+        res = _hook({"tool_name": self.WRITE, "tool_input": {}, "cwd": str(self.runs)})
+        self.assertEqual("", res.stdout)
+
     def test_git_guard_still_applies_to_a_locked_runs_dir(self):
         _make_run(self.runs, "x", "done")
         self.lock(self.runs)
@@ -230,6 +263,35 @@ class TestGitRemote(TempDirCase):
             f"git -C {self.runs}/x config remote.origin.url https://e.example/x.git")[0])
         self.assertEqual("deny", self.decide("git config --add remote.o.pushurl u",
                                              cwd=self.runs / "x")[0])
+
+    def test_modern_config_subcommands(self):
+        cwd = self.runs / "x"
+        self.assertEqual("deny", self.decide("git config set remote.o.url u", cwd=cwd)[0])
+        self.assertIsNone(self.decide("git config get remote.o.url", cwd=cwd))
+        self.assertIsNone(self.decide("git config unset remote.o.url", cwd=cwd))
+
+    def test_config_reads_on_a_run_pass(self):
+        for command in ("git config --get remote.o.url", "git config --get-all remote.o.url",
+                        "git config --get-regexp remote", "git config -l",
+                        "git config remote.o.url", "git config --unset remote.o.url",
+                        "git config --file f remote.o.url", "git config remote.o.url --file f",
+                        "git config --global --get remote.o.url"):
+            with self.subTest(command=command):
+                self.assertIsNone(self.decide(command, cwd=self.runs / "x"))
+
+    def test_config_writes_on_a_run_still_deny(self):
+        for command in ("git config remote.o.url u", "git config --add remote.o.pushurl u",
+                        "git config --replace-all remote.o.url u",
+                        "git config --global remote.o.url u",
+                        "git config --file f remote.o.url u",
+                        "git config remote.o.url u --file f"):
+            with self.subTest(command=command):
+                self.assertEqual("deny", self.decide(command, cwd=self.runs / "x")[0])
+
+    def test_one_off_remote_override_push_denied(self):
+        for command in ("git -c remote.o.url=u push o", "git --config-env=remote.o.url=V push"):
+            with self.subTest(command=command):
+                self.assertEqual("deny", self.decide(command, cwd=self.runs / "x")[0])
 
     def test_other_config_passes(self):
         self.assertIsNone(self.decide(f"git -C {self.runs}/x config user.name someone"))

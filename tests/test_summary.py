@@ -856,5 +856,107 @@ class DocumentsWrittenBeforeTheSplitTests(unittest.TestCase):
         self.assertIn("The argument, at length.", out)
 
 
+
+class TestAnsweredScaffolding(unittest.TestCase):
+    """Sections 5-7 are a question sheet while they are being written, and a finished document
+    once they are. An `Owed:` prompt left under an item the prose below already answers reads as
+    a task nobody did, so each prompt goes once the prose directly below the block names its ID,
+    and the instruction and guidance go once every item in the block is answered."""
+
+    def tree(self):
+        return tree(solutions=[solution("SOL-1"), solution("SOL-2"), solution("SOL-3"),
+                               solution("SOL-4", "design")],
+                    assumptions=[assumption("ASM-1", parent="SOL-4", riskiest=True),
+                                 assumption("ASM-2", parent="SOL-4")])
+
+    @staticmethod
+    def below(document, region, prose):
+        """Put prose directly below a generated block, where the author is told to write."""
+        return document.replace(summary._close(region),
+                                summary._close(region) + "\n\n" + prose + "\n", 1)
+
+    def alternatives_item(self, document, sid):
+        """The lines of one item in the alternatives region, up to the next item."""
+        region = summary._extract(document, "alternatives")
+        start = region.index(f"- **{sid}**")
+        nxt = region.find("\n- **", start + 1)
+        return region[start:nxt if nxt != -1 else len(region)]
+
+    def answer_everything(self, document):
+        document = self.below(document, "alternatives", "**SOL-1**, **SOL-2** and **SOL-3** lost.")
+        document = self.below(document, "risks", "**SOL-4** could fail three ways.")
+        return self.below(document, "tasks", "**ASM-1** first, then **ASM-2**.")
+
+    def test_no_document_frame_unchanged(self):
+        t = self.tree()
+        frame = summary.render_frame(t)
+        self.assertEqual(frame, summary.render_frame(t, document=None))
+        self.assertEqual(frame.count("Owed:"), 3 + 2)
+
+    def test_owed_line_dropped_for_named_solution(self):
+        t = self.tree()
+        doc = self.below(summary.refresh(t, summary.render_frame(t)), "alternatives",
+                         "**SOL-2** lost on evidence weight.")
+        out = summary.refresh(t, doc)
+        self.assertNotIn("Owed", self.alternatives_item(out, "SOL-2"))
+        self.assertIn("Owed", self.alternatives_item(out, "SOL-1"))
+        self.assertIn("Owed", self.alternatives_item(out, "SOL-3"))
+        self.assertIn("_Write ", summary._extract(out, "alternatives"))
+
+    def test_all_answered_drops_write_below_and_guidance(self):
+        t = self.tree()
+        out = summary.refresh(t, self.answer_everything(summary.render_frame(t)))
+        for name in ("alternatives", "risks", "tasks"):
+            region = summary._extract(out, name)
+            self.assertNotIn("_Write ", region, name)
+            self.assertNotIn("Owed:", region, name)
+        # Only the scaffolding goes: the items and their facts stay.
+        self.assertIn("- **SOL-2**", summary._extract(out, "alternatives"))
+        self.assertIn("**delivery**", summary._extract(out, "risks"))
+        self.assertIn("Type: viability", summary._extract(out, "tasks"))
+        self.assertNotIn("_The first", summary._extract(out, "alternatives"))
+        self.assertNotIn("_One row per", summary._extract(out, "risks"))
+        self.assertNotIn("_Riskiest first", summary._extract(out, "tasks"))
+
+    def test_prefix_id_does_not_answer(self):
+        t = self.tree()
+        out = summary.refresh(t, self.below(summary.render_frame(t), "alternatives",
+                                            "**SOL-10** is a different solution."))
+        self.assertIn("Owed", self.alternatives_item(out, "SOL-1"))
+
+    def test_id_named_in_a_later_section_does_not_answer(self):
+        t = self.tree()
+        out = summary.refresh(t, self.below(summary.render_frame(t), "tasks",
+                                            "SOL-2 comes up again here."))
+        self.assertIn("Owed", self.alternatives_item(out, "SOL-2"))
+
+    def test_empty_blocks_keep_their_text(self):
+        t = tree(solutions=[], assumptions=[])
+        doc = summary.render_frame(t)
+        self.assertEqual(summary.refresh(t, doc), doc)
+        self.assertIn("_Write ", summary._extract(doc, "tasks"))
+
+    def test_answered_ids_reads_only_the_prose_below_the_block(self):
+        t = self.tree()
+        doc = self.below(summary.render_frame(t), "alternatives", "SOL-2 and ASM-1, not SOL-3a or XSOL-4.")
+        self.assertEqual(summary.answered_ids(doc, "alternatives"), {"SOL-2", "ASM-1"})
+        self.assertEqual(summary.answered_ids(doc, "risks"), set())
+        self.assertEqual(summary.answered_ids("no regions at all", "risks"), set())
+
+    def test_drift_flags_a_pre_release_render(self):
+        t = self.tree()
+        document = self.answer_everything(summary.render_frame(t))
+        problem = summary.drift(t, document)
+        self.assertIsNotNone(problem)
+        self.assertEqual(problem.code, "SUMMARY_DRIFT")
+        self.assertIsNone(summary.drift(t, summary.refresh(t, document)))
+
+    def test_refresh_is_idempotent(self):
+        t = self.tree()
+        for doc in (summary.render_frame(t), self.answer_everything(summary.render_frame(t)),
+                    self.below(summary.render_frame(t), "alternatives", "SOL-2 lost.")):
+            once = summary.refresh(t, doc)
+            self.assertEqual(summary.refresh(t, once), once)
+
 if __name__ == "__main__":
     unittest.main()

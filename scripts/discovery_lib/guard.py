@@ -95,6 +95,17 @@ def _holds_a_run(folder: Path) -> bool:
     return any(is_run_dir(folder / name, unknown=False) for name in names)
 
 
+def _may_hold_a_run(folder: Path) -> bool:
+    """Whether `folder` holds a run or might: it cannot be listed (other than being absent), or
+    a child's status cannot be told. Fails closed, for the one folder a session is rooted in."""
+    try:
+        with os.scandir(str(folder)) as it:
+            names = [entry.name for entry in it]
+    except OSError as exc:
+        return exc.errno not in _ABSENT
+    return any(_run_status(folder / name) is not False for name in names)
+
+
 def runs_dirs_for(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Path]:
     """Every runs directory a session at `cwd` might be working under, deduplicated.
 
@@ -103,7 +114,9 @@ def runs_dirs_for(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Path
 
     - `runs_dir_for(cwd)`: `DISCOVERY_RUNS_DIR`, else `cwd/discovery`;
     - `$CLAUDE_PROJECT_DIR/discovery`, when Claude Code names the project;
-    - `cwd` or any ancestor of it named `discovery` that holds a run;
+    - `cwd` named `discovery` that holds a run or might (it, or a child of it, cannot be
+      listed or searched): the session is rooted there, so unknown fails closed;
+    - any ancestor of `cwd` named `discovery` that plainly holds a run;
     - the parent of `cwd` or of any ancestor that is a run (see `is_run_dir`), which finds
       a runs directory with a custom name.
 
@@ -117,8 +130,9 @@ def runs_dirs_for(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Path
         found.append(Path(project).expanduser() / "discovery")
     here = _real(cwd)
     for folder in [here] + list(here.parents):
-        if folder.name == "discovery" and _holds_a_run(folder):
-            found.append(folder)
+        if folder.name == "discovery":
+            if _may_hold_a_run(folder) if folder == here else _holds_a_run(folder):
+                found.append(folder)
         if folder.parent != folder and is_run_dir(folder, unknown=False):
             found.append(folder.parent)
     unique: List[Path] = []
@@ -180,10 +194,15 @@ def _runs(runs: Path) -> Tuple[Optional[str], List[Tuple[str, Optional[str]]]]:
         try:
             text = (run / "state.json").read_text(encoding="utf-8")
         except (OSError, ValueError):
-            found.append((name, None))
+            # Not provably a run when the folder could not be searched at all.
+            found.append((name, _UNCHECKED if _run_status(run) is None else None))
             continue
         found.append((name, _phase_in(text)))
     return None, found
+
+
+# Phase stand-in for a child of the runs folder whose run status could not be checked.
+_UNCHECKED = "<unchecked>"
 
 
 def _phase_in(text: str) -> Optional[str]:
@@ -205,6 +224,11 @@ def _reason(tool_name: str, runs: Path, slug: str, phase: Optional[str], decisio
     if phase in ("interview", "research"):
         return (f'{_PREFIX}run "{slug}" is in {phase}; sources are read-only until '
                 f"solutioning. {tool_name} is not a read.{release}")
+    if phase == _UNCHECKED:
+        return (f'{_PREFIX}the folder "{slug}" in {runs} could not be checked (it cannot be '
+                f"searched), so it may be a run; sources stay read-only until it can be. "
+                f"{tool_name} is not a read. To release, make {Path(runs) / slug} readable or "
+                f"start the session elsewhere.")
     shown = "an unreadable state.json" if phase is None else f'unknown phase "{phase}"'
     return (f'{_PREFIX}run "{slug}" has {shown}; sources stay read-only until its '
             f"state.json names a phase. {tool_name} is not a read.{release}")
@@ -313,8 +337,39 @@ def _adds_a_remote(args: List[str]) -> bool:
         rest = [a for a in args[1:] if not a.startswith("-")]
         return bool(rest) and rest[0] in ("add", "set-url")
     if args[0] == "config":
-        return any(_REMOTE_URL_KEY.fullmatch(a) for a in args[1:])
+        return _config_sets_a_remote_url(args[1:])
     return False
+
+
+# `git config` options that take their value as the next argument, and the ones that only read
+# or remove a value.
+_CONFIG_ARG_OPTIONS = {"-f", "--file", "--blob"}
+_CONFIG_READ_OPTIONS = {"--get", "--get-all", "--get-regexp", "--list", "-l", "--unset",
+                        "--unset-all"}
+
+
+def _config_sets_a_remote_url(args: List[str]) -> bool:
+    """Whether `git config <args>` writes a remote URL key: the key is there and a value follows
+    it, or `--add` / `--replace-all` is given. Reads and unsets pass; anything else is a write."""
+    options, words = set(), []
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in _CONFIG_ARG_OPTIONS:
+            skip = True
+        elif arg.startswith("-"):
+            options.add(arg)
+        else:
+            words.append(arg)
+    keys = [i for i, w in enumerate(words) if _REMOTE_URL_KEY.fullmatch(w)]
+    if not keys:
+        return False
+    if options & {"--add", "--replace-all"}:
+        return True
+    if options & _CONFIG_READ_OPTIONS:
+        return False
+    return len(words) > keys[0] + 1
 
 
 def _segments(command: str) -> Iterable[str]:
@@ -325,7 +380,7 @@ def git_remote_decision(command: str, cwd, runs: Path) -> Optional[Tuple[str, st
     """("deny", reason) when `command` would give a run repo a remote or copy it off the machine.
 
     A git invocation counts when its subcommand is `push` or `bundle`, `remote add` /
-    `remote set-url`, or `config` with a `remote.<name>.url` / `pushurl` key, and it targets a
+    `remote set-url`, or `config` setting a `remote.<name>.url` / `pushurl` key, and it targets a
     run under `runs` (see `is_run_dir`): a `-C` (or `--git-dir`/`--work-tree`) inside one, the
     working directory inside one when there is none — following any `cd` earlier in the same
     command — or the command text naming a path in one (see `_names_a_run`). Being in the runs

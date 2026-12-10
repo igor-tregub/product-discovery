@@ -48,9 +48,18 @@ OST = {"outcome": {"id": "OUT-1"}, "opportunities": [], "solutions": [], "assump
 EVIDENCE = {"records": [], "inference": []}
 
 
+GIT_LOCATION_VARS = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+                     "GIT_COMMON_DIR")
+
+
+def _git_env() -> dict:
+    """The environment minus variables that would point git at some other repository."""
+    return {k: v for k, v in os.environ.items() if k not in GIT_LOCATION_VARS}
+
+
 def _git(run: Path, *args: str, check: bool = True) -> "subprocess.CompletedProcess":
     return subprocess.run(["git", "-C", str(run), *args], capture_output=True, text=True,
-                          check=check)
+                          check=check, env=_git_env())
 
 
 def _has(run: Path, key: str, env_names: "tuple[str, ...]") -> bool:
@@ -75,11 +84,11 @@ def _write_json(path: Path, data: dict) -> None:
 def _warn_if_enclosing_repo_sees(base: Path, run: Path) -> None:
     """A user-owned runs-level .gitignore is kept, so check it actually hides the run."""
     inside = subprocess.run(["git", "-C", str(base), "rev-parse", "--is-inside-work-tree"],
-                            capture_output=True, text=True)
+                            capture_output=True, text=True, env=_git_env())
     if inside.returncode != 0 or inside.stdout.strip() != "true":
         return
     ignored = subprocess.run(["git", "-C", str(base), "check-ignore", "-q", str(run)],
-                             capture_output=True, text=True)
+                             capture_output=True, text=True, env=_git_env())
     if ignored.returncode == 1:
         print(f"warning: the parent repo will see this run's files, because {base}/.gitignore "
               f"does not cover it \u2014 add `{base.name}/` to that repo's .gitignore",

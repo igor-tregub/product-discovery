@@ -51,6 +51,33 @@ class CLIHarness(unittest.TestCase):
             capture_output=True, text=True, env=self.env, cwd=str(REPO))
 
 
+class TestValidateRunMarker(CLIHarness):
+    def _complete_run(self):
+        self.write("state.json", {})
+        self.write("evidence.json", {"records": [], "inference": []})
+        self.write("ost.json", tree_with([]))
+
+    def _assert_names_marker(self, missing):
+        self._complete_run()
+        (self.run / missing).unlink()
+        res = self.run_cli("validate_run.py", "demo", "--today", "2026-08-11")
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("RUN_MARKER_INCOMPLETE", res.stderr)
+        self.assertIn(missing, res.stderr)
+        self.assertIn("checkout --", res.stderr)
+
+    def test_missing_evidence_names_the_marker(self):
+        self._assert_names_marker("evidence.json")
+
+    def test_missing_ost_names_the_marker(self):
+        self._assert_names_marker("ost.json")
+
+    def test_missing_run_folder_keeps_old_message(self):
+        res = self.run_cli("validate_run.py", "ghost", "--today", "2026-08-11")
+        self.assertEqual(res.returncode, 2)
+        self.assertNotIn("RUN_MARKER_INCOMPLETE", res.stderr)
+
+
 class TestValidateRunCLI(CLIHarness):
     def test_valid_run_exits_zero_and_prints_ok(self):
         self.write("evidence.json", {"records": [VALID_RECORD], "inference": []})

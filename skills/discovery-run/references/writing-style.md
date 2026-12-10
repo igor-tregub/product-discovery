@@ -28,8 +28,7 @@ where someone will click a citation. These rules apply to `summary.md`, `critiqu
    intuition"; "no channel carries client voice unmediated"; a draft claim the critique "correctly
    calls near-tautological"; and "Inference is quarantined and is not load-bearing". From
    `market-research.md` and `feedback.md`: "corroboration", once and twice. Count the word you
-   quote, not its family — `critique.md` has "corroborated" and no "corroboration", and an
-   earlier draft of this rule named it here on a stem count. Each of these is a common idea
+   quote, not its family — `critique.md` has "corroborated" and no "corroboration". Each of these is a common idea
    wearing an uncommon word: not in the evidence, the opposite of what we expected, nobody heard
    it first-hand, it says the same thing twice, set aside and not usable as proof, backing up.
    Nothing checks this — it is the one rule here with no mechanical guard, which is why the
@@ -42,8 +41,8 @@ alternative, risk and task the frame poses, and 500 for part 2.
 `scripts/render_summary.py --check` prints it beside the count. Only what you write outside the
 generated regions counts.
 
-The old rule was a flat 1,500 words that was never raised. It is raised deliberately, on a
-measurement, rather than quietly exceeded: a reviewer called the summary's risks unreadable, and
+The budget is derived from the tree, not a flat 1,500 words, and it is raised deliberately, on a
+measurement, rather than quietly exceeded. A flat limit failed: a reviewer called the summary's risks unreadable, and
 they were the most compressed section in the document at 23 words each, against 196 words per item
 in `solutions.md`, which the same reviewer preferred. At 23 words there is no room for a subject,
 a verb and a reason. The derived number is still a ceiling and not a target — a summary that

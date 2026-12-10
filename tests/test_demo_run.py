@@ -32,7 +32,9 @@ class TestTheDemoRunPassesItsOwnGates(unittest.TestCase):
             capture_output=True, text=True, env=self.env, cwd=str(REPO))
 
     def test_demo_run_validates(self):
-        for script, args in (("validate_run.py", ("demo-run",)),
+        # The date is pinned: the demo's evidence ages, and a staleness warning that appears on
+        # its own one day would be a test that changes result with the calendar.
+        for script, args in (("validate_run.py", ("demo-run", "--today", "2026-12-09")),
                              ("render_summary.py", ("demo-run", "--check")),
                              ("render_critique.py", ("demo-run", "--check"))):
             with self.subTest(script=script):
@@ -40,6 +42,9 @@ class TestTheDemoRunPassesItsOwnGates(unittest.TestCase):
                 self.assertEqual(0, res.returncode,
                                  f"{script} {' '.join(args)} exited {res.returncode}:\n"
                                  f"{res.stdout}\n{res.stderr}")
+                if script == "validate_run.py":
+                    self.assertTrue(res.stdout.rstrip().endswith("OK — 0 warning(s)"),
+                                    f"validate_run.py did not end clean:\n{res.stdout}")
 
 
 class TestTheDemoRunShipsNoGitFiles(unittest.TestCase):

@@ -253,7 +253,7 @@ and the plugin's hook asks the PM before each one.
 
    Write the file even when the array is empty. It is the file the next step reads, and a missing
    one makes the helper exit 2 — at which point Gate 3 falls back on the doubts the sketches
-   happened to admit, which is the rule it was corrected away from. These are also the run's
+   happened to admit, which filters on the wrong attribute. These are also the run's
    iteration triggers, so they reach Gate 2 on any later round.
 2. Re-render, run the checklist, commit (`git -C`, see
    [references/merge-and-check.md](references/merge-and-check.md)). **Gate 3.**
@@ -284,8 +284,8 @@ Set `phase: "critique"` in `state.json` first.
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_critique.py" <slug>
    ```
 
-   The returned object is the document. `critique.md` used to be free prose an agent invented,
-   which is what the PM was reading when they asked what the skill was for.
+   The returned object is the document. `critique.md` is generated from the returned object, never
+   free prose an agent invents, because free prose left the PM unable to say what the skill was for.
 3. Draw `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/audit_sample.py" <slug> --stage summary --json` and dispatch `discovery-audit`.
    This draw is the recommendation's own evidence, plus a full scan of records the tree cites
    only through declined nodes. Amend the draft on what it finds, and carry unreachable records
@@ -300,7 +300,7 @@ Set `phase: "critique"` in `state.json` first.
    Then dispatch `discovery-summary`. It refuses to write while the checklist fails.
 5. Re-run `render_summary.py <slug>` to refresh the generated regions, then
    `render_summary.py <slug> --check`. It must exit 0: the generated sections match the tree, and
-   what the agent wrote is within the budget derived from that tree. That budget is no longer a
+   what the agent wrote is within the budget derived from that tree. That budget is not a
    number anybody carries in their head — a run with more solutions buys more words — so
    `--check` prints it beside the count. `SUMMARY_TOO_LONG` is an error and not advice, and the
    run does not advance past it: the previous run's summary was 5,807 words against a stated

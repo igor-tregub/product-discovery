@@ -15,8 +15,28 @@ require_python()
 from scripts.discovery_lib import (  # noqa: E402
     citations, cli, manifest, model, outcome, paths, prose, render, validate,
 )
+from scripts.discovery_lib.guard import RUN_FILES  # noqa: E402
 
 cli.escape_unencodable_output()
+
+
+def _marker_incomplete(slug: str) -> "str | None":
+    """The RUN_MARKER_INCOMPLETE line when the run folder has state.json but has lost another
+    of the files the write guard reads as a run, else None (the caller keeps its own message).
+
+    The guard treats a folder as a run only when it holds every file in RUN_FILES, so a run
+    that lost ost.json or evidence.json is silently unguarded. Say so, and how to restore it.
+    """
+    run = paths.run_dir(slug)
+    if paths.look(run / "state.json")[0] is None:
+        return None
+    missing = [n for n in RUN_FILES if n != "state.json" and paths.look(run / n)[0] is None]
+    if not missing:
+        return None
+    names = " and ".join(missing)
+    restore = "; ".join(f"git -C {run} checkout -- {n}" for n in missing)
+    return (f"RUN_MARKER_INCOMPLETE: {run} is missing {names}, so the write guard no longer "
+            f"treats this folder as a run. Restore it with: {restore}")
 
 
 def _grandfathered_rules(slug: str) -> "tuple[list, validate.Problem | None]":
@@ -224,7 +244,7 @@ def main() -> int:
         tree = model.load(paths.ost_path(args.slug))
         ledger = model.load(paths.evidence_path(args.slug))
     except (FileNotFoundError, ValueError) as exc:
-        print(str(exc), file=sys.stderr)
+        print(_marker_incomplete(args.slug) or str(exc), file=sys.stderr)
         return 2
 
     gaps, gaps_problem = _market_gaps(args.slug)

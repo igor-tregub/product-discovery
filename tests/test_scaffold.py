@@ -142,6 +142,21 @@ class TestScaffold(ScaffoldHarness):
         self.assertTrue((elsewhere / "demo" / "state.json").is_file())
         self.assertFalse((self.work / "discovery").exists())
 
+    def test_inherited_git_dir_is_ignored(self):
+        outer = self.root / "outer"
+        outer.mkdir()
+        self.git("init", "-q", str(outer))
+        env = {**self.env, "GIT_DIR": str(outer / ".git"), "GIT_WORK_TREE": str(outer)}
+        res = self.scaffold("demo", env=env)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        run = self.work / "discovery" / "demo"
+        self.assertTrue((run / ".git").is_dir())
+        self.assertEqual(self.git("-C", str(run), "log", "--format=%s").split("\n")[:-1],
+                         ["demo: scaffold"])
+        head = subprocess.run(["git", "-C", str(outer), "rev-parse", "HEAD"],
+                              capture_output=True, text=True, env=self.env)
+        self.assertNotEqual(head.returncode, 0)
+
     def test_missing_git_exits_2_with_one_line(self):
         empty = self.root / "emptybin"
         empty.mkdir()
