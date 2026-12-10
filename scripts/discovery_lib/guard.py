@@ -327,8 +327,39 @@ def _adds_a_remote(args: List[str]) -> bool:
         rest = [a for a in args[1:] if not a.startswith("-")]
         return bool(rest) and rest[0] in ("add", "set-url")
     if args[0] == "config":
-        return any(_REMOTE_URL_KEY.fullmatch(a) for a in args[1:])
+        return _config_sets_a_remote_url(args[1:])
     return False
+
+
+# `git config` options that take their value as the next argument, and the ones that only read
+# or remove a value.
+_CONFIG_ARG_OPTIONS = {"-f", "--file", "--blob"}
+_CONFIG_READ_OPTIONS = {"--get", "--get-all", "--get-regexp", "--list", "-l", "--unset",
+                        "--unset-all"}
+
+
+def _config_sets_a_remote_url(args: List[str]) -> bool:
+    """Whether `git config <args>` writes a remote URL key: the key is there and a value follows
+    it, or `--add` / `--replace-all` is given. Reads and unsets pass; anything else is a write."""
+    options, words = set(), []
+    skip = False
+    for arg in args:
+        if skip:
+            skip = False
+        elif arg in _CONFIG_ARG_OPTIONS:
+            skip = True
+        elif arg.startswith("-"):
+            options.add(arg)
+        else:
+            words.append(arg)
+    keys = [i for i, w in enumerate(words) if _REMOTE_URL_KEY.fullmatch(w)]
+    if not keys:
+        return False
+    if options & {"--add", "--replace-all"}:
+        return True
+    if options & _CONFIG_READ_OPTIONS:
+        return False
+    return len(words) > keys[0] + 1
 
 
 def _segments(command: str) -> Iterable[str]:
@@ -339,7 +370,7 @@ def git_remote_decision(command: str, cwd, runs: Path) -> Optional[Tuple[str, st
     """("deny", reason) when `command` would give a run repo a remote or copy it off the machine.
 
     A git invocation counts when its subcommand is `push` or `bundle`, `remote add` /
-    `remote set-url`, or `config` with a `remote.<name>.url` / `pushurl` key, and it targets a
+    `remote set-url`, or `config` setting a `remote.<name>.url` / `pushurl` key, and it targets a
     run under `runs` (see `is_run_dir`): a `-C` (or `--git-dir`/`--work-tree`) inside one, the
     working directory inside one when there is none — following any `cd` earlier in the same
     command — or the command text naming a path in one (see `_names_a_run`). Being in the runs

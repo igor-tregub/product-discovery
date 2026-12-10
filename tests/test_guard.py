@@ -251,6 +251,29 @@ class TestGitRemote(TempDirCase):
         self.assertEqual("deny", self.decide("git config --add remote.o.pushurl u",
                                              cwd=self.runs / "x")[0])
 
+    def test_config_reads_on_a_run_pass(self):
+        for command in ("git config --get remote.o.url", "git config --get-all remote.o.url",
+                        "git config --get-regexp remote", "git config -l",
+                        "git config remote.o.url", "git config --unset remote.o.url",
+                        "git config --file f remote.o.url", "git config remote.o.url --file f",
+                        "git config --global --get remote.o.url"):
+            with self.subTest(command=command):
+                self.assertIsNone(self.decide(command, cwd=self.runs / "x"))
+
+    def test_config_writes_on_a_run_still_deny(self):
+        for command in ("git config remote.o.url u", "git config --add remote.o.pushurl u",
+                        "git config --replace-all remote.o.url u",
+                        "git config --global remote.o.url u",
+                        "git config --file f remote.o.url u",
+                        "git config remote.o.url u --file f"):
+            with self.subTest(command=command):
+                self.assertEqual("deny", self.decide(command, cwd=self.runs / "x")[0])
+
+    def test_one_off_remote_override_push_denied(self):
+        for command in ("git -c remote.o.url=u push o", "git --config-env=remote.o.url=V push"):
+            with self.subTest(command=command):
+                self.assertEqual("deny", self.decide(command, cwd=self.runs / "x")[0])
+
     def test_other_config_passes(self):
         self.assertIsNone(self.decide(f"git -C {self.runs}/x config user.name someone"))
         self.assertIsNone(self.decide("git config remote.origin.url u"))

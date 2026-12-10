@@ -147,7 +147,7 @@ reach is left alone, even one whose own folder is named `discovery`:
 - A tool it cannot classify is treated as a write. That includes tools that write nothing, such
   as a browser's `navigate`, which are blocked while a run is in its early phases.
 - In every phase it blocks `git push`, `git bundle`, `git remote add`, and setting a remote URL
-  on a repo inside a folder holding a run.
+  through `git config` (reading one is fine) on a repo inside a folder holding a run.
 
 The limits, plainly. The hook is a `python3` command: if no `python3` is on your `PATH`, the
 hook cannot run and nothing is guarded. It covers MCP tools only, so a REST call made with `curl`
