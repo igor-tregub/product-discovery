@@ -48,9 +48,15 @@ variable, wherever the dispatch mentions a script or schema. Also tell it to rea
 
 1. Read the PM's brief document and chat context. **If the PM has no brief, offer the template**,
    [references/brief-template.md](references/brief-template.md), and let them choose: either copy
-   it to `$RUN/brief.md` for them to fill in, or fill it with them through Q&A, one section at a
-   time, writing their answers into `$RUN/brief.md`. Anything they cannot answer is written as
-   "unknown", never guessed.
+   it to `$RUN/brief.md` for them to fill in, or fill it with them through Q&A, writing their
+   answers into `$RUN/brief.md`. Anything they cannot answer is written as "unknown", never
+   guessed.
+
+   **Ask one question at a time**, one template field per message: ask it, wait for the answer,
+   write it into `$RUN/brief.md`, then ask the next. Never list several questions in one
+   message, not even the fields of one section. A PM handed six questions at once answers the
+   easy ones and skips the rest. The same holds for every question you put to the PM in this
+   phase, outcome framing included.
 2. Follow [references/outcome-framing.md](references/outcome-framing.md). **Do not proceed to
    research with a solution-shaped root** unless the PM insists after being told why.
 3. Seed the tree: opportunities you can already justify, each with evidence or
