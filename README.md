@@ -68,8 +68,8 @@ claude plugin install product-discovery@product-discovery
 ```
 
 Then, in Claude Code, type `/product-discovery:discovery-run`, or ask Claude to start a discovery
-run. If you have no brief, the run offers a template and can fill it in with you, one section at
-a time.
+run. If you have no brief, the run offers a template and can fill it in with you, one question
+at a time.
 
 ## Run the demo yourself
 
