@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-14
+
 ### Changed
 - Filling in the brief by Q&A asks one question per message, one template field at a time,
   instead of a whole section at once. Every other interview question follows the same rule.
