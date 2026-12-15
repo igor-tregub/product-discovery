@@ -5,7 +5,7 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
 At a glance, the plugin is 7 skills, 13 on-demand reference documents, 17 library modules,
-13 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
+14 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
 ## The shape of a run
@@ -191,6 +191,7 @@ on is an exit code, not the agent's reading of some output.
 | `gate3_questions.py` | Groups capability questions by the candidate they bear on |
 | `render_critique.py` | Renders `critique.md` from `critique.json` |
 | `render_summary.py` | Writes the summary frame; `--check` enforces drift and the word budget |
+| `continue_full.py` | Turns a quick run into a full one, back at Gate 2, keeping the evidence and tree |
 | `amend_record.py` | Corrects a record's excerpt while keeping the previous text and the reason |
 | `record_reread.py` | Records that a passage was re-read after a record it cites was amended |
 
