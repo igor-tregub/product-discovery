@@ -6,6 +6,23 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- One-command demo: `/product-discovery:discovery-run demo` runs the packaged Tallyloom example to a
+  finished summary with no questions from the run and nothing to clone. It is the only run that may
+  confirm its own gates, and `validate_run.py` checks it against the packaged files
+  (`DEMO_MARK_INVALID`) (#11).
+- Quick runs: `/product-discovery:discovery-run quick` takes a first look at your own topic. You
+  still answer every gate. It asks six questions if you have no brief, offers no second research
+  round, designs one bet and skips the second
+  audit, and its summary opens with a notice saying so (#11).
+- "Continue this as a full run" takes a quick run back to Gate 2 with its evidence and tree
+  (`continue_full.py`).
+
+### Changed
+- `render_summary.py --check` fails a full run whose second audit is not saved as
+  `audit-summary.json` (`SUMMARY_AUDIT_MISSING`). A run finished earlier without that file fails
+  only if you check it again.
+
 ## [0.1.3] - 2026-12-14
 
 ### Changed

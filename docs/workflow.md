@@ -4,8 +4,8 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 `summary.md`: the phases, the gates, the files a run produces, and the scripts that check them.
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
-At a glance, the plugin is 7 skills, 13 on-demand reference documents, 16 library modules,
-13 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
+At a glance, the plugin is 7 skills, 14 on-demand reference documents, 17 library modules,
+14 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
 ## The shape of a run
@@ -41,7 +41,8 @@ else is a subagent it dispatches. Collectors are isolated so raw excerpts never 
 conversation. The critique and the audit are isolated so neither reviews work it had a hand in.
 
 A run allows at most 2 research rounds. There is no unattended mode: the run never moves past a
-gate without your answer.
+gate without your answer. The packaged demo is the one exception, described under
+[Quick runs and the demo](#quick-runs-and-the-demo).
 
 ### Phase 1: interview
 
@@ -100,10 +101,29 @@ did not read.
 The summary is written into a generated frame, under a word budget derived from the tree. The run
 is committed and set to `done`.
 
+## Quick runs and the demo
+
+A quick run is a first look. `state.json` carries `"mode": "quick"`, and the run follows the same
+phases with four differences: without a brief it asks six questions instead of every template field,
+Gate 2 offers no further round, Gate 3 recommends one bet (the top
+solution plus anything it cannot ship without), and the second audit is skipped. `summary.md` opens
+with a generated notice saying so. On a full run, `render_summary.py --check` fails until
+`audit-summary.json` holds the second audit.
+
+`continue_full.py` turns a quick run into a full one. It goes back to Gate 2, keeps the evidence,
+the tree and every id, and renames the quick summary and critique with `-quick`. Designed solutions
+become sketches again until you settle the shortlist a second time, and `SHORTLIST_MISMATCH` fails
+the run if its designs then differ from what you chose.
+
+The demo is a quick run on the packaged Tallyloom inputs, and the only run that confirms its own
+gates. `validate_run.py` compares its brief and its files with the packaged ones before each
+gate, checks that every record came from those files, and raises `DEMO_MARK_INVALID` otherwise. The gate log records the demo, not you,
+as the one who decided.
+
 ## What each gate checks mechanically
 
 Before every gate the run executes `validate_run.py`, which must exit 0. Across the library the
-tool can raise 63 named problem codes, among them: a citation to a record that does not exist,
+tool can raise 66 named problem codes, among them: a citation to a record that does not exist,
 an opportunity with no evidence that is not flagged as unsupported, inference cited as evidence,
 an opportunity with no disposition after Gate 3, an undisposed market gap, a node whose text does
 not fit the diagram, and a person's name or email address in a record.
@@ -147,7 +167,7 @@ re-rendered and compared; agent prose has to be read to be checked.
 | `solutions.md` | `discovery-solution` | Shortlist designs, separating verified from assumed |
 | `audit-gate-2.json`, `audit-summary.json` | `discovery-audit` | Per-record verdicts and unreachable records |
 | `critique.json`, `critique.md` | `discovery-critique`, then `render_critique.py` | The red-team review |
-| `summary.md` | `render_summary.py`, then `discovery-summary` | The deliverable: a frame with 8 generated regions, and the argument written into it |
+| `summary.md` | `render_summary.py`, then `discovery-summary` | The deliverable: a frame with 8 generated regions, plus a notice on quick runs, and the argument written into it |
 
 `inbox/` and `evidence-fragments/` hold raw material and are git-ignored inside the run.
 
@@ -191,6 +211,7 @@ on is an exit code, not the agent's reading of some output.
 | `gate3_questions.py` | Groups capability questions by the candidate they bear on |
 | `render_critique.py` | Renders `critique.md` from `critique.json` |
 | `render_summary.py` | Writes the summary frame; `--check` enforces drift and the word budget |
+| `continue_full.py` | Turns a quick run into a full one, back at Gate 2, keeping the evidence and tree |
 | `amend_record.py` | Corrects a record's excerpt while keeping the previous text and the reason |
 | `record_reread.py` | Records that a passage was re-read after a record it cites was amended |
 
@@ -211,6 +232,7 @@ on is an exit code, not the agent's reading of some output.
 | `outcome.py` | The Gate 2 outcome review |
 | `guard.py` | The write-protection hook's decisions |
 | `cli.py` | Shared setup for every entry point |
+| `mode.py` | Whether a run is quick or the demo, and what that requires |
 | `requires.py` | The Python version check every script runs first |
 
 The JSON schemas in `schema/` are passed to subagents as structured-output contracts: evidence

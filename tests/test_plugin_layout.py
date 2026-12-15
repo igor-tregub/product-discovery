@@ -102,5 +102,66 @@ class TestSkills(unittest.TestCase):
         self.assertIn("- Which sources are in scope, and the search terms\n\nAsk:", gate1)
 
 
+class TestQuickModeInstructions(unittest.TestCase):
+    """The skill text names commands, files and one printed line; each must be the real one."""
+
+    LINE = "demo run verified: it may confirm its own gates"
+
+    def skill(self, path):
+        return (SKILLS / path).read_text(encoding="utf-8")
+
+    def test_quick_mode_names_every_command_and_mark(self):
+        text = self.skill("discovery-run/references/quick-mode.md")
+        for needed in ('scaffold_run.py" <slug> --quick', 'scaffold_run.py" --demo',
+                       'continue_full.py" <slug>', '"decided_by": "demo"', self.LINE):
+            with self.subTest(needed=needed):
+                self.assertIn(needed, text)
+
+    def test_the_line_the_skill_waits_for_is_the_one_the_validator_prints(self):
+        self.assertIn(f'print("{self.LINE}")',
+                      (REPO / "scripts" / "validate_run.py").read_text(encoding="utf-8"))
+
+    def test_the_run_skill_and_the_gates_point_to_quick_mode(self):
+        self.assertIn("references/quick-mode.md", self.skill("discovery-run/SKILL.md"))
+        self.assertIn("quick-mode.md", self.skill("discovery-run/references/gates.md"))
+
+    def test_asking_for_the_demo_always_starts_a_new_run(self):
+        # Step 1 of the run skill resumes a folder that matches the topic, and a finished demo
+        # sits in `tallyloom`: without this the second "run the demo" reports the first.
+        text = " ".join(self.skill("discovery-run/references/quick-mode.md").split())
+        self.assertIn("Asking for the demo always starts a new one", text)
+        step_1 = self.skill("discovery-run/SKILL.md").split("## Start or resume")[1].split("\n2. ")[0]
+        self.assertIn("quick-mode.md", step_1)
+
+    def test_every_demo_dispatch_carries_the_five_file_limit(self):
+        text = " ".join(self.skill("discovery-run/references/quick-mode.md").split())
+        self.assertIn("Say so in every dispatch", text)
+
+    def test_the_short_brief_asks_once_per_section_gate_1_requires(self):
+        # A required section nobody asks about reaches Gate 1 as "unknown" without the PM ever
+        # having been given the chance to answer it.
+        from scripts.brief_check import REQUIRED_SECTIONS
+        text = self.skill("discovery-run/references/quick-mode.md")
+        table = text.split("## The short brief")[1].split("\n## ")[0]
+        rows = re.findall(r"^\| \d \| ([^|]+?) \| [^|]+\? \|$", table, re.M)
+        self.assertEqual(sorted(REQUIRED_SECTIONS), sorted(rows))
+
+    def test_the_interview_step_points_quick_runs_to_the_short_brief(self):
+        phase_1 = self.skill("discovery-run/SKILL.md").split("## Phase 1")[1].split("\n2. ")[0]
+        self.assertIn("quick-mode.md", phase_1)
+
+    def test_continuing_offers_to_fill_the_brief(self):
+        text = self.skill("discovery-run/references/quick-mode.md")
+        self.assertIn("brief.md", text.split("## Continuing as a full run")[1])
+
+    def test_the_run_skill_saves_both_audits(self):
+        text = self.skill("discovery-run/SKILL.md")
+        self.assertIn("$RUN/audit-gate-2.json", text)
+        self.assertIn("$RUN/audit-summary.json", text)
+
+    def test_the_summary_skill_allows_for_a_quick_run(self):
+        self.assertIn('"mode": "quick"', self.skill("discovery-summary/SKILL.md"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -33,7 +33,7 @@ consecutive disclosure lines. `supporting` is the one figure this adds, taken fr
 being asked and the reach line answers a different one.
 """
 from __future__ import annotations
-from . import citations
+from . import citations, mode
 from .validate import normalise
 
 # What a PM may answer. `kept` is not a non-answer: an outcome the research confirmed is the
@@ -123,6 +123,10 @@ def stale_confirmation(tree, state) -> "str | None":
     # validate_run.py already raises STATE_UNREADABLE — and saying it twice from one file reads
     # as two faults.
     if not isinstance(state, dict):
+        return None
+    # A continued run has solutions from its quick pass and is back in front of Gate 2. The
+    # question is about to be asked, and failing here would push the agent to answer it.
+    if mode.reopened(state):
         return None
 
     outcome = (tree or {}).get("outcome") or {}

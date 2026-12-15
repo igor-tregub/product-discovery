@@ -21,8 +21,14 @@ The summary-stage precision audit must also have run. If it has not, stop and sa
 checklist proves every citation *resolves*, which is not the same as the source saying what the
 record claims, and this document exists to be quoted with its citations clicked.
 
+**A quick run is the exception.** When `state.json` has `"mode": "quick"`, that audit is skipped on
+purpose. Say so in section 8: the second audit was not run, so nobody checked whether the evidence
+set aside at the shortlist argues against the recommendation. The notice at the top of the document
+is generated; never edit, move or soften it.
+
 `render_summary.py <slug> --check` must exit 0 before the summary is considered done. It catches
-a generated section edited by hand and an over-budget argument, and it is the only mechanical
+a generated section edited by hand, an over-budget argument and a full run with no second audit
+(`audit-summary.json`), and it is the only mechanical
 check on this document.
 
 ## The frame is generated; you write between the blocks

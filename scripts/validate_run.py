@@ -14,7 +14,7 @@ from scripts.discovery_lib.requires import require_python  # noqa: E402
 require_python()
 
 from scripts.discovery_lib import (  # noqa: E402
-    citations, cli, manifest, model, outcome, paths, prose, render, validate,
+    citations, cli, manifest, mode, model, outcome, paths, prose, render, validate,
 )
 from scripts.discovery_lib.guard import RUN_FILES  # noqa: E402
 
@@ -272,6 +272,13 @@ def main() -> int:
     outcome_problem = _outcome_confirmation(args.slug, tree)
     if outcome_problem:
         errors.append(outcome_problem)
+    state = mode.read_state(paths.run_dir(args.slug))
+    demo_problem = mode.demo_problem(paths.run_dir(args.slug), state, ledger)
+    if demo_problem:
+        errors.append(demo_problem)
+    shortlist_problem = mode.shortlist_problem(tree, state)
+    if shortlist_problem:
+        errors.append(shortlist_problem)
 
     # After the tree's own checks and before grandfathering, so a run that predates this pass
     # can exempt itself by code like any other rule. The synthesis documents are the ones here
@@ -433,8 +440,9 @@ def main() -> int:
         for code, count in sorted(suppressed.items()):
             print(f"GRANDFATHERED {code}: {count} problem(s) downgraded by state.json")
         for code in refused:
-            print(f"REFUSED EXEMPTION {code}: may not be grandfathered; "
-                  f"a run cannot waive this on a customer's behalf")
+            why = ("a run cannot vouch for its own demo mark" if code == "DEMO_MARK_INVALID"
+                   else "a run cannot waive this on a customer's behalf")
+            print(f"REFUSED EXEMPTION {code}: may not be grandfathered; {why}")
         volunteered = exempt - unattributed
         print(f"ATTRIBUTION SURFACE: {unattributed} of {total} record(s) name no speaker_role "
               f"and carry a kind this validator does not ask for one. Nothing checks whose "
@@ -527,6 +535,10 @@ def main() -> int:
               + ". Not a defect: it says where the argument rests on assertion, not that it is "
                 "wrong to.")
         if not errors:
+            # The run skill confirms a gate by itself only on seeing this line, so it is printed
+            # for the verified demo and for nothing else. Absent means stop and ask.
+            if mode.is_demo(state):
+                print("demo run verified: it may confirm its own gates")
             print(f"OK — {len(warnings)} warning(s)")
 
     return 1 if errors else 0

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write or check the generated regions of summary.md.
 
-Exit 0 = written, or in sync and within budget. 1 = drifted, over budget, or unparseable.
+Exit 0 = written, or in sync and within budget. 1 = drifted, over budget, unparseable, or a full
+run with no second audit (`--check` only).
 2 = run unreadable.
 
 Writing is not a full overwrite. The agent's prose lives outside the generated regions, and a
@@ -20,7 +21,7 @@ from scripts.discovery_lib.requires import require_python  # noqa: E402
 
 require_python()
 
-from scripts.discovery_lib import cli, model, paths, summary  # noqa: E402
+from scripts.discovery_lib import cli, mode, model, paths, summary  # noqa: E402
 
 cli.escape_unencodable_output()
 
@@ -90,6 +91,9 @@ def main() -> int:
             return _unparseable(exc)
 
         problems = ([drifted] if drifted else []) + errors
+        audit_missing = mode.audit_problem(paths.run_dir(args.slug), state)
+        if audit_missing:
+            problems.append(audit_missing)
         for problem in problems:
             print(f"ERROR   {problem.code}: {problem.message}")
         if problems:

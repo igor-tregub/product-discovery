@@ -94,8 +94,9 @@ DISPOSITIONS = {"shortlisted", "runner_up", "owned_elsewhere", "declined", "not_
 
 # A run may declare it predates a quality rule. It may not waive these on a customer's behalf:
 # the excerpts are permanent in the runs repo, which is safe only because that repo is
-# forbidden a remote, and the run is not the party with standing to consent.
-NEVER_GRANDFATHERABLE = frozenset({"PII_FIELD", "PII_VALUE"})
+# forbidden a remote, and the run is not the party with standing to consent. Nor may it vouch for
+# its own demo mark, which is what lets the demo pass a gate without a person.
+NEVER_GRANDFATHERABLE = frozenset({"PII_FIELD", "PII_VALUE", "DEMO_MARK_INVALID"})
 
 
 @dataclass(frozen=True)
@@ -1147,7 +1148,7 @@ def grandfather(errors: list, warnings: list, rules: list | None) -> tuple[list,
 
     `refused` is a sorted list of listed codes that are in NEVER_GRANDFATHERABLE and so were
     not exempted: a run may honestly predate a quality rule, but it cannot waive a customer's
-    privacy on that customer's behalf. Those errors stay errors. The refusal is reported for
+    privacy on that customer's behalf, or declare itself the demo. Those errors stay errors. The refusal is reported for
     the same reason a suppression is — silently ignoring the request would be indistinguishable
     from an exemption that quietly did nothing, which is the defect this function exists to
     prevent.

@@ -677,6 +677,7 @@ class TestRenderSummaryCLI(CLIHarness):
                         "disposition": "shortlisted"}])
         t["outcome"]["statement"] = self.STATEMENT
         self.write("ost.json", t)
+        self.write("audit-summary.json", {"stage": "summary"})
         return self.run / "summary.md"
 
     def test_writes_the_frame_and_reports_the_path(self):
@@ -1427,6 +1428,7 @@ class TestRenderSummarySourcesFailed(CLIHarness):
                                            "parent": "OUT-1", "evidence": ["EV-1"],
                                            "confidence": "low"}]))
         self.write("state.json", state)
+        self.write("audit-summary.json", {"stage": "summary"})
 
     def test_failures_recorded_in_state_reach_the_summary(self):
         self._seed({"sources_failed": [{"source": "gong", "reason": "no connector"}]})
@@ -2602,6 +2604,12 @@ class TestGate2OutcomeCLI(CLIHarness):
         self.assertIn("2 records collected", out)
         self.assertIn("1 support the outcome, an opportunity or a solution", out)
 
+    def test_a_quick_run_reports_no_further_round(self):
+        self.seed(state={"mode": "quick", "iterations_used": 0, "iterations_max": 0})
+        res = self.gate2()
+        self.assertEqual(0, res.returncode, res.stderr)
+        self.assertIn("0 of 0, none still available", res.stdout)
+
     def test_an_unset_baseline_says_so_rather_than_printing_nothing(self):
         # An absent line and "not set" look identical to a reader only if the line is missing.
         self.seed()
@@ -3052,6 +3060,165 @@ class TestUncitedParagraphsCLI(CLIHarness):
         line = self.line(self.validate().stdout)
         for alarm in ("error", "must", "fix", "should", "missing", "fail"):
             self.assertNotIn(alarm, line.lower())
+
+
+class TestDemoMarkInValidateCLI(CLIHarness):
+    """The demo may confirm its own gates, so the mark that allows it has to be earned.
+
+    The run skill waits for LINE. Every way of carrying the mark without being the packaged demo
+    must both fail the run and withhold that line.
+    """
+
+    LINE = "demo run verified: it may confirm its own gates"
+
+    def scaffold(self, *args):
+        env = dict(self.env, HOME=str(self.runs / "nohome"), GIT_CONFIG_NOSYSTEM="1")
+        res = subprocess.run([sys.executable, str(REPO / "scripts" / "scaffold_run.py"), *args],
+                             capture_output=True, text=True, env=env, cwd=str(REPO))
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.run = Path(res.stdout.strip())
+        self.write("ost.json", tree_with([]))
+
+    def seed_demo(self, slug="demo-x"):
+        self.scaffold(slug, "--demo", "--today", "2026-12-14")
+
+    def edit(self, name, change):
+        data = json.loads((self.run / name).read_text(encoding="utf-8"))
+        change(data)
+        self.write(name, data)
+
+    def validate(self):
+        return self.run_cli("validate_run.py", self.run.name, "--today", "2026-12-14")
+
+    def test_a_packaged_demo_is_verified(self):
+        self.seed_demo()
+        res = self.validate()
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        lines = res.stdout.rstrip().splitlines()
+        self.assertEqual(lines[-2], self.LINE)
+        self.assertTrue(lines[-1].startswith("OK"), lines[-1])
+
+    def test_each_way_of_faking_the_mark_fails(self):
+        def extra_file(document):
+            document["files"].append(dict(document["files"][0], filename="acme.csv"))
+
+        fakes = {
+            "brief-edited": lambda: (self.run / "brief.md").write_bytes(
+                (self.run / "brief.md").read_bytes() + b"\n"),
+            "brief-gone": lambda: (self.run / "brief.md").unlink(),
+            "extra-file": lambda: self.edit("input-manifest.json", extra_file),
+            "manifest-gone": lambda: (self.run / "input-manifest.json").unlink(),
+            "manifest-broken": lambda: (self.run / "input-manifest.json").write_text("{ no"),
+            "not-quick": lambda: self.edit("state.json", lambda d: d.update(mode="full")),
+            "file-swapped": lambda: (self.run / "inbox" / "local" / "calls.csv").write_text(
+                "our,own,customers\n"),
+            "file-gone": lambda: (self.run / "inbox" / "local" / "calls.csv").unlink(),
+            "connector-record": lambda: self.write(
+                "evidence.json", {"records": [VALID_RECORD], "inference": []}),
+        }
+        for name, fake in fakes.items():
+            with self.subTest(fake=name):
+                self.seed_demo(name)
+                fake()
+                res = self.validate()
+                self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+                self.assertIn("ERROR   DEMO_MARK_INVALID", res.stdout)
+                self.assertNotIn(self.LINE, res.stdout)
+
+    def test_a_demo_stays_verified_once_its_own_evidence_is_in(self):
+        self.seed_demo()
+        record = dict(VALID_RECORD, source="local", access_mode="file", url=None,
+                      local_ref="calls.csv", export_date="2026-12-14")
+        self.write("evidence.json", {"records": [record], "inference": []})
+        entry = json.loads((self.run / "input-manifest.json").read_text())["files"][0]
+        self.edit("state.json", lambda d: d["input_files_dispatched"].update(
+            {"calls.csv": {"rounds": [1], "entry": entry}}))
+        res = self.validate()
+        self.assertEqual(res.returncode, 0, res.stdout)
+        self.assertIn(self.LINE, res.stdout)
+
+    def test_a_mark_added_to_a_real_run_fails(self):
+        self.scaffold("real")
+        self.edit("state.json", lambda d: d.update(demo=True, mode="quick"))
+        (self.run / "brief.md").write_text("# Our own brief\n", encoding="utf-8")
+        res = self.validate()
+        self.assertEqual(res.returncode, 1, res.stdout)
+        self.assertIn("ERROR   DEMO_MARK_INVALID", res.stdout)
+        self.assertNotIn(self.LINE, res.stdout)
+
+    def test_the_mark_cannot_be_grandfathered(self):
+        self.seed_demo()
+        (self.run / "brief.md").write_text("# Our own brief\n", encoding="utf-8")
+        self.edit("state.json", lambda d: d.update(grandfathered_rules=["DEMO_MARK_INVALID"]))
+        res = self.validate()
+        self.assertEqual(res.returncode, 1, res.stdout)
+        refusal = next(ln for ln in res.stdout.splitlines() if ln.startswith("REFUSED EXEMPTION"))
+        self.assertIn("DEMO_MARK_INVALID", refusal)
+        self.assertNotIn("customer", refusal)
+        self.assertNotIn(self.LINE, res.stdout)
+
+    def test_any_other_error_withholds_the_line(self):
+        self.seed_demo()
+        self.edit("ost.json", lambda d: d["outcome"].update(metric=None))
+        res = self.validate()
+        self.assertEqual(res.returncode, 1, res.stdout)
+        self.assertNotIn("DEMO_MARK_INVALID", res.stdout)
+        self.assertNotIn(self.LINE, res.stdout)
+
+    def test_a_quick_run_on_real_data_is_never_verified(self):
+        self.scaffold("topic", "--quick")
+        res = self.validate()
+        self.assertEqual(res.returncode, 0, res.stdout)
+        self.assertNotIn(self.LINE, res.stdout)
+
+
+class TestSummaryAuditCheck(CLIHarness):
+    """A full run's summary is quoted with its citations clicked, so its audit must have run.
+
+    Until this check, only an instruction said so. A quick run skips that audit by design and
+    its summary says as much.
+    """
+
+    def check(self, state=None, audit=None):
+        self.write("evidence.json", {"records": [VALID_RECORD], "inference": []})
+        self.write("ost.json", tree_with([{"id": "OPP-1", "need": "n", "framing": "pain",
+                                           "parent": "OUT-1", "evidence": ["EV-1"],
+                                           "confidence": "low"}]))
+        if state is not None:
+            (self.run / "state.json").write_text(state, encoding="utf-8")
+        for name in ("summary.md", "audit-summary.json"):
+            if (self.run / name).exists():
+                (self.run / name).unlink()
+        if audit is not None:
+            (self.run / "audit-summary.json").write_text(audit, encoding="utf-8")
+        written = self.run_cli("render_summary.py", "demo")
+        self.assertEqual(written.returncode, 0, written.stdout + written.stderr)
+        return self.run_cli("render_summary.py", "demo", "--check")
+
+    def test_a_full_run_needs_the_second_audit(self):
+        for audit in (None, "{ not json", "[]", "{}", '{"stage": "gate-2"}'):
+            with self.subTest(audit=audit):
+                res = self.check(audit=audit)
+                self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+                self.assertIn("ERROR   SUMMARY_AUDIT_MISSING", res.stdout)
+                self.assertIn("audit-summary.json", res.stdout)
+
+    def test_a_full_run_with_the_second_audit_passes(self):
+        res = self.check(audit='{"stage": "summary"}')
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_a_misspelled_or_unreadable_mode_still_needs_it(self):
+        for state in ('{"mode": "Quick"}', "{ not json"):
+            with self.subTest(state=state):
+                res = self.check(state=state)
+                self.assertEqual(res.returncode, 1, res.stdout)
+                self.assertIn("SUMMARY_AUDIT_MISSING", res.stdout)
+
+    def test_a_quick_run_does_not_need_it(self):
+        res = self.check(state='{"mode": "quick"}')
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("Quick run: a first look",
+                      (self.run / "summary.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

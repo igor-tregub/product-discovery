@@ -1,6 +1,6 @@
 ---
 name: discovery-run
-description: Run an automated Product Discovery — interview the PM to frame a measurable outcome, dispatch parallel feedback and market research agents, build an evidence-cited Opportunity Solution Tree, and produce a red-teamed prioritisation recommendation. Use when a PM wants to start, resume, or continue a product discovery.
+description: Run an automated Product Discovery — interview the PM to frame a measurable outcome, dispatch parallel feedback and market research agents, build an evidence-cited Opportunity Solution Tree, and produce a red-teamed prioritisation recommendation. Use when a PM wants to start, resume, or continue a product discovery, take a quick first look at a topic, or run the plugin's demo.
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/*")
 ---
 
@@ -24,8 +24,13 @@ variable, wherever the dispatch mentions a script or schema. Also tell it to rea
 ## Start or resume
 
 1. If the PM named an existing slug, or a run folder matches their topic, read `state.json` and
-   follow [references/gates.md](references/gates.md) resume rules. Say where things stand.
-2. Otherwise scaffold the run — slug is lowercase letters, digits and hyphens:
+   follow [references/gates.md](references/gates.md) resume rules. Say where things stand. Asking for
+   the demo is not resuming one: see [references/quick-mode.md](references/quick-mode.md).
+2. **If they asked for a quick run or the demo**, scaffold it as
+   [references/quick-mode.md](references/quick-mode.md) says, and follow that page wherever it
+   differs from this one. The same page applies when you resume a run whose `state.json` has
+   `"mode": "quick"`, and when the PM asks to continue one as a full run.
+3. Otherwise scaffold the run — slug is lowercase letters, digits and hyphens:
 
    ```bash
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/scaffold_run.py" <slug>
@@ -57,6 +62,9 @@ variable, wherever the dispatch mentions a script or schema. Also tell it to rea
    message, not even the fields of one section. A PM handed six questions at once answers the
    easy ones and skips the rest. The same holds for every question you put to the PM in this
    phase, outcome framing included.
+
+   On a quick run, ask the six questions in
+   [references/quick-mode.md](references/quick-mode.md) instead of every template field.
 2. Follow [references/outcome-framing.md](references/outcome-framing.md). **Do not proceed to
    research with a solution-shaped root** unless the PM insists after being told why.
 3. Seed the tree: opportunities you can already justify, each with evidence or
@@ -211,7 +219,8 @@ their claims. Each writes a fragment and returns a manifest. Then:
 4. Run the integrity checklist. Fix errors before gating.
 5. Draw the precision sample with `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/audit_sample.py" <slug> --stage gate-2 --json` and
    dispatch `discovery-audit` with it, as a subagent that collected none of it. Pass
-   `${CLAUDE_PLUGIN_ROOT}/schema/audit.schema.json` as the structured-output schema.
+   `${CLAUDE_PLUGIN_ROOT}/schema/audit.schema.json` as the structured-output schema. Save what it
+   returns as `$RUN/audit-gate-2.json`.
 6. Dispatch both skills in `mode: synthesis` to write `feedback.md` and `market-research.md`.
    Market research also returns its "genuinely behind" findings as structured gaps matching
    `${CLAUDE_PLUGIN_ROOT}/schema/market-gaps.schema.json`. Assign the `GAP-` ids yourself, as you do
@@ -235,6 +244,7 @@ their claims. Each writes a fragment and returns a manifest. Then:
 9. Commit the run repo — `git -C`, never `cd`, per the commit section of
    [references/merge-and-check.md](references/merge-and-check.md).
 10. **Gate 2** — present the audit result and any unreachable records as a click-list for the PM.
+    A quick run offers no further round.
 
 ## Phase 3 — solutioning (→ Gate 3)
 
@@ -262,7 +272,8 @@ and the plugin's hook asks the PM before each one.
    happened to admit, which filters on the wrong attribute. These are also the run's
    iteration triggers, so they reach Gate 2 on any later round.
 2. Re-render, run the checklist, commit (`git -C`, see
-   [references/merge-and-check.md](references/merge-and-check.md)). **Gate 3.**
+   [references/merge-and-check.md](references/merge-and-check.md)). **Gate 3.** A quick run
+   recommends one bet, as [references/quick-mode.md](references/quick-mode.md) defines it.
 3. When the PM settles the shortlist, write it to `state.json` as **an array of solution ids and
    nothing else** — `"shortlist": ["SOL-1", "SOL-4"]`. Commentary goes in a sibling
    `shortlist_note`: who decided, why it differs from your recommendation, what the design pass
@@ -293,6 +304,8 @@ Set `phase: "critique"` in `state.json` first.
    The returned object is the document. `critique.md` is generated from the returned object, never
    free prose an agent invents, because free prose left the PM unable to say what the skill was for.
 3. Draw `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/audit_sample.py" <slug> --stage summary --json` and dispatch `discovery-audit`.
+   Save what it returns as `$RUN/audit-summary.json`: on a full run `render_summary.py --check`
+   fails without it (`SUMMARY_AUDIT_MISSING`). A quick run skips this step.
    This draw is the recommendation's own evidence, plus a full scan of records the tree cites
    only through declined nodes. Amend the draft on what it finds, and carry unreachable records
    to the PM rather than scoring them as passed.
@@ -322,7 +335,10 @@ Set `phase: "critique"` in `state.json` first.
 
 ## Rules
 
-- **Never advance past a gate without an explicit answer.** No unattended mode.
+- **Never advance past a gate without an explicit answer.** No unattended mode. The packaged demo
+  is the one exception, and only while `validate_run.py` verifies it: see
+  [references/quick-mode.md](references/quick-mode.md). A quick run on the PM's own topic is not an
+  exception.
 - **Ids are assigned by you, never by subagents.** Stability across iterations depends on it.
 - **Amend a record with `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/amend_record.py"`, never by editing `evidence.json` by hand.**
   It preserves the previous excerpt, stamps the date and your reason, and refuses an amendment

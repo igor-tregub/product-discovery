@@ -958,5 +958,106 @@ class TestAnsweredScaffolding(unittest.TestCase):
             once = summary.refresh(t, doc)
             self.assertEqual(summary.refresh(t, once), once)
 
+
+class TestQuickNotice(unittest.TestCase):
+    """A quick result must not be mistaken for a full one, so the document says which it is.
+
+    Generated rather than asked for: a sentence the author has to remember is one that goes
+    missing from the copy somebody forwards.
+    """
+
+    QUICK = {"mode": "quick"}
+    DEMO = {"mode": "quick", "demo": True}
+    TEXT = ("> **Quick run: a first look, not a basis for a decision.** One research round, one "
+            "bet designed. Evidence that was set aside was not re-checked against the "
+            "recommendation.")
+    NOBODY = "The demo confirmed its own gates; no person made these decisions."
+
+    def frame(self, state):
+        return summary.render_frame(tree(), {"records": []}, state)
+
+    def refresh(self, document, state):
+        return summary.refresh(tree(), document, {"records": []}, state)
+
+    def drift(self, document, state):
+        return summary.drift(tree(), document, {"records": []}, state)
+
+    def without_notice(self, document):
+        start = document.index("<!-- generated:quick_notice -->")
+        close = "<!-- /generated:quick_notice -->"
+        return document[:start] + document[document.index(close) + len(close):]
+
+    def test_a_quick_frame_opens_with_the_notice(self):
+        doc = self.frame(self.QUICK)
+        self.assertEqual(doc.splitlines()[:5],
+                         ["# Discovery Summary — demo", "", "<!-- generated:quick_notice -->",
+                          self.TEXT, "<!-- /generated:quick_notice -->"])
+        self.assertNotIn(self.NOBODY, doc)
+
+    def test_the_demo_says_nobody_decided(self):
+        self.assertIn(f"{self.TEXT} {self.NOBODY}\n", self.frame(self.DEMO))
+
+    def test_a_full_frame_has_no_notice(self):
+        for state in (None, {}, {"mode": "full"}, {"mode": "Quick"}):
+            with self.subTest(state=state):
+                self.assertNotIn(summary.QUICK_REGION, self.frame(state))
+
+    def test_an_untouched_quick_document_does_not_drift(self):
+        self.assertIsNone(self.drift(self.frame(self.QUICK), self.QUICK))
+
+    def test_a_notice_that_is_gone_edited_moved_or_left_over_is_drift(self):
+        quick = self.frame(self.QUICK)
+        block = quick[quick.index("<!-- generated:quick_notice"):quick.index("## Part 1")]
+        cases = {
+            "gone": (self.without_notice(quick), self.QUICK),
+            "edited": (quick.replace("not a basis for a decision", "ready to act on"),
+                       self.QUICK),
+            "moved": (self.without_notice(quick) + "\n" + block, self.QUICK),
+            "left over": (quick, {"mode": "full"}),
+        }
+        for name, (document, state) in cases.items():
+            with self.subTest(case=name):
+                problem = self.drift(document, state)
+                self.assertIsNotNone(problem)
+                self.assertEqual("SUMMARY_DRIFT", problem.code)
+                self.assertIn("quick_notice", problem.message)
+
+    def test_refresh_puts_the_notice_back_and_keeps_the_prose(self):
+        quick = self.frame(self.QUICK).replace(
+            "## 4. Why this, and not the others\n",
+            "## 4. Why this, and not the others\n\nThe argument, at length.\n")
+        block = quick[quick.index("<!-- generated:quick_notice"):quick.index("## Part 1")]
+        damaged = {"gone": self.without_notice(quick),
+                   "edited": quick.replace("a first look", "a full look"),
+                   "moved": self.without_notice(quick) + "\n" + block,
+                   "title gone too": self.without_notice(quick).split("\n", 1)[1]}
+        for name, document in damaged.items():
+            with self.subTest(case=name):
+                once = self.refresh(document, self.QUICK)
+                self.assertEqual(1, once.count(self.TEXT))
+                self.assertLess(once.index(self.TEXT), once.index("## Part 1"))
+                self.assertIn("The argument, at length.", once)
+                self.assertIsNone(self.drift(once, self.QUICK))
+                self.assertEqual(once, self.refresh(once, self.QUICK))
+
+    def test_refresh_leaves_an_intact_quick_document_alone(self):
+        doc = self.frame(self.QUICK)
+        self.assertEqual(doc, self.refresh(doc, self.QUICK))
+
+    def test_refresh_removes_a_notice_from_a_full_run(self):
+        doc = self.frame(self.QUICK).replace(
+            "## 4. Why this, and not the others\n",
+            "## 4. Why this, and not the others\n\nThe argument, at length.\n")
+        once = self.refresh(doc, {"mode": "full"})
+        self.assertNotIn("quick_notice", once)
+        self.assertNotIn("Quick run", once)
+        self.assertIn("The argument, at length.", once)
+        self.assertIsNone(self.drift(once, {"mode": "full"}))
+
+    def test_the_notice_costs_no_words(self):
+        self.assertEqual(summary.word_count(self.frame(None)),
+                         summary.word_count(self.frame(self.DEMO)))
+
+
 if __name__ == "__main__":
     unittest.main()

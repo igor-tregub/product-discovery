@@ -92,12 +92,12 @@ def _rounds_max():
 # wherever the sentence may wrap: the prose is hard-wrapped.
 COUNTS = [
     ("skills", r"(\d+) skills,", 7),
-    ("reference documents", r"(\d+) on-demand\s+reference\s+documents", 13),
-    ("library modules", r"(\d+) library\s+modules", 16),
-    ("command-line scripts", r"(\d+) command-line\s+scripts", 13),
+    ("reference documents", r"(\d+) on-demand\s+reference\s+documents", 14),
+    ("library modules", r"(\d+) library\s+modules", 17),
+    ("command-line scripts", r"(\d+) command-line\s+scripts", 14),
     ("JSON schemas", r"(\d+) JSON\s+schemas", 6),
     ("standard-library modules", r"(\d+) standard-library\s+modules", 19),
-    ("problem codes in the whole tool", r"(\d+) named\s+problem\s+codes", 63),
+    ("problem codes in the whole tool", r"(\d+) named\s+problem\s+codes", 66),
     ("fields on a record", r"Of a record's (\d+)\s+fields", 15),
     ("required fields on a record", r"fields, (\d+) are\s+required", 8),
     ("diagram label width", r"(\d+)-character\s+box", 60),
@@ -125,12 +125,12 @@ class TestTheWorkflowDocStatesTheCountsThisRepoActuallyHas(unittest.TestCase):
 
         return [
             (7, len(list(REPO.glob("skills/*/SKILL.md")))),
-            (13, len(list(REPO.glob("skills/*/references/**/*.md")))),
-            (16, len(_library_modules())),
-            (13, len(_cli_scripts())),
+            (14, len(list(REPO.glob("skills/*/references/**/*.md")))),
+            (17, len(_library_modules())),
+            (14, len(_cli_scripts())),
             (6, len(list(REPO.glob("schema/*.json")))),
             (19, len(_stdlib_imports())),
-            (63, len(_all_problem_codes())),
+            (66, len(_all_problem_codes())),
             (15, len(_record_fields())),
             (8, len(validate.RECORD_REQUIRED)),
             (60, validate.LABEL_MAX),

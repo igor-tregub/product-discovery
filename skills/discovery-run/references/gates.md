@@ -1,6 +1,7 @@
 # Gates and State Transitions
 
-Three gates. The flow never advances past one on its own. Every gate writes `state.json`
+Three gates. The flow never advances past one on its own, except on the packaged demo, under the
+conditions in [quick-mode.md](quick-mode.md). Every gate writes `state.json`
 first, so a session that ends here resumes cleanly.
 
 ## Resuming
@@ -101,12 +102,12 @@ before.
 Ask: proceed to solutioning, or run an iteration (`iterations_used` of `iterations_max`)?
 
 On iteration: increment `iterations_used`, re-dispatch only the named agents, return here.
-Never exceed `iterations_max`.
+Never exceed `iterations_max`. A quick run has none to offer ([quick-mode.md](quick-mode.md)).
 
 ## Gate 3 — solution shortlist (within phase `solutioning`)
 
 Present the sketch table: opportunity, candidate solutions, feasibility, effort, evidence count.
-Recommend 2-3 with reasons.
+Recommend 2-3 with reasons, or one bet on a quick run ([quick-mode.md](quick-mode.md)).
 
 Then, per candidate, **every capability question bearing on it — whatever its feasibility rating**:
 
@@ -186,7 +187,7 @@ verbatim:**
 | `GRANDFATHERED <code>: <n>` | the run declared it predates that rule; `<n>` problems were downgraded to warnings rather than fixed |
 | `UNUSED_EXEMPTION <code>` | a code listed in `state.json` matched nothing — usually a typo, so the exemption the PM thinks they have is not in force |
 | `STATE_UNREADABLE` | the declaration would not parse; **no** exemption was applied |
-| `REFUSED EXEMPTION <code>` | `PII_FIELD` and `PII_VALUE` may never be grandfathered. A run cannot waive a customer's privacy on their behalf |
+| `REFUSED EXEMPTION <code>` | `PII_FIELD` and `PII_VALUE` may never be grandfathered. A run cannot waive a customer's privacy on their behalf. Nor may `DEMO_MARK_INVALID`: a run cannot vouch for its own demo mark |
 | `ATTRIBUTION SURFACE: <n> of <m>` | how many records name no `speaker_role` and sit in a kind never asked for one. Not a defect and not fixable record by record — an artefact genuinely has no speaker. It is how much of the ledger nothing checks the provenance of, and the author of each record chose the kind that put it there. Printed even at zero. Weigh those records by reading them |
 | `EVIDENCE REACH: of <n> record(s)…` | where the ledger's records are cited: in prose no node rests on, under a node no prose explains, or by neither. **No verdict — none of the three is a defect.** Records cited by neither are what looking cost. A large "explained in no prose" means the tree rests on evidence the narrative never discusses; a large "prose no node rests on" means the argument is wider than the tree. `--json` lists the ids |
 | `VOICE CONCENTRATION: of <n> record(s)…` | whose voice the evidence carries — `customer`, `partner`, `internal`, `vendor`, `published` — and the node with the largest single-voice share, once at least two of its records carry one (a node citing a single record cannot take the title — that is the absence of a second data point, not concentration). **Not a defect: there is no share at which a mix becomes wrong.** It is meant to turn "too much focus and weight in recommendations is seemingly placed on internal Jira/Confluence artefacts" into a number instead of an impression — `source: local` covers a customer call transcript and an internal win/loss analysis alike, so nothing else in the ledger could tell them apart. **A run whose records predate `voice` reads `unset` throughout** — read that as a backfill gap, not a balanced mix. A node citing 6 Jira records of 8 is a `source` fact, not one `voice_mix` reports; this line only tells that story once `voice` is populated. **`SOURCE CONCENTRATION` below reports that half of it** — it would name that node on exactly those 6 of 8 — so the two lines are complementary and neither replaces the other: that one asks which systems a node drew on, this one asks whose words those records carry, and `source: local` is precisely where the second question cannot be answered from the first. `--json` lists every node |
