@@ -8,7 +8,8 @@ critique of the recommendation, and a summary you can take into a prioritisation
 It is built on three ideas:
 
 - **The PM decides; the agent prepares.** A run stops at three gates and never moves past one
-  without your answer. Scope, the tree after research, and the shortlist are your calls.
+  without your answer. Scope, the tree after research, and the shortlist are your calls. The one
+  exception is the packaged demo, where the company is invented and so are the decisions.
 - **Every claim is traceable.** Feedback becomes a ledger of quoted, attributed records. Tree
   nodes cite record ids, and Python checks every citation, so a claim that points at nothing
   fails the gate instead of reaching the summary.
@@ -73,23 +74,24 @@ at a time.
 
 ## Run the demo yourself
 
-Clone this repo and start Claude Code in it with the plugin loaded: either install it as above,
-or start with `claude --plugin-dir <path to this repo>` (from the clone, `claude --plugin-dir .`).
-The demo's inputs live in
-[`examples/demo/`](examples/demo/): a brief and an inbox of call snippets, support tickets, two
-interview notes and competitor notes. Then ask:
+After installing, start Claude Code in any folder and type:
 
-> Start a discovery run called tallyloom. Use `examples/demo/brief.md` as the brief. Copy the
+```
+/product-discovery:discovery-run demo
+```
+
+It runs Tallyloom from the brief to a finished `summary.md` without asking you anything, and shows
+at each gate what it chose and where you would have decided. There is nothing to clone: the inputs
+come with the plugin. The run lands in `./discovery/tallyloom`. Claude Code may still ask for its
+own permissions, such as writing files, which a plugin cannot turn off.
+
+The demo is a [quick run](#quick-runs). To do the full version and answer the gates yourself, clone
+this repo, start Claude Code in it, and ask:
+
+> Start a discovery run called tallyloom-full. Use `examples/demo/brief.md` as the brief. Copy the
 > five data files under `examples/demo/inbox/` (`calls.csv`, `tickets.csv`, `market-notes.md` and
 > the two interview notes in `notes/`) flat into the run's `inbox/local/`, and use
 > `examples/demo/inbox/input-manifest.json` as the input manifest, with `placed` set to today.
-
-Setting `placed` to today means staleness is measured from when you ran the demo.
-
-The run's own copy of the inputs is flat, as in
-[`examples/demo-run/inbox/local/`](examples/demo-run/inbox/local/), because manifest filenames
-cannot contain folders. The run lands in `./discovery/tallyloom`, which this repo's
-`.gitignore` already excludes. Answer the three gates as you would on a real discovery.
 
 To check the committed run against the same gates a live run must pass (needs Python 3.9+, see
 [Requirements](#requirements)):
@@ -100,6 +102,19 @@ DISCOVERY_RUNS_DIR=examples python3 scripts/validate_run.py demo-run --today 202
 
 It prints six disclosure lines and ends `OK — 0 warning(s)`. `--today` pins the date the
 staleness checks measure from, so the result does not change as the demo ages.
+
+## Quick runs
+
+A quick run is a first look at your own topic: enough to decide whether it deserves a full
+discovery, not enough to decide what to build. Type `/product-discovery:discovery-run quick`, or
+ask for a quick discovery on your topic.
+
+You still answer all three gates, and the citation checks, the first audit and the critique still
+run. A quick run offers no second research round, designs one bet instead of two or three, and skips
+the second audit. Its summary opens with a notice that says so.
+
+If the topic deserves more, say "continue this as a full run". The run goes back to Gate 2 with its
+evidence and tree, and the quick summary and critique are kept beside the new ones.
 
 ## Where runs live
 

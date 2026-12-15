@@ -41,7 +41,8 @@ else is a subagent it dispatches. Collectors are isolated so raw excerpts never 
 conversation. The critique and the audit are isolated so neither reviews work it had a hand in.
 
 A run allows at most 2 research rounds. There is no unattended mode: the run never moves past a
-gate without your answer.
+gate without your answer. The packaged demo is the one exception, described under
+[Quick runs and the demo](#quick-runs-and-the-demo).
 
 ### Phase 1: interview
 
@@ -99,6 +100,22 @@ did not read.
 
 The summary is written into a generated frame, under a word budget derived from the tree. The run
 is committed and set to `done`.
+
+## Quick runs and the demo
+
+A quick run is a first look. `state.json` carries `"mode": "quick"`, and the run follows the same
+phases with three differences: Gate 2 offers no further round, Gate 3 recommends one bet (the top
+solution plus anything it cannot ship without), and the second audit is skipped. `summary.md` opens
+with a generated notice saying so. On a full run, `render_summary.py --check` fails until
+`audit-summary.json` holds the second audit.
+
+`continue_full.py` turns a quick run into a full one. It goes back to Gate 2, keeps the evidence,
+the tree and every id, and renames the quick summary and critique with `-quick`.
+
+The demo is a quick run on the packaged Tallyloom inputs, and the only run that confirms its own
+gates. `validate_run.py` compares its brief and its declared files with the packaged ones before
+each gate, and raises `DEMO_MARK_INVALID` when they differ. The gate log records the demo, not you,
+as the one who decided.
 
 ## What each gate checks mechanically
 
