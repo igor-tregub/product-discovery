@@ -37,6 +37,7 @@ either one yourself.
 
 | Step | Full | Quick |
 |---|---|---|
+| Brief, when the PM has none | every template field | six questions |
 | Interview and Gates 1 to 3 | yes | yes |
 | Further research rounds | offered at Gate 2 | not offered |
 | First audit, before Gate 2 | yes | yes |
@@ -54,6 +55,32 @@ Everything else in `SKILL.md` applies as written.
 - **Phase 4 step 3:** skip the summary-stage draw and its audit. Never skip the critique.
 - **Summary:** `render_summary.py` opens it with a notice saying this is a quick run. Leave it as
   generated.
+
+## The short brief
+
+When the PM has no brief, a quick run asks six questions instead of walking through the template.
+Copy [brief-template.md](brief-template.md) to `$RUN/brief.md`, then ask these in order, one per
+message:
+
+| # | Section it fills | Question |
+|---|---|---|
+| 1 | Decision this informs | What decision will this help you make, and who makes it? |
+| 2 | Problem | Who has the problem, and what happens to them today? |
+| 3 | Outcome you're aiming at | What should change for them, and how would you count it? |
+| 4 | Product context | What does your product already do here, what can it not or must it not do, and where are its docs? |
+| 5 | Scope | What is in, and what is out? |
+| 6 | Evidence plan | Which tools or files hold the evidence, and what can you drop in now? |
+
+- Put each part of an answer in the template field it belongs to. Write "unknown" in every field
+  still empty, delete the italic guidance, and keep all the headings. Never guess a field.
+- Do not ask follow-ups to fill the template. Outcome framing still applies: a solution-shaped
+  answer to question 3 gets the usual challenge, one question at a time.
+- If the PM would rather fill in the whole template, let them. If they bring a brief, use it and
+  ask only about required sections it lacks.
+- At Gate 1, name what stayed "unknown" in Product context, because the solution is designed
+  against it.
+
+This does not apply to the demo, whose brief is already written.
 
 ## The demo's gates
 
@@ -113,6 +140,8 @@ changed nothing: tell the PM why. Otherwise re-render `ost.md` and commit with `
 
 Then follow `SKILL.md` as for any full run, from where the script says the run is:
 
+- **First, the brief.** If `brief.md` has fields marked "unknown", offer to fill them before the gate,
+  one question at a time. The PM can stop at any point, and what is left stays "unknown".
 - **At Gate 2:** present the gate again, this time offering another round. The evidence, the tree
   and every id stay. If another round runs, ask the outcome question again at this gate and record
   the PM's new answer: the old one was about less evidence.

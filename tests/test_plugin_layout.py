@@ -137,6 +137,23 @@ class TestQuickModeInstructions(unittest.TestCase):
         text = " ".join(self.skill("discovery-run/references/quick-mode.md").split())
         self.assertIn("Say so in every dispatch", text)
 
+    def test_the_short_brief_asks_once_per_section_gate_1_requires(self):
+        # A required section nobody asks about reaches Gate 1 as "unknown" without the PM ever
+        # having been given the chance to answer it.
+        from scripts.brief_check import REQUIRED_SECTIONS
+        text = self.skill("discovery-run/references/quick-mode.md")
+        table = text.split("## The short brief")[1].split("\n## ")[0]
+        rows = re.findall(r"^\| \d \| ([^|]+?) \| [^|]+\? \|$", table, re.M)
+        self.assertEqual(sorted(REQUIRED_SECTIONS), sorted(rows))
+
+    def test_the_interview_step_points_quick_runs_to_the_short_brief(self):
+        phase_1 = self.skill("discovery-run/SKILL.md").split("## Phase 1")[1].split("\n2. ")[0]
+        self.assertIn("quick-mode.md", phase_1)
+
+    def test_continuing_offers_to_fill_the_brief(self):
+        text = self.skill("discovery-run/references/quick-mode.md")
+        self.assertIn("brief.md", text.split("## Continuing as a full run")[1])
+
     def test_the_run_skill_saves_both_audits(self):
         text = self.skill("discovery-run/SKILL.md")
         self.assertIn("$RUN/audit-gate-2.json", text)

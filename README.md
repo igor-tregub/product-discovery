@@ -107,14 +107,15 @@ staleness checks measure from, so the result does not change as the demo ages.
 
 A quick run is a first look at your own topic: enough to decide whether it deserves a full
 discovery, not enough to decide what to build. Type `/product-discovery:discovery-run quick`, or
-ask for a quick discovery on your topic.
+ask for a quick discovery on your topic. If you have no brief, it asks six questions, one at a time,
+instead of going through the whole template.
 
 You still answer all three gates, and the citation checks, the first audit and the critique still
 run. A quick run offers no second research round, designs one bet instead of two or three, and skips
 the second audit. Its summary opens with a notice that says so.
 
-If the topic deserves more, say "continue this as a full run". The run goes back to Gate 2 with its
-evidence and tree, and the quick summary and critique are kept beside the new ones.
+If the topic deserves more, say "continue this as a full run". The run offers to fill the gaps in your
+brief, then goes back to Gate 2 with its evidence and tree, and the quick summary and critique are kept beside the new ones.
 
 ## Where runs live
 

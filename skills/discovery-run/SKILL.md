@@ -62,6 +62,9 @@ variable, wherever the dispatch mentions a script or schema. Also tell it to rea
    message, not even the fields of one section. A PM handed six questions at once answers the
    easy ones and skips the rest. The same holds for every question you put to the PM in this
    phase, outcome framing included.
+
+   On a quick run, ask the six questions in
+   [references/quick-mode.md](references/quick-mode.md) instead of every template field.
 2. Follow [references/outcome-framing.md](references/outcome-framing.md). **Do not proceed to
    research with a solution-shaped root** unless the PM insists after being told why.
 3. Seed the tree: opportunities you can already justify, each with evidence or
