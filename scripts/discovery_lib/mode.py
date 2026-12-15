@@ -77,3 +77,24 @@ def demo_problem(run: Path, state) -> "Problem | None":
         f"state.json says this is the packaged demo, and {'; '.join(causes)}. Only the packaged "
         f"demo may confirm its own gates. Restore what changed, or remove `demo` from state.json "
         f"and take every gate to the PM")
+
+
+def audit_problem(run: Path, state) -> "Problem | None":
+    """Why this run's summary lacks its second audit, or None when it has one or is quick.
+
+    The saved result is the only proof the audit ran, so a file that cannot be read, or that
+    holds the Gate 2 audit, is the same as no file.
+    """
+    if is_quick(state):
+        return None
+    try:
+        audit = json.loads((run / "audit-summary.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        audit = None
+    if isinstance(audit, dict) and audit.get("stage") == "summary":
+        return None
+    return Problem(
+        "SUMMARY_AUDIT_MISSING",
+        "audit-summary.json does not hold a summary-stage audit. A full run needs one before its "
+        "summary is done: draw it with audit_sample.py --stage summary, dispatch discovery-audit, "
+        "and save the result as audit-summary.json")

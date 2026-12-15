@@ -677,6 +677,7 @@ class TestRenderSummaryCLI(CLIHarness):
                         "disposition": "shortlisted"}])
         t["outcome"]["statement"] = self.STATEMENT
         self.write("ost.json", t)
+        self.write("audit-summary.json", {"stage": "summary"})
         return self.run / "summary.md"
 
     def test_writes_the_frame_and_reports_the_path(self):
@@ -1427,6 +1428,7 @@ class TestRenderSummarySourcesFailed(CLIHarness):
                                            "parent": "OUT-1", "evidence": ["EV-1"],
                                            "confidence": "low"}]))
         self.write("state.json", state)
+        self.write("audit-summary.json", {"stage": "summary"})
 
     def test_failures_recorded_in_state_reach_the_summary(self):
         self._seed({"sources_failed": [{"source": "gong", "reason": "no connector"}]})
@@ -3151,6 +3153,55 @@ class TestDemoMarkInValidateCLI(CLIHarness):
         res = self.validate()
         self.assertEqual(res.returncode, 0, res.stdout)
         self.assertNotIn(self.LINE, res.stdout)
+
+
+class TestSummaryAuditCheck(CLIHarness):
+    """A full run's summary is quoted with its citations clicked, so its audit must have run.
+
+    Until this check, only an instruction said so. A quick run skips that audit by design and
+    its summary says as much.
+    """
+
+    def check(self, state=None, audit=None):
+        self.write("evidence.json", {"records": [VALID_RECORD], "inference": []})
+        self.write("ost.json", tree_with([{"id": "OPP-1", "need": "n", "framing": "pain",
+                                           "parent": "OUT-1", "evidence": ["EV-1"],
+                                           "confidence": "low"}]))
+        if state is not None:
+            (self.run / "state.json").write_text(state, encoding="utf-8")
+        for name in ("summary.md", "audit-summary.json"):
+            if (self.run / name).exists():
+                (self.run / name).unlink()
+        if audit is not None:
+            (self.run / "audit-summary.json").write_text(audit, encoding="utf-8")
+        written = self.run_cli("render_summary.py", "demo")
+        self.assertEqual(written.returncode, 0, written.stdout + written.stderr)
+        return self.run_cli("render_summary.py", "demo", "--check")
+
+    def test_a_full_run_needs_the_second_audit(self):
+        for audit in (None, "{ not json", "[]", "{}", '{"stage": "gate-2"}'):
+            with self.subTest(audit=audit):
+                res = self.check(audit=audit)
+                self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
+                self.assertIn("ERROR   SUMMARY_AUDIT_MISSING", res.stdout)
+                self.assertIn("audit-summary.json", res.stdout)
+
+    def test_a_full_run_with_the_second_audit_passes(self):
+        res = self.check(audit='{"stage": "summary"}')
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_a_misspelled_or_unreadable_mode_still_needs_it(self):
+        for state in ('{"mode": "Quick"}', "{ not json"):
+            with self.subTest(state=state):
+                res = self.check(state=state)
+                self.assertEqual(res.returncode, 1, res.stdout)
+                self.assertIn("SUMMARY_AUDIT_MISSING", res.stdout)
+
+    def test_a_quick_run_does_not_need_it(self):
+        res = self.check(state='{"mode": "quick"}')
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("Quick run: a first look",
+                      (self.run / "summary.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

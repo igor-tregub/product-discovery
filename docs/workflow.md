@@ -103,7 +103,7 @@ is committed and set to `done`.
 ## What each gate checks mechanically
 
 Before every gate the run executes `validate_run.py`, which must exit 0. Across the library the
-tool can raise 64 named problem codes, among them: a citation to a record that does not exist,
+tool can raise 65 named problem codes, among them: a citation to a record that does not exist,
 an opportunity with no evidence that is not flagged as unsupported, inference cited as evidence,
 an opportunity with no disposition after Gate 3, an undisposed market gap, a node whose text does
 not fit the diagram, and a person's name or email address in a record.
@@ -147,7 +147,7 @@ re-rendered and compared; agent prose has to be read to be checked.
 | `solutions.md` | `discovery-solution` | Shortlist designs, separating verified from assumed |
 | `audit-gate-2.json`, `audit-summary.json` | `discovery-audit` | Per-record verdicts and unreachable records |
 | `critique.json`, `critique.md` | `discovery-critique`, then `render_critique.py` | The red-team review |
-| `summary.md` | `render_summary.py`, then `discovery-summary` | The deliverable: a frame with 8 generated regions, and the argument written into it |
+| `summary.md` | `render_summary.py`, then `discovery-summary` | The deliverable: a frame with 8 generated regions, plus a notice on quick runs, and the argument written into it |
 
 `inbox/` and `evidence-fragments/` hold raw material and are git-ignored inside the run.
 

@@ -20,12 +20,20 @@ tree poses rather than fixed at a number that cannot tell one run from another.
 from __future__ import annotations
 import re
 
-from . import sample, validate
+from . import mode, sample, validate
 from .render import lines_for_graph
 from .validate import Problem
 
 REGIONS = ("outcome", "tree", "selected", "alternatives", "risks", "tasks",
            "evidence_base", "reproduce")
+
+# The notice a quick run opens with. Outside REGIONS because a full run must not have it, and
+# every reader of REGIONS asks for all of them.
+QUICK_REGION = "quick_notice"
+QUICK_NOTICE = ("> **Quick run: a first look, not a basis for a decision.** One research round, one "
+                "bet designed. Evidence that was set aside was not re-checked against the "
+                "recommendation.")
+DEMO_NOTICE = " The demo confirmed its own gates; no person made these decisions."
 
 # Every pursued solution is asked the same three questions. The review called section 6
 # unreadable, and it was the section that answered none of them: at 23 words per risk there is
@@ -477,6 +485,30 @@ def _reproduce_lines(tree):
             "- Ledger: `evidence.json`"]
 
 
+def _notice_block(state):
+    """The quick notice as a whole region, or None on a full run."""
+    if not mode.is_quick(state):
+        return None
+    text = QUICK_NOTICE + (DEMO_NOTICE if mode.is_demo(state) else "")
+    return "\n".join(_region(QUICK_REGION, [text]))
+
+
+def _with_notice(document, state):
+    """The document with the notice where this run's mode says it belongs: under the title, or
+    nowhere. Unlike the other regions it can be put back, because it has one right place."""
+    out = document
+    inner = _extract(out, QUICK_REGION)
+    if inner is not None:
+        old = _open(QUICK_REGION) + inner + _close(QUICK_REGION)
+        out = out.replace(old + "\n\n", "").replace(old, "")
+    block = _notice_block(state)
+    if block is None:
+        return out
+    title = re.match(r"\s*# [^\n]*\n+", out)
+    at = title.end() if title else 0
+    return out[:at] + block + "\n\n" + out[at:]
+
+
 def render_frame(tree, ledger=None, state=None, document=None):
     """The full document skeleton: generated regions, plus the headings the agent writes into.
 
@@ -496,8 +528,11 @@ def render_frame(tree, ledger=None, state=None, document=None):
     loses its instruction and guidance paragraph too (see `answered_ids`). With no document —
     the first render — every prompt is shown.
     """
-    lines = [f'# Discovery Summary — {tree.get("run", "")}', "",
-             "## Part 1 — For everyone", "",
+    lines = [f'# Discovery Summary — {tree.get("run", "")}', ""]
+    notice = _notice_block(state)
+    if notice:
+        lines += [notice, ""]
+    lines += ["## Part 1 — For everyone", "",
              "_No knowledge of the discovery tool is needed to read this part._", ""]
     lines += _region("outcome", _outcome_lines(tree)) + [""]
     lines += _region("tree", _tree_lines(tree)) + [""]
@@ -533,7 +568,7 @@ def _extract(document, name):
 def agent_text(document):
     """Everything outside the generated regions: the words the budget applies to."""
     text = str(document or "")
-    for name in REGIONS:
+    for name in (*REGIONS, QUICK_REGION):
         inner = _extract(text, name)
         if inner is None:
             continue
@@ -619,6 +654,7 @@ def refresh(tree, existing, ledger=None, state=None):
             f"--check while reading out of order. Move summary.md aside, run this script again "
             f"to write a fresh frame, and move your argument into the new sections"
         )
+    out = _with_notice(out, state)
     for name in REGIONS:
         want, got = _extract(fresh, name), _extract(out, name)
         out = out.replace(_open(name) + got + _close(name),
@@ -665,6 +701,13 @@ def drift(tree, document, ledger=None, state=None):
     against a correctly-rendered document on every run that recorded a failure.
     """
     expected = render_frame(tree, ledger, state, document=document)
+    if _with_notice(document, state) != document:
+        return Problem(
+            "SUMMARY_DRIFT",
+            f"summary.md's {QUICK_REGION!r} region does not match this run's mode in state.json. "
+            f"A quick run opens with the generated notice, directly under the title, and a full "
+            f"run has none. Re-render it",
+        )
     for name in REGIONS:
         want = _extract(expected, name)
         got = _extract(document, name)
