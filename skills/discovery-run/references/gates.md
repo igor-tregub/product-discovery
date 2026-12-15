@@ -1,6 +1,7 @@
 # Gates and State Transitions
 
-Three gates. The flow never advances past one on its own. Every gate writes `state.json`
+Three gates. The flow never advances past one on its own, except on the packaged demo, under the
+conditions in [quick-mode.md](quick-mode.md). Every gate writes `state.json`
 first, so a session that ends here resumes cleanly.
 
 ## Resuming
@@ -101,12 +102,12 @@ before.
 Ask: proceed to solutioning, or run an iteration (`iterations_used` of `iterations_max`)?
 
 On iteration: increment `iterations_used`, re-dispatch only the named agents, return here.
-Never exceed `iterations_max`.
+Never exceed `iterations_max`. A quick run has none to offer ([quick-mode.md](quick-mode.md)).
 
 ## Gate 3 — solution shortlist (within phase `solutioning`)
 
 Present the sketch table: opportunity, candidate solutions, feasibility, effort, evidence count.
-Recommend 2-3 with reasons.
+Recommend 2-3 with reasons, or one bet on a quick run ([quick-mode.md](quick-mode.md)).
 
 Then, per candidate, **every capability question bearing on it — whatever its feasibility rating**:
 

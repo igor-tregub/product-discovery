@@ -102,5 +102,37 @@ class TestSkills(unittest.TestCase):
         self.assertIn("- Which sources are in scope, and the search terms\n\nAsk:", gate1)
 
 
+class TestQuickModeInstructions(unittest.TestCase):
+    """The skill text names commands, files and one printed line; each must be the real one."""
+
+    LINE = "demo run verified: it may confirm its own gates"
+
+    def skill(self, path):
+        return (SKILLS / path).read_text(encoding="utf-8")
+
+    def test_quick_mode_names_every_command_and_mark(self):
+        text = self.skill("discovery-run/references/quick-mode.md")
+        for needed in ('scaffold_run.py" <slug> --quick', 'scaffold_run.py" --demo',
+                       'continue_full.py" <slug>', '"decided_by": "demo"', self.LINE):
+            with self.subTest(needed=needed):
+                self.assertIn(needed, text)
+
+    def test_the_line_the_skill_waits_for_is_the_one_the_validator_prints(self):
+        self.assertIn(f'print("{self.LINE}")',
+                      (REPO / "scripts" / "validate_run.py").read_text(encoding="utf-8"))
+
+    def test_the_run_skill_and_the_gates_point_to_quick_mode(self):
+        self.assertIn("references/quick-mode.md", self.skill("discovery-run/SKILL.md"))
+        self.assertIn("quick-mode.md", self.skill("discovery-run/references/gates.md"))
+
+    def test_the_run_skill_saves_both_audits(self):
+        text = self.skill("discovery-run/SKILL.md")
+        self.assertIn("$RUN/audit-gate-2.json", text)
+        self.assertIn("$RUN/audit-summary.json", text)
+
+    def test_the_summary_skill_allows_for_a_quick_run(self):
+        self.assertIn('"mode": "quick"', self.skill("discovery-summary/SKILL.md"))
+
+
 if __name__ == "__main__":
     unittest.main()

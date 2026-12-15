@@ -101,7 +101,7 @@ class TestTheDroppedFileLane(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.runs = Path(self.tmp.name)
         self.run = self.runs / "demo"
-        # Exactly the scaffold in the skill's "Start or resume" step 2.
+        # Exactly the scaffold in the skill's "Start or resume" step 3.
         (self.run / "inbox" / "local").mkdir(parents=True)
         (self.run / "evidence-fragments").mkdir(parents=True)
         self.write("state.json", {"phase": "interview", "awaiting": "gate-1",

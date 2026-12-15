@@ -92,7 +92,7 @@ def _rounds_max():
 # wherever the sentence may wrap: the prose is hard-wrapped.
 COUNTS = [
     ("skills", r"(\d+) skills,", 7),
-    ("reference documents", r"(\d+) on-demand\s+reference\s+documents", 13),
+    ("reference documents", r"(\d+) on-demand\s+reference\s+documents", 14),
     ("library modules", r"(\d+) library\s+modules", 17),
     ("command-line scripts", r"(\d+) command-line\s+scripts", 14),
     ("JSON schemas", r"(\d+) JSON\s+schemas", 6),
@@ -125,7 +125,7 @@ class TestTheWorkflowDocStatesTheCountsThisRepoActuallyHas(unittest.TestCase):
 
         return [
             (7, len(list(REPO.glob("skills/*/SKILL.md")))),
-            (13, len(list(REPO.glob("skills/*/references/**/*.md")))),
+            (14, len(list(REPO.glob("skills/*/references/**/*.md")))),
             (17, len(_library_modules())),
             (14, len(_cli_scripts())),
             (6, len(list(REPO.glob("schema/*.json")))),
