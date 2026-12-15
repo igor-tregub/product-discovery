@@ -27,6 +27,9 @@ Scaffold the demo, which needs no slug:
 python3 "${CLAUDE_PLUGIN_ROOT}/scripts/scaffold_run.py" --demo
 ```
 
+**Asking for the demo always starts a new one**, even when a `tallyloom` folder is already there: the
+scaffold picks the next free name. Resume an earlier demo only when the user asks to resume it.
+
 The scaffold writes `"mode": "quick"` to `state.json`, and `"demo": true` for the demo. Never write
 either one yourself.
 
@@ -81,7 +84,9 @@ At each gate, show a short form of what the gate presents, then say what was cho
   a PM verdict on a record the auditor could not open: those stay unreachable.
 - **Use only the five files.** The brief and the manifest are already in place, so skip the source
   probes and the skeleton. Dispatch the five manifest entries and nothing else: no connected
-  source, no web research. The product docs address in the brief is invented, so record it in
+  source, no web research. **Say so in every dispatch**, the solution and critique passes included:
+  the subagent reads only the run's own files and fetches no url, because every address in the demo
+  is invented. The product docs address in the brief is invented, so record it in
   `sources_failed` without fetching it.
 - **Leave `brief.md` as it is.** Gate 1 normally writes it. Here the chosen outcome goes only in
   `ost.json`.
@@ -102,13 +107,25 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/continue_full.py" <slug>
 ```
 
 It marks the run full, and renames the quick summary and critique with `-quick` so they cannot pass
-as the new ones. If it exits 2 it changed nothing: tell the PM why. Commit with `git -C`.
+as the new ones. Designed solutions become sketches again, because the PM is about to settle the
+shortlist a second time; `state.json` lists them as `designed_in_quick_run`. If it exits 2 it
+changed nothing: tell the PM why. Otherwise re-render `ost.md` and commit with `git -C`.
 
 Then follow `SKILL.md` as for any full run, from where the script says the run is:
 
 - **At Gate 2:** present the gate again, this time offering another round. The evidence, the tree
-  and every id stay.
-- **At Gate 3:** put the shortlist to the PM again. Keep the design already written, and design
-  whatever the new shortlist adds. Rewrite each `disposition` to match.
+  and every id stay. If another round runs, ask the outcome question again at this gate and record
+  the PM's new answer: the old one was about less evidence.
+- **In Phase 3:** sketch only opportunities that have no solution yet, and add their questions to
+  `capability-questions.json` instead of replacing it.
+- **At Gate 3:** put the shortlist to the PM again, then make the tree match the answer:
+  - Rewrite `shortlist` and every `disposition`.
+  - Set a solution from `designed_in_quick_run` back to `depth: "design"` if it is still
+    shortlisted. Its design in `solutions.md` stands.
+  - Dispatch the design pass only for newly shortlisted solutions, and tell it to add to
+    `solutions.md` and keep what is there.
+  - Remove from `ost.json` the assumptions of every solution that is not shortlisted, and from
+    `solutions.md` its design. Do not reuse their ids. Flag exactly one riskiest assumption again.
+  - `validate_run.py` raises `SHORTLIST_MISMATCH` from the critique on if any of this was missed.
 - **In Phase 4:** run the critique again on the new recommendation, run the second audit, and write
   a new summary.

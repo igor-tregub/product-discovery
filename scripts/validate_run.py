@@ -273,9 +273,12 @@ def main() -> int:
     if outcome_problem:
         errors.append(outcome_problem)
     state = mode.read_state(paths.run_dir(args.slug))
-    demo_problem = mode.demo_problem(paths.run_dir(args.slug), state)
+    demo_problem = mode.demo_problem(paths.run_dir(args.slug), state, ledger)
     if demo_problem:
         errors.append(demo_problem)
+    shortlist_problem = mode.shortlist_problem(tree, state)
+    if shortlist_problem:
+        errors.append(shortlist_problem)
 
     # After the tree's own checks and before grandfathering, so a run that predates this pass
     # can exempt itself by code like any other rule. The synthesis documents are the ones here

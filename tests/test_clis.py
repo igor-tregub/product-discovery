@@ -3110,6 +3110,11 @@ class TestDemoMarkInValidateCLI(CLIHarness):
             "manifest-gone": lambda: (self.run / "input-manifest.json").unlink(),
             "manifest-broken": lambda: (self.run / "input-manifest.json").write_text("{ no"),
             "not-quick": lambda: self.edit("state.json", lambda d: d.update(mode="full")),
+            "file-swapped": lambda: (self.run / "inbox" / "local" / "calls.csv").write_text(
+                "our,own,customers\n"),
+            "file-gone": lambda: (self.run / "inbox" / "local" / "calls.csv").unlink(),
+            "connector-record": lambda: self.write(
+                "evidence.json", {"records": [VALID_RECORD], "inference": []}),
         }
         for name, fake in fakes.items():
             with self.subTest(fake=name):
@@ -3119,6 +3124,18 @@ class TestDemoMarkInValidateCLI(CLIHarness):
                 self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
                 self.assertIn("ERROR   DEMO_MARK_INVALID", res.stdout)
                 self.assertNotIn(self.LINE, res.stdout)
+
+    def test_a_demo_stays_verified_once_its_own_evidence_is_in(self):
+        self.seed_demo()
+        record = dict(VALID_RECORD, source="local", access_mode="file", url=None,
+                      local_ref="calls.csv", export_date="2026-12-14")
+        self.write("evidence.json", {"records": [record], "inference": []})
+        entry = json.loads((self.run / "input-manifest.json").read_text())["files"][0]
+        self.edit("state.json", lambda d: d["input_files_dispatched"].update(
+            {"calls.csv": {"rounds": [1], "entry": entry}}))
+        res = self.validate()
+        self.assertEqual(res.returncode, 0, res.stdout)
+        self.assertIn(self.LINE, res.stdout)
 
     def test_a_mark_added_to_a_real_run_fails(self):
         self.scaffold("real")

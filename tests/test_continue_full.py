@@ -14,7 +14,7 @@ RENAMED = {"summary.md": "summary-quick.md", "critique.md": "critique-quick.md",
            "audit-summary.json": "audit-summary-quick.json"}
 
 
-class TestContinueFull(unittest.TestCase):
+class ContinueHarness(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.runs = Path(self.tmp.name)
@@ -32,7 +32,8 @@ class TestContinueFull(unittest.TestCase):
         self.write("evidence.json", {"records": [], "inference": []})
         base = {"phase": "done", "awaiting": None, "iterations_used": 0, "iterations_max": 0,
                 "mode": "quick", "shortlist": ["SOL-1"],
-                "outcome_confirmed": {"statement": "s", "metric": "m", "round": 0}}
+                "outcome_confirmed": {"statement": "s", "metric": "m", "round": 0,
+                                      "decision": "kept"}}
         base.update(state)
         self.write("state.json", base)
         return base
@@ -50,6 +51,8 @@ class TestContinueFull(unittest.TestCase):
     def contents(self):
         return {p.name: p.read_bytes() for p in self.run.iterdir()}
 
+
+class TestContinueFull(ContinueHarness):
     def test_a_finished_quick_run_returns_to_gate_2(self):
         before_state = self.seed()
         for name in RENAMED:
@@ -143,6 +146,126 @@ class TestContinueFull(unittest.TestCase):
         self.assertIsNone(guard.decide("mcp__x__create_issue", self.runs))
         self.assertEqual(self.cli("continue_full.py").returncode, 0)
         self.assertEqual("deny", guard.decide("mcp__x__create_issue", self.runs)[0])
+
+
+class TestTheContinuedRun(ContinueHarness):
+    """What happens after continuing: the quick design must neither block Gate 2 nor survive a
+    shortlist that dropped it."""
+
+    def opp(self, n, **over):
+        return dict({"id": f"OPP-{n}", "parent": "OUT-1", "need": f"need {n}", "framing": "pain",
+                     "confidence": "low", "evidence": ["EV-1"]}, **over)
+
+    def sol(self, n, depth):
+        return {"id": f"SOL-{n}", "opportunity": "OPP-1", "summary": f"solution {n}",
+                "depth": depth, "feasibility": "high", "effort": "M", "evidence": ["EV-1"]}
+
+    def asm(self, n, parent, riskiest=False):
+        return {"id": f"ASM-{n}", "parent": parent, "statement": f"assumption {n}",
+                "type": "viability", "test": "a cheap test", "riskiest": riskiest}
+
+    def seed_designed(self, slug="topic", **state):
+        self.seed(slug, **state)
+        self.write("evidence.json", {"records": [{
+            "id": "EV-1", "source": "jira", "access_mode": "mcp", "source_ref": "P-1",
+            "url": "https://jira.example.com/P-1", "date": "2026-12-01",
+            "retrieved": "2026-12-10", "excerpt": "it broke", "kind": "verbatim",
+            "speaker_role": "ops lead", "voice": "customer"}], "inference": []})
+        self.tree(lambda t: t.update(
+            opportunities=[self.opp(1, disposition="shortlisted")],
+            solutions=[self.sol(1, "design"), self.sol(2, "sketch")],
+            assumptions=[self.asm(1, "SOL-1", riskiest=True)]))
+
+    def tree(self, change=None):
+        data = json.loads((self.run / "ost.json").read_text(encoding="utf-8"))
+        if change:
+            change(data)
+            self.write("ost.json", data)
+        return data
+
+    def set_state(self, **over):
+        self.write("state.json", {**self.state(), **over})
+
+    def validate(self):
+        return self.cli("validate_run.py", "--today", "2026-12-20")
+
+    def test_designed_solutions_become_sketches_again(self):
+        self.seed_designed()
+        before = self.tree()
+        self.assertEqual(self.cli("continue_full.py").returncode, 0)
+        after = self.tree()
+        self.assertEqual(["sketch", "sketch"], [s["depth"] for s in after["solutions"]])
+        self.assertEqual(["SOL-1"], self.state()["designed_in_quick_run"])
+        for s in before["solutions"]:
+            s["depth"] = "sketch"
+        self.assertEqual(before, after)
+
+    def test_an_unreadable_tree_is_refused(self):
+        self.seed_designed()
+        (self.run / "ost.json").write_text("{ no", encoding="utf-8")
+        before = self.contents()
+        res = self.cli("continue_full.py")
+        self.assertEqual(res.returncode, 2, res.stdout)
+        self.assertNotIn("Traceback", res.stderr)
+        self.assertEqual(before, self.contents())
+
+    def test_a_failed_save_restores_the_tree(self):
+        self.seed_designed()
+        (self.run / "state.json").chmod(0o444)
+        before = self.contents()
+        self.assertEqual(self.cli("continue_full.py").returncode, 2)
+        self.assertEqual(before, self.contents())
+
+    def test_another_round_does_not_demand_answers_before_gate_2(self):
+        # The outcome question and the dispositions are the PM's, at Gates 2 and 3. A failure
+        # here would push the agent to answer for them just to get the gate to open.
+        self.seed_designed()
+        self.assertEqual(self.cli("continue_full.py").returncode, 0)
+        self.set_state(iterations_used=1)
+        self.tree(lambda t: t["opportunities"].append(self.opp(2)))
+        res = self.validate()
+        self.assertEqual(res.returncode, 0, res.stdout)
+
+    def test_the_outcome_must_be_confirmed_again_once_gate_2_is_passed(self):
+        self.seed_designed()
+        self.assertEqual(self.cli("continue_full.py").returncode, 0)
+        self.set_state(iterations_used=1, phase="solutioning")
+        res = self.validate()
+        self.assertEqual(res.returncode, 1, res.stdout)
+        self.assertIn("OUTCOME_NOT_CONFIRMED", res.stdout)
+
+    def test_the_design_must_match_the_new_shortlist(self):
+        def both(t):
+            t["solutions"][0]["depth"] = t["solutions"][1]["depth"] = "design"
+
+        def second_only(t):
+            t["solutions"][1]["depth"] = "design"
+
+        def clean(t):
+            second_only(t)
+            t["assumptions"] = [self.asm(2, "SOL-2", riskiest=True)]
+
+        for phase in ("critique", "done"):
+            for name, change, named in (("dropped-kept", both, "SOL-1"),
+                                        ("new-not-designed", lambda t: None, "SOL-2"),
+                                        ("old-assumption", second_only, "ASM-1"),
+                                        ("clean", clean, None)):
+                with self.subTest(phase=phase, case=name):
+                    self.seed_designed(f"{phase}-{name}")
+                    self.assertEqual(self.cli("continue_full.py").returncode, 0)
+                    self.set_state(phase=phase, awaiting=None, shortlist=["SOL-2"])
+                    self.tree(change)
+                    res = self.validate()
+                    problem = [ln for ln in res.stdout.splitlines() if "SHORTLIST_MISMATCH" in ln]
+                    if named is None:
+                        self.assertEqual((res.returncode, problem), (0, []), res.stdout)
+                    else:
+                        self.assertEqual(res.returncode, 1, res.stdout)
+                        self.assertIn(named, problem[0])
+
+    def test_an_ordinary_full_run_is_not_held_to_it(self):
+        self.seed_designed(mode="full", phase="done", shortlist=["SOL-2"])
+        self.assertNotIn("SHORTLIST_MISMATCH", self.validate().stdout)
 
 
 if __name__ == "__main__":

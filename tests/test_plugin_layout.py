@@ -125,6 +125,18 @@ class TestQuickModeInstructions(unittest.TestCase):
         self.assertIn("references/quick-mode.md", self.skill("discovery-run/SKILL.md"))
         self.assertIn("quick-mode.md", self.skill("discovery-run/references/gates.md"))
 
+    def test_asking_for_the_demo_always_starts_a_new_run(self):
+        # Step 1 of the run skill resumes a folder that matches the topic, and a finished demo
+        # sits in `tallyloom`: without this the second "run the demo" reports the first.
+        text = " ".join(self.skill("discovery-run/references/quick-mode.md").split())
+        self.assertIn("Asking for the demo always starts a new one", text)
+        step_1 = self.skill("discovery-run/SKILL.md").split("## Start or resume")[1].split("\n2. ")[0]
+        self.assertIn("quick-mode.md", step_1)
+
+    def test_every_demo_dispatch_carries_the_five_file_limit(self):
+        text = " ".join(self.skill("discovery-run/references/quick-mode.md").split())
+        self.assertIn("Say so in every dispatch", text)
+
     def test_the_run_skill_saves_both_audits(self):
         text = self.skill("discovery-run/SKILL.md")
         self.assertIn("$RUN/audit-gate-2.json", text)

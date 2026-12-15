@@ -110,17 +110,19 @@ with a generated notice saying so. On a full run, `render_summary.py --check` fa
 `audit-summary.json` holds the second audit.
 
 `continue_full.py` turns a quick run into a full one. It goes back to Gate 2, keeps the evidence,
-the tree and every id, and renames the quick summary and critique with `-quick`.
+the tree and every id, and renames the quick summary and critique with `-quick`. Designed solutions
+become sketches again until you settle the shortlist a second time, and `SHORTLIST_MISMATCH` fails
+the run if its designs then differ from what you chose.
 
 The demo is a quick run on the packaged Tallyloom inputs, and the only run that confirms its own
-gates. `validate_run.py` compares its brief and its declared files with the packaged ones before
-each gate, and raises `DEMO_MARK_INVALID` when they differ. The gate log records the demo, not you,
+gates. `validate_run.py` compares its brief and its files with the packaged ones before each
+gate, checks that every record came from those files, and raises `DEMO_MARK_INVALID` otherwise. The gate log records the demo, not you,
 as the one who decided.
 
 ## What each gate checks mechanically
 
 Before every gate the run executes `validate_run.py`, which must exit 0. Across the library the
-tool can raise 65 named problem codes, among them: a citation to a record that does not exist,
+tool can raise 66 named problem codes, among them: a citation to a record that does not exist,
 an opportunity with no evidence that is not flagged as unsupported, inference cited as evidence,
 an opportunity with no disposition after Gate 3, an undisposed market gap, a node whose text does
 not fit the diagram, and a person's name or email address in a record.

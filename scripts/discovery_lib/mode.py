@@ -42,13 +42,13 @@ def read_state(run: Path) -> dict:
     return state if isinstance(state, dict) else {}
 
 
-def demo_problem(run: Path, state) -> "Problem | None":
+def demo_problem(run: Path, state, ledger) -> "Problem | None":
     """Why this run may not call itself the demo, or None when it may or does not claim to.
 
     The demo is the one run that passes gates without a person, and it may because its decisions
     concern an invented company. So the mark is checked against the packaged files rather than
-    taken at its word: a real brief, or one real file declared beside the demo's, makes the
-    decisions real and the mark false.
+    taken at its word. A real brief, somebody's own export saved over a demo file, or one record from
+    a connector makes the decisions real and the mark false.
     """
     if not is_demo(state):
         return None
@@ -68,6 +68,20 @@ def demo_problem(run: Path, state) -> "Problem | None":
         extra = sorted(manifest.filenames(declared) - set(DEMO_FILES))
         if extra:
             causes.append(f"the manifest declares files the demo does not have: {', '.join(extra)}")
+    changed = []
+    for name, packaged in DEMO_FILES.items():
+        try:
+            if (run / "inbox" / "local" / name).read_bytes() != packaged.read_bytes():
+                changed.append(name)
+        except OSError:
+            changed.append(name)
+    if changed:
+        causes.append(f"these inbox/local files are not the packaged ones: {', '.join(changed)}")
+    foreign = [str(r.get("id")) for r in (ledger or {}).get("records") or []
+               if isinstance(r, dict) and r.get("local_ref") not in DEMO_FILES]
+    if foreign:
+        causes.append(f"{len(foreign)} record(s) did not come from the demo's files, "
+                      f"first {foreign[0]}")
     if not is_quick(state):
         causes.append('its mode is not "quick"')
     if not causes:
@@ -98,3 +112,43 @@ def audit_problem(run: Path, state) -> "Problem | None":
         "audit-summary.json does not hold a summary-stage audit. A full run needs one before its "
         "summary is done: draw it with audit_sample.py --stage summary, dispatch discovery-audit, "
         "and save the result as audit-summary.json")
+
+
+def reopened(state) -> bool:
+    """A quick run continued as a full one that has not passed Gate 2 again yet."""
+    return (isinstance(state, dict) and bool(state.get("continued_from_quick"))
+            and state.get("phase") == "research")
+
+
+def shortlist_problem(tree, state) -> "Problem | None":
+    """Where a continued run's designs disagree with the shortlist it was given, or None.
+
+    Only a continued run puts a shortlist to the PM twice, so only it can carry a design for a
+    solution the second answer dropped. The summary presents every designed solution as selected
+    and every assumption as a task, so a leftover reaches the reader as something the PM chose.
+    Silent before the critique: until then the design pass may still be running.
+    """
+    if not (isinstance(state, dict) and state.get("continued_from_quick")
+            and state.get("phase") in ("critique", "done")):
+        return None
+    listed = state.get("shortlist")
+    shortlist = {s for s in listed if isinstance(s, str)} if isinstance(listed, list) else set()
+    solutions = tree.get("solutions") or []
+    ids = {s.get("id") for s in solutions}
+    designed = {s.get("id") for s in solutions if s.get("depth") == "design"}
+    orphans = sorted(str(a.get("id")) for a in tree.get("assumptions") or []
+                     if a.get("parent") in ids - shortlist)
+    causes = []
+    if designed - shortlist:
+        causes.append(f"designed but not shortlisted: {', '.join(sorted(map(str, designed - shortlist)))}")
+    if shortlist - designed:
+        causes.append(f"shortlisted but not designed: {', '.join(sorted(shortlist - designed))}")
+    if orphans:
+        causes.append(f"assumptions of solutions that are not shortlisted: {', '.join(orphans)}")
+    if not causes:
+        return None
+    return Problem(
+        "SHORTLIST_MISMATCH",
+        f"{'; '.join(causes)}. This run was continued from a quick one and its shortlist was "
+        f"decided again. The summary presents every designed solution as selected, so the tree "
+        f"must hold a design for exactly what the PM shortlisted")

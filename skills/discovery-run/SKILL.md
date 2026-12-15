@@ -24,7 +24,8 @@ variable, wherever the dispatch mentions a script or schema. Also tell it to rea
 ## Start or resume
 
 1. If the PM named an existing slug, or a run folder matches their topic, read `state.json` and
-   follow [references/gates.md](references/gates.md) resume rules. Say where things stand.
+   follow [references/gates.md](references/gates.md) resume rules. Say where things stand. Asking for
+   the demo is not resuming one: see [references/quick-mode.md](references/quick-mode.md).
 2. **If they asked for a quick run or the demo**, scaffold it as
    [references/quick-mode.md](references/quick-mode.md) says, and follow that page wherever it
    differs from this one. The same page applies when you resume a run whose `state.json` has

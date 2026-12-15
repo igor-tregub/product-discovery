@@ -23,7 +23,7 @@ The cost is that a run needs the PM present at three points. That is deliberate.
 The packaged demo is the one exception. Someone deciding whether to use the plugin should see a
 whole run before bringing their own data, and the demo's decisions concern an invented company, so
 no real choice goes unmade. The exception is checked rather than trusted: the validator compares the
-run's brief and declared files with the packaged ones, the run cannot exempt itself from that check,
+run's brief and files with the packaged ones and refuses evidence from anywhere else, the run cannot exempt itself from that check,
 and the summary says that no person made its decisions.
 
 A quick run is not an exception. It does less work, and its PM still answers every gate. What it
