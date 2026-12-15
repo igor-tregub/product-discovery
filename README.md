@@ -80,10 +80,10 @@ After installing, start Claude Code in any folder and type:
 /product-discovery:discovery-run demo
 ```
 
-It runs Tallyloom from the brief to a finished `summary.md` without asking you anything, and shows
-at each gate what it chose and where you would have decided. There is nothing to clone: the inputs
-come with the plugin. The run lands in `./discovery/tallyloom`. Claude Code may still ask for its
-own permissions, such as writing files, which a plugin cannot turn off.
+It runs Tallyloom from the brief to a finished `summary.md` in about 20 minutes without asking you
+anything, and shows at each gate what it chose and where you would have decided. There is nothing to
+clone: the inputs come with the plugin. The run lands in `./discovery/tallyloom`. Claude Code may
+still ask for its own permissions, such as writing files, which a plugin cannot turn off.
 
 The demo is a [quick run](#quick-runs). To do the full version and answer the gates yourself, clone
 this repo, start Claude Code in it, and ask:

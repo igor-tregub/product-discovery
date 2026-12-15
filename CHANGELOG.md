@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
 ### Added
 - One-command demo: `/product-discovery:discovery-run demo` runs the packaged Tallyloom example to a
   finished summary with no questions from the run and nothing to clone. It is the only run that may
