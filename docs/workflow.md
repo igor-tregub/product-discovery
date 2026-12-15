@@ -103,7 +103,7 @@ is committed and set to `done`.
 ## What each gate checks mechanically
 
 Before every gate the run executes `validate_run.py`, which must exit 0. Across the library the
-tool can raise 63 named problem codes, among them: a citation to a record that does not exist,
+tool can raise 64 named problem codes, among them: a citation to a record that does not exist,
 an opportunity with no evidence that is not flagged as unsupported, inference cited as evidence,
 an opportunity with no disposition after Gate 3, an undisposed market gap, a node whose text does
 not fit the diagram, and a person's name or email address in a record.

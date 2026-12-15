@@ -9,6 +9,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from . import manifest
+from .validate import Problem
+
 DEMO_DIR = Path(__file__).resolve().parents[2] / "examples" / "demo"
 
 # Flat name in the run's inbox/local -> packaged file. Flat because a manifest filename cannot
@@ -37,3 +40,40 @@ def read_state(run: Path) -> dict:
     except (OSError, ValueError):
         return {}
     return state if isinstance(state, dict) else {}
+
+
+def demo_problem(run: Path, state) -> "Problem | None":
+    """Why this run may not call itself the demo, or None when it may or does not claim to.
+
+    The demo is the one run that passes gates without a person, and it may because its decisions
+    concern an invented company. So the mark is checked against the packaged files rather than
+    taken at its word: a real brief, or one real file declared beside the demo's, makes the
+    decisions real and the mark false.
+    """
+    if not is_demo(state):
+        return None
+    causes = []
+    try:
+        if (run / "brief.md").read_bytes() != (DEMO_DIR / "brief.md").read_bytes():
+            causes.append("brief.md is not the packaged demo brief")
+    except OSError as exc:
+        causes.append(f"brief.md could not be compared with the packaged one ({exc.strerror})")
+    try:
+        declared = json.loads((run / "input-manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        declared = None
+    if not isinstance(declared, dict):
+        causes.append("input-manifest.json is missing or cannot be read")
+    else:
+        extra = sorted(manifest.filenames(declared) - set(DEMO_FILES))
+        if extra:
+            causes.append(f"the manifest declares files the demo does not have: {', '.join(extra)}")
+    if not is_quick(state):
+        causes.append('its mode is not "quick"')
+    if not causes:
+        return None
+    return Problem(
+        "DEMO_MARK_INVALID",
+        f"state.json says this is the packaged demo, and {'; '.join(causes)}. Only the packaged "
+        f"demo may confirm its own gates. Restore what changed, or remove `demo` from state.json "
+        f"and take every gate to the PM")
