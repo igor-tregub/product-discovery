@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.discovery_lib import mode
+
 REPO = Path(__file__).resolve().parents[1]
 SCRIPT = REPO / "scripts" / "scaffold_run.py"
 PATH = "/usr/bin:/bin"
@@ -166,6 +168,75 @@ class TestScaffold(ScaffoldHarness):
         self.assertIn("git", res.stderr)
         self.assertIn("runs need git", res.stderr)
         self.assertFalse((self.work / "discovery" / "demo").exists())
+
+
+class TestScaffoldModes(ScaffoldHarness):
+    def run_path(self, slug):
+        return self.work / "discovery" / slug
+
+    def state(self, slug):
+        return json.loads((self.run_path(slug) / "state.json").read_text(encoding="utf-8"))
+
+    def test_quick_sets_the_mode_and_no_further_rounds(self):
+        res = self.scaffold("topic", "--quick")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertEqual(self.state("topic"), {
+            "phase": "interview", "awaiting": "gate-1", "iterations_used": 0,
+            "iterations_max": 0, "input_files_dispatched": {}, "mode": "quick"})
+        self.assertFalse((self.run_path("topic") / "brief.md").exists())
+
+    def test_demo_copies_the_packaged_inputs(self):
+        res = self.scaffold("--demo", "--today", "2027-01-15")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        run = self.run_path("tallyloom")
+        self.assertEqual(res.stdout.strip(), str(run))
+        state = self.state("tallyloom")
+        self.assertEqual((state["mode"], state["demo"], state["iterations_max"]),
+                         ("quick", True, 0))
+        self.assertEqual((run / "brief.md").read_bytes(),
+                         (mode.DEMO_DIR / "brief.md").read_bytes())
+        self.assertEqual({p.name: p.read_bytes() for p in (run / "inbox" / "local").iterdir()},
+                         {n: p.read_bytes() for n, p in mode.DEMO_FILES.items()})
+        files = json.loads((run / "input-manifest.json").read_text(encoding="utf-8"))["files"]
+        self.assertEqual({f["filename"] for f in files}, set(mode.DEMO_FILES))
+        self.assertEqual({f["placed"] for f in files}, {"2027-01-15"})
+        self.assertEqual(self.git("-C", str(run), "status", "--porcelain"), "")
+
+    def test_a_demo_can_be_given_a_slug(self):
+        res = self.scaffold("my-demo", "--demo")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIs(self.state("my-demo")["demo"], True)
+
+    def test_a_second_demo_takes_the_next_free_slug(self):
+        self.assertEqual(self.scaffold("--demo").returncode, 0)
+        before = (self.run_path("tallyloom") / "state.json").read_bytes()
+        for expected in ("tallyloom-2", "tallyloom-3"):
+            res = self.scaffold("--demo")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertEqual(res.stdout.strip(), str(self.run_path(expected)))
+        self.assertEqual((self.run_path("tallyloom") / "state.json").read_bytes(), before)
+
+    def test_a_slug_is_required_without_demo(self):
+        for args in ((), ("--quick",)):
+            with self.subTest(args=args):
+                res = self.scaffold(*args)
+                self.assertEqual(res.returncode, 2)
+                self.assertIn("slug", res.stderr)
+
+    def test_a_bad_today_is_refused_and_leaves_nothing(self):
+        for bad in ("15-01-2027", "2027-1-5", "2027-02-30"):
+            with self.subTest(today=bad):
+                res = self.scaffold("--demo", "--today", bad)
+                self.assertEqual(res.returncode, 2)
+                self.assertIn("YYYY-MM-DD", res.stderr)
+                self.assertFalse(self.run_path("tallyloom").exists())
+
+    def test_the_demo_brief_passes_the_gate_1_check(self):
+        self.assertEqual(self.scaffold("--demo").returncode, 0)
+        res = subprocess.run([sys.executable, str(REPO / "scripts" / "brief_check.py"),
+                              str(self.run_path("tallyloom") / "brief.md")],
+                             capture_output=True, text=True, env=self.env)
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
 
 if __name__ == "__main__":

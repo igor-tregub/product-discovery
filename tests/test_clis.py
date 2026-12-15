@@ -2602,6 +2602,12 @@ class TestGate2OutcomeCLI(CLIHarness):
         self.assertIn("2 records collected", out)
         self.assertIn("1 support the outcome, an opportunity or a solution", out)
 
+    def test_a_quick_run_reports_no_further_round(self):
+        self.seed(state={"mode": "quick", "iterations_used": 0, "iterations_max": 0})
+        res = self.gate2()
+        self.assertEqual(0, res.returncode, res.stderr)
+        self.assertIn("0 of 0, none still available", res.stdout)
+
     def test_an_unset_baseline_says_so_rather_than_printing_nothing(self):
         # An absent line and "not set" look identical to a reader only if the line is missing.
         self.seed()

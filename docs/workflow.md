@@ -4,7 +4,7 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 `summary.md`: the phases, the gates, the files a run produces, and the scripts that check them.
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
-At a glance, the plugin is 7 skills, 13 on-demand reference documents, 16 library modules,
+At a glance, the plugin is 7 skills, 13 on-demand reference documents, 17 library modules,
 13 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
@@ -211,6 +211,7 @@ on is an exit code, not the agent's reading of some output.
 | `outcome.py` | The Gate 2 outcome review |
 | `guard.py` | The write-protection hook's decisions |
 | `cli.py` | Shared setup for every entry point |
+| `mode.py` | Whether a run is quick or the demo, and what that requires |
 | `requires.py` | The Python version check every script runs first |
 
 The JSON schemas in `schema/` are passed to subagents as structured-output contracts: evidence
