@@ -146,3 +146,7 @@ def build(document: str, tree, ledger, title: str) -> str:
     text, ids = number_citations(_SENTINEL.sub("", text))
     parts = [f"# {title}", text.strip(), "## Sources", "\n".join(source_rows(ids, ledger))]
     return re.sub(r"\n{3,}", "\n\n", "\n\n".join(parts)) + "\n"
+
+
+def source_count(text: str) -> int:
+    return len(re.findall(r"^\| \d+ \|", text.rsplit("\n## Sources\n", 1)[-1], re.M))

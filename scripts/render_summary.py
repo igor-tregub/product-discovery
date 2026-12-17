@@ -21,7 +21,7 @@ from scripts.discovery_lib.requires import require_python  # noqa: E402
 
 require_python()
 
-from scripts.discovery_lib import cli, mode, model, paths, summary  # noqa: E402
+from scripts.discovery_lib import cli, model, paths, summary  # noqa: E402
 
 cli.escape_unencodable_output()
 
@@ -85,15 +85,10 @@ def main() -> int:
             return 1
         document = md_path.read_text(encoding="utf-8")
         try:
-            drifted = summary.drift(tree, document, ledger, state)
-            errors, _ = summary.check_budget(document, tree)
+            problems = summary.check(tree, document, ledger, state, paths.run_dir(args.slug))
         except ValueError as exc:
             return _unparseable(exc)
 
-        problems = ([drifted] if drifted else []) + errors
-        audit_missing = mode.audit_problem(paths.run_dir(args.slug), state)
-        if audit_missing:
-            problems.append(audit_missing)
         for problem in problems:
             print(f"ERROR   {problem.code}: {problem.message}")
         if problems:

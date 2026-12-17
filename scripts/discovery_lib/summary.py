@@ -725,3 +725,37 @@ def drift(tree, document, ledger=None, state=None):
                 f"agent reads ost.json",
             )
     return None
+
+
+def check(tree, document, ledger, state, run) -> list:
+    """Every reason this summary is not done: drift, length, and a full run's missing second audit.
+
+    One list for the two scripts that ask, so a page can never be built from a summary the
+    summary's own gate would fail. Raises ValueError on an unclosed generated region.
+    """
+    drifted = drift(tree, document, ledger, state)
+    errors, _ = check_budget(document, tree)
+    audit_missing = mode.audit_problem(run, state)
+    return (([drifted] if drifted else []) + errors
+            + ([audit_missing] if audit_missing else []))
+
+
+def unfinished(document, tree) -> list:
+    """What the author still owes: an empty section 4, and every listed item no prose names.
+
+    `check` passes both, because a summary is checked while it is being written. Someone outside
+    the run would read them as finished.
+    """
+    text = str(document or "")
+    start = text.find("## 4. Why this, and not the others")
+    end = text.find(_open("alternatives"))
+    section = text[start:end].split("\n", 1)[1:] if 0 <= start < end else []
+    owed = [] if section and section[0].strip() else ["section 4"]
+    pursued, alternatives, _ = _solutions_by_depth(tree)
+    for number, region, items in (
+            (5, "alternatives", alternatives[:ALTERNATIVES_SHOWN]),
+            (6, "risks", pursued),
+            (7, "tasks", tree.get("assumptions") or [])):
+        answered = answered_ids(document, region)
+        owed += [f'{i.get("id")} (section {number})' for i in items if i.get("id") not in answered]
+    return owed

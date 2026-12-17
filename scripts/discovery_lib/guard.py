@@ -250,6 +250,24 @@ def decide(tool_name: str, runs: Path) -> Optional[Tuple[str, str]]:
     return best
 
 
+def blocking_runs(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Tuple[str, str]]:
+    """(slug, phase) of every run that denies a write to a session at `cwd`, in folder order.
+
+    Asked before a finished run is published, so the PM hears which run is in the way before
+    answering anything. A runs directory that cannot be listed is named by its own path.
+    """
+    blocking: List[Tuple[str, str]] = []
+    for runs in runs_dirs_for(cwd, environ):
+        problem, found = _runs(Path(runs))
+        if problem:
+            blocking.append((str(runs), "unreadable"))
+        for slug, phase in found:
+            if phase_decision(phase) == "deny":
+                shown = "unreadable" if phase in (None, _UNCHECKED) else phase
+                blocking.append((slug, shown))
+    return blocking
+
+
 # --- git remotes --------------------------------------------------------------------------
 
 _SEGMENT_SPLIT = re.compile(r"&&|\|\||;|\||\n")

@@ -691,5 +691,20 @@ class TestHookFiles(unittest.TestCase):
                              entry["hooks"])
 
 
+class TestBlockingRuns(TempDirCase):
+    """What stands between a finished run and a post, named before the PM is asked anything."""
+
+    def test_only_runs_whose_phase_denies_are_named(self):
+        for slug, phase in (("a", "research"), ("b", "interview"), ("c", "solutioning"),
+                            ("d", "done")):
+            _make_run(self.runs, slug, phase)
+        _make_run(self.runs, "e", raw="not json")
+        self.assertEqual([("a", "research"), ("b", "interview"), ("e", "unreadable")],
+                         guard.blocking_runs(self.tmp, {}))
+
+    def test_no_runs_folder_blocks_nothing(self):
+        self.assertEqual([], guard.blocking_runs(self.tmp, {}))
+
+
 if __name__ == "__main__":
     unittest.main()

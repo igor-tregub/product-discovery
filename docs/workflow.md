@@ -5,7 +5,7 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
 At a glance, the plugin is 7 skills, 14 on-demand reference documents, 18 library modules,
-14 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
+15 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
 ## The shape of a run
@@ -123,7 +123,7 @@ as the one who decided.
 ## What each gate checks mechanically
 
 Before every gate the run executes `validate_run.py`, which must exit 0. Across the library the
-tool can raise 66 named problem codes, among them: a citation to a record that does not exist,
+tool can raise 71 named problem codes, among them: a citation to a record that does not exist,
 an opportunity with no evidence that is not flagged as unsupported, inference cited as evidence,
 an opportunity with no disposition after Gate 3, an undisposed market gap, a node whose text does
 not fit the diagram, and a person's name or email address in a record.
@@ -211,6 +211,7 @@ on is an exit code, not the agent's reading of some output.
 | `gate3_questions.py` | Groups capability questions by the candidate they bear on |
 | `render_critique.py` | Renders `critique.md` from `critique.json` |
 | `render_summary.py` | Writes the summary frame; `--check` enforces drift and the word budget |
+| `render_page.py` | Writes `page.md`, the publishable version of a finished summary; `--ready` says whether the run can be published |
 | `continue_full.py` | Turns a quick run into a full one, back at Gate 2, keeping the evidence and tree |
 | `amend_record.py` | Corrects a record's excerpt while keeping the previous text and the reason |
 | `record_reread.py` | Records that a passage was re-read after a record it cites was amended |
