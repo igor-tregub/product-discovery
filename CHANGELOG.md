@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
 ### Added
 - Publish step: a finished run offers to post its summary as a Confluence or Notion page through your
   own connector, after you read and approve the page. Evidence ids become a numbered source list
