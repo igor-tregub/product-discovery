@@ -90,6 +90,7 @@ class TestPhaseTable(unittest.TestCase):
         self.assertEqual("deny", guard.phase_decision("research"))
         self.assertEqual("ask", guard.phase_decision("solutioning"))
         self.assertEqual("ask", guard.phase_decision("critique"))
+        self.assertEqual("ask", guard.phase_decision("publishing"))
         self.assertIsNone(guard.phase_decision("done"))
         self.assertEqual("deny", guard.phase_decision("weird"))
         self.assertEqual("deny", guard.phase_decision(None))
@@ -126,6 +127,18 @@ class TestDecide(TempDirCase):
     def test_critique_asks(self):
         _make_run(self.runs, "x", "critique")
         self.assertEqual("ask", guard.decide(self.WRITE, self.runs)[0])
+
+    def test_publishing_asks_and_names_the_run_and_the_tool(self):
+        _make_run(self.runs, "x", "publishing")
+        decision, reason = guard.decide(self.WRITE, self.runs)
+        self.assertEqual("ask", decision)
+        self.assertIn('"x" is in publishing', reason)
+        self.assertIn(self.WRITE, reason)
+
+    def test_publishing_does_not_open_another_run_still_collecting(self):
+        _make_run(self.runs, "a", "publishing")
+        _make_run(self.runs, "b", "research")
+        self.assertEqual("deny", guard.decide(self.WRITE, self.runs)[0])
 
     def test_strictest_run_wins(self):
         _make_run(self.runs, "a-late", "critique")

@@ -11,7 +11,8 @@ from scripts.discovery_lib import guard
 REPO = Path(__file__).resolve().parents[1]
 RENAMED = {"summary.md": "summary-quick.md", "critique.md": "critique-quick.md",
            "critique.json": "critique-quick.json",
-           "audit-summary.json": "audit-summary-quick.json"}
+           "audit-summary.json": "audit-summary-quick.json",
+           "page.md": "page-quick.md"}
 
 
 class ContinueHarness(unittest.TestCase):
@@ -76,13 +77,21 @@ class TestContinueFull(ContinueHarness):
             self.assertEqual(before[name], after[name])
 
     def test_each_later_phase_returns_to_gate_2(self):
-        for phase in ("solutioning", "critique"):
+        for phase in ("solutioning", "critique", "publishing"):
             with self.subTest(phase=phase):
                 self.seed(phase, phase=phase)
                 res = self.cli("continue_full.py")
                 self.assertEqual(res.returncode, 0, res.stderr)
                 state = self.state()
                 self.assertEqual((state["phase"], state["awaiting"]), ("research", "gate-2"))
+
+    def test_where_the_page_was_published_is_kept(self):
+        """The full run's page replaces the quick one instead of appearing beside it."""
+        published = [{"destination": "notion", "page_id": "p1", "url": "https://n.test/p1",
+                      "title": "T", "date": "2026-12-17", "version": None}]
+        self.seed(published=published)
+        self.assertEqual(self.cli("continue_full.py").returncode, 0)
+        self.assertEqual(published, self.state()["published"])
 
     def test_an_early_run_keeps_its_place(self):
         for phase, awaiting in (("interview", "gate-1"), ("research", None),

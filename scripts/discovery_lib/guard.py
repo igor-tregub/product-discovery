@@ -164,7 +164,7 @@ def is_read(tool_name: str) -> bool:
 def phase_decision(phase: Optional[str]) -> Optional[str]:
     if phase in ("interview", "research"):
         return "deny"
-    if phase in ("solutioning", "critique"):
+    if phase in ("solutioning", "critique", "publishing"):
         return "ask"
     if phase == "done":
         return None

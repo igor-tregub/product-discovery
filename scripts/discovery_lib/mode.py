@@ -129,7 +129,7 @@ def shortlist_problem(tree, state) -> "Problem | None":
     Silent before the critique: until then the design pass may still be running.
     """
     if not (isinstance(state, dict) and state.get("continued_from_quick")
-            and state.get("phase") in ("critique", "done")):
+            and state.get("phase") in ("critique", "publishing", "done")):
         return None
     listed = state.get("shortlist")
     shortlist = {s for s in listed if isinstance(s, str)} if isinstance(listed, list) else set()

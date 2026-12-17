@@ -5,7 +5,7 @@ Usage: continue_full.py <slug> [--today YYYY-MM-DD]
 
 The run goes back to Gate 2 if research has finished, because that is the first decision a quick
 run answered with less on offer: no second round, then one bet. A run still in interview or
-research keeps its place. The quick summary, critique and any second audit are renamed with
+research keeps its place. The quick summary, critique, page and any second audit are renamed with
 `-quick`, so nothing written for a first look can pass as the full run's. Its designed
 solutions become sketches again, because Gate 3 is about to be asked again; `state.json` lists them
 as `designed_in_quick_run`, and their text stays in solutions.md.
@@ -31,10 +31,11 @@ cli.escape_unencodable_output()
 
 ROUNDS = 2
 BEFORE_GATE_2 = ("interview", "research")
-AFTER_GATE_2 = ("solutioning", "critique", "done")
+AFTER_GATE_2 = ("solutioning", "critique", "publishing", "done")
 RENAMES = (("summary.md", "summary-quick.md"), ("critique.md", "critique-quick.md"),
            ("critique.json", "critique-quick.json"),
-           ("audit-summary.json", "audit-summary-quick.json"))
+           ("audit-summary.json", "audit-summary-quick.json"),
+           ("page.md", "page-quick.md"))
 
 
 def _refusal(run: Path, state: dict, moves: list) -> "str | None":
