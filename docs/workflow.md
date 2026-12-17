@@ -198,8 +198,10 @@ re-rendered and compared; agent prose has to be read to be checked.
 | `discovery-critique` | Attacks the recommendation as a fresh agent |
 | `discovery-summary` | Writes the summary into the generated frame, under the budget |
 
-Only `discovery-run` is meant to be invoked by you. The others are steps it dispatches: invoked
-directly, each expects the inputs the run passes it and does nothing useful outside a run folder.
+In a run, you invoke `discovery-run` and it dispatches the others. Feedback, market research, solution,
+critique and summary also work without a run, on material you paste or upload. Each one first settles
+which mode it is in: a `slug`, a `mode` or a run's folder means a run, and everything else means the
+short section "On its own" and the shared rules in `standalone.md`. Audit needs a run.
 
 Source-specific knowledge lives in reference documents beside the skills, loaded only when
 needed: the evidence record contract, the file-drop rules, guides for Jira, Confluence,

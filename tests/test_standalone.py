@@ -2,8 +2,13 @@
 
 The same files serve a full run, so the first thing each one settles is which of the two it is in.
 """
+import os
 import re
+import shlex
+import subprocess
+import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -118,6 +123,42 @@ class TestStartingOnTheRightRequest(SkillText):
         intro = " ".join(self.read("discovery-audit/SKILL.md").split("\n## ")[0].split())
         self.assertIn("needs a run", intro)
         self.assertIn("discovery-critique", intro)
+
+
+class TestTheZipForClaudeAi(unittest.TestCase):
+    """A file missing from the zip fails only for people who installed it in claude.ai."""
+
+    def setUp(self):
+        if not (REPO / ".git").exists():
+            self.skipTest("not a git checkout, so there is nothing to archive")
+        lines = re.findall(r"^git archive .*$", (REPO / "README.md").read_text(encoding="utf-8"),
+                           re.M)
+        self.assertEqual(1, len(lines), "the README gives one command that builds the zip")
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "plugin.zip"
+            command = [str(out) if w == "product-discovery.zip" else w for w in shlex.split(lines[0])]
+            self.assertIn(str(out), command)
+            subprocess.run(command, cwd=str(REPO), check=True, capture_output=True)
+            with zipfile.ZipFile(out) as z:
+                self.names = {n for n in z.namelist() if not n.endswith("/")}
+
+    def test_the_readme_zip_holds_everything_the_skills_name(self):
+        self.assertIn(".claude-plugin/plugin.json", self.names)
+        missing = set()
+        for path in sorted(SKILLS.rglob("*.md")):
+            text = path.read_text(encoding="utf-8")
+            here = path.parent.relative_to(REPO)
+            wanted = {os.path.normpath(here / link.split("#")[0])
+                      for link in re.findall(r"\]\(([^)\s]+)\)", text)
+                      if not re.match(r"https?:|#", link)}
+            wanted |= {f"{folder}/{name}" for folder, name in
+                       re.findall(r"\b(schema|scripts)/([A-Za-z0-9_.\-]+\.(?:json|py))", text)}
+            missing |= {f"{here}/{path.name} -> {w}" for w in wanted if w not in self.names}
+        self.assertEqual([], sorted(missing))
+
+    def test_it_leaves_out_what_only_the_repo_needs(self):
+        self.assertNotIn(".claude-plugin/marketplace.json", self.names)
+        self.assertEqual([], [n for n in self.names if n.startswith(("tests/", ".github/"))])
 
 
 if __name__ == "__main__":

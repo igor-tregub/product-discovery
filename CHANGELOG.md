@@ -11,6 +11,9 @@ All notable changes to this project are recorded here. The format follows
   own connector, after you read and approve the page. Evidence ids become a numbered source list
   with links and no quotes. `render_page.py` builds the page and refuses a run that is unfinished,
   has unwritten sections or cites a record that does not exist (#12).
+- Feedback, market research, solution, critique and summary work without a run, on pasted or uploaded
+  material, in Claude Code and in claude.ai. One zip installs the plugin in claude.ai, where the full
+  run says that it needs Claude Code (#10).
 
 ### Fixed
 - The write guard no longer denies `executeRead` and `discover`, through which Atlassian's connector
