@@ -4,7 +4,7 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 `summary.md`: the phases, the gates, the files a run produces, and the scripts that check them.
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
-At a glance, the plugin is 7 skills, 14 on-demand reference documents, 17 library modules,
+At a glance, the plugin is 7 skills, 14 on-demand reference documents, 18 library modules,
 14 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
@@ -227,6 +227,7 @@ on is an exit code, not the agent's reading of some output.
 | `sample.py` | Seeded, stratified audit draws |
 | `render.py` | The tree diagram and tables |
 | `summary.py` | The summary frame, its generated regions and its word budget |
+| `page.py` | Turns part 1 of a summary into a page with numbered sources |
 | `critique.py` | The critique document |
 | `capability.py` | Matching capability questions to candidates |
 | `outcome.py` | The Gate 2 outcome review |
