@@ -1,17 +1,56 @@
 ---
 name: discovery-critique
-description: Adversarially review a Product Discovery recommendation — attack the reasoning, test for evidence sampling bias, and state what would have to be true for it to be wrong. Use when discovery-run dispatches the red-team pass before the summary is written.
+description: Attack a product recommendation, PRD or proposal, testing its evidence, reasoning, missing alternatives and riskiest assumption. Use when a PM asks to critique, challenge or red-team a product decision document, or when discovery-run dispatches the red-team pass before the summary is written.
 ---
 
 # Discovery Critique
 
 **Before writing, read [writing-style.md](../discovery-run/references/writing-style.md).**
 
-Your job is to attack, not to balance. Another agent has produced a tree, an evidence ledger,
-and a draft recommendation. Try to break it.
+In a run, another agent has produced a tree, an evidence ledger and a draft recommendation. Your job
+is to attack it, not to balance it. Try to break it.
 
-Dispatch as a **fresh subagent** with no part in producing the recommendation. A critique from
-the author is a rationalisation.
+In a run, this skill is dispatched as a **fresh subagent** with no part in producing the
+recommendation. A critique from the author is a rationalisation.
+
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+**You need** the document. A recommendation, a PRD and a proposal all work.
+
+**If it was written in this chat, open your answer by saying that this review is not independent,**
+and suggest pasting the document into a new chat. Then review it anyway.
+
+1. Open the links the document rests on most, up to five. Does each one say what the document
+   claims? Say which you could not open.
+2. Steps 2, 4, 5, 6 and 8 of "Method", further down this page, apply to any document. Read "record"
+   there as "a claim the document cites", and "the tree" as "the document". Of step 8, take only its
+   point: a vendor saying its product does something is the vendor's own word, not proof that it
+   works. Skip what it says about ids, roles and fields, which documents do not have.
+3. Look for claims with nothing behind them, above all the ones the conclusion needs.
+4. Attack your own objections. Keep only the ones that still hold.
+
+**Answer with:**
+
+- The verdict, in a sentence: does the recommendation hold?
+- The objections that hold, strongest first. For each: what is wrong, why it matters to the decision,
+  and what would answer it.
+- The missing alternative, or that you looked and found none.
+- The riskiest assumption, and whether the document's test for it could fail.
+- What you could not check.
+- How many objections you raised and withdrew, as a number only.
+
+If the document is sound, say so. Do not pad the list to look thorough.
 
 ## Inputs
 

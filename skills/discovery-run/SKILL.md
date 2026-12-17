@@ -21,7 +21,17 @@ dispatch a subagent, give it the plugin root as the absolute path you resolved, 
 variable, wherever the dispatch mentions a script or schema. Also tell it to read
 `${CLAUDE_PLUGIN_ROOT}` in any reference file as that absolute path.
 
+**Subagents are told they are in a run.** Start every dispatch with the run's `slug` and the absolute
+path of `$RUN`. Five of the skills also work without a run, and one that is given neither answers in
+prose, saves nothing, and looks as if it had finished.
+
 ## Start or resume
+
+**If this session has no tool that starts a subagent, stop before creating anything.** That is the
+case in a claude.ai chat. Say that the full run needs Claude Code, because it gives research, critique
+and audit to separate agents and guards your connected tools while it collects. Then name the five
+skills that work here on pasted or uploaded material: feedback, market research, solution, critique
+and summary.
 
 1. If the PM named an existing slug, or a run folder matches their topic, read `state.json` and
    follow [references/gates.md](references/gates.md) resume rules. Say where things stand. Asking for
@@ -157,14 +167,14 @@ Files dropped since Gate 1 are the normal case in round 2 — the usual reason t
 gap the previous round exposed. Fill and save them as at Gate 1 before dispatching.
 
 Dispatch subagents concurrently — one Agent call per source and per research area, **all in one
-message**:
+message**, each with the `slug` and `$RUN`:
 
 - Per in-scope feedback source: `discovery-feedback` with `slug`, `outcome`, `terms`, `source`,
   `access_mode`, `round`
-- Per research area: `discovery-market-research` with `area`, `round`
+- Per research area: `discovery-market-research` with `slug`, `outcome`, `terms`, `area`, `round`
 - Per manifest entry, in the same message as the rest:
-  - `step: "feedback"` → `discovery-feedback` with the entry and `access_mode: "file"`
-  - `step: "market_research"` → `discovery-market-research` with the entry
+  - `step: "feedback"` → `discovery-feedback` with `slug`, the entry and `access_mode: "file"`
+  - `step: "market_research"` → `discovery-market-research` with `slug` and the entry
   - `step: "solutioning"` → `discovery-solution` with `mode: "ingest"` and the entry
 
   Pass the entry's **1-based position in the manifest's `files` array** along with it. The
@@ -295,7 +305,7 @@ and the plugin's hook asks the PM before each one.
 Set `phase: "critique"` in `state.json` first.
 
 1. Draft the recommendation internally.
-2. Dispatch `discovery-critique` as a fresh subagent with the draft. It has no part in producing
+2. Dispatch `discovery-critique` as a fresh subagent with the `slug`, `$RUN` and the draft. It has no part in producing
    it. Write the object it returns to `$RUN/critique.json` and render it:
 
    ```bash
@@ -317,7 +327,7 @@ Set `phase: "critique"` in `state.json` first.
    python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_summary.py" <slug>
    ```
 
-   Then dispatch `discovery-summary`. It refuses to write while the checklist fails.
+   Then dispatch `discovery-summary` with the `slug` and `$RUN`. It refuses to write while the checklist fails.
 5. Re-run `render_summary.py <slug>` to refresh the generated regions, then
    `render_summary.py <slug> --check`. It must exit 0: the generated sections match the tree, and
    what the agent wrote is within the budget derived from that tree. That budget is not a

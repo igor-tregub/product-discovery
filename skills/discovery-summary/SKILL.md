@@ -1,6 +1,6 @@
 ---
 name: discovery-summary
-description: Write the final Product Discovery summary — a generated outcome, tree and shortlist, then the argument for the selection, the top three alternatives, the risks, and the tasks that validate and mitigate them. Use when discovery-run reaches the summary phase of a discovery run.
+description: Turn finished product research or discovery notes into a one-page case for a decision, with the choice, why the alternatives lost, risks and next tests. Use when a PM asks to write up a product decision, or when discovery-run reaches the summary phase. Not for summarising emails, meetings, articles or other documents.
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/*")
 ---
 
@@ -8,8 +8,39 @@ allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/*")
 
 **Before writing, read [writing-style.md](../discovery-run/references/writing-style.md).**
 
-Write `$RUN/summary.md`. This document gets quoted in a prioritisation meeting, so every claim
+In a run, write `$RUN/summary.md`. This document gets quoted in a prioritisation meeting, so every claim
 must survive someone clicking its citation.
+
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+**You need** finished notes or research. If they hold no choice, ask which option the user picked.
+Offer your own recommendation beside the question, marked as yours.
+
+**Answer with one page,** in this order:
+
+- The outcome the decision serves, with its metric if the notes have one.
+- The choice, and the two or three facts that carry it.
+- Why the others lost: one specific reason each.
+- The risks, and what each would cost.
+- The next tests, cheapest first, each with the result that would change the decision.
+
+Put the source beside each claim: a quote, a file or a link. **If a claim has no source in the notes,
+keep it only if the argument needs it, and mark it "no source".** If the notes disagree with each
+other, say so instead of picking a side quietly.
+
+"State confidence honestly", "Commit to one" and "Surface every gap", under "Judgement" further down
+this page, apply here too.
 
 ## Precondition
 

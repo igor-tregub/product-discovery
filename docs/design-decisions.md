@@ -72,6 +72,19 @@ folder for good. The phase lasts as long as the post.
 The cost is plain formatting: headings, lists and tables, and none of what Confluence or Notion can
 do beyond them.
 
+## One plugin, not a zip per skill
+
+Five skills are useful without a run, and claude.ai users want them too. The obvious package is one
+zip per skill, but the skills share their evidence rules and writing style, so each zip would carry
+copies, and copies drift. claude.ai installs whole plugins, and a skill there can open another
+skill's files, so the plugin itself is the package and nothing is copied.
+
+The cost is a list with two entries that do not work alone. The full run and the audit say so, and
+point to the ones that do.
+
+The two modes share one file per skill for the same reason. What a standalone answer loses is named in
+the README: no merged evidence, no audit and no gate stands behind it.
+
 ## The `internal` voice
 
 Every evidence record carries a `voice`: `customer`, `partner`, `internal`, `vendor` or

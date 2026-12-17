@@ -1,6 +1,6 @@
 ---
 name: discovery-feedback
-description: Collect and synthesise internal customer feedback for a Product Discovery run from Jira, Confluence, Google Drive, ProductBoard, Gong, HubSpot or any other connected source into a cited evidence ledger. Use when discovery-run dispatches feedback collection or ingests a feedback input file.
+description: Turn customer feedback into themes backed by exact quotes. Use when a PM uploads or pastes support tickets, call notes, survey answers or a feedback export and wants to know what customers are saying, or when discovery-run dispatches feedback collection or ingests a feedback input file.
 ---
 
 # Discovery Feedback Collection
@@ -9,6 +9,42 @@ description: Collect and synthesise internal customer feedback for a Product Dis
 
 Collects feedback evidence for one discovery run. Normally dispatched by `discovery-run`,
 one subagent per source.
+
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+**You need** a file or pasted notes, and what the user wants to learn. If they did not say what, ask.
+
+1. **Count before you read.** For a table, count the rows with code, as parsed rows and not lines: a
+   comment with a line break in it is one row. Then read every row, in batches if there are many.
+   If you cannot finish, say which rows you left out.
+2. **Sort the voices.** Keep a colleague's opinion apart from customers' own words. A support agent
+   describing a customer is a colleague. A request for a feature is evidence of a need: report the
+   need, and the feature as its context.
+3. **Check the quotes.** Before answering, check with code that every quote appears in the source,
+   ignoring only differences in whitespace and quotation marks. Correct or drop one that does not.
+   If a quote names a person, choose a part of it without the name.
+
+**Answer with:**
+
+- "Read <read> of <total> rows", or the same for notes ("read 3 of 3 notes").
+- The themes, strongest first. Each has a count of the rows behind it, how many customers they came
+  from, and two or three quotes with their row, role and customer.
+- Where the sources disagree.
+- Which customers dominate, as a number: "2 of 14 customers wrote 9 of 20 rows".
+- What is missing: what the user asked about and nobody mentioned.
+
+Without a way to run code, say that the counts and quotes were checked by eye.
 
 ## Inputs
 

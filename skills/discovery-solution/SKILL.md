@@ -1,14 +1,46 @@
 ---
 name: discovery-solution
-description: Define solution options for opportunities in a Product Discovery tree — thin feasibility sketches for every opportunity, then deep design for a shortlist — grounded in your product's docs and the capabilities and constraints in the brief's Product context, the counterparty platform's own documentation, and specs the PM dropped into the run. Use when discovery-run dispatches solutioning or ingests a solutioning input file.
+description: Propose and compare product solutions for a customer problem, with feasibility, effort and assumptions to test. Use when a PM brings a product problem or opportunity and wants options, or when discovery-run dispatches solutioning or ingests a solutioning input file.
 ---
 
 # Discovery Solutioning
 
 **Before writing, read [writing-style.md](../discovery-run/references/writing-style.md).**
 
-Three passes, and Pass 0 only when the run has dropped files for solutioning. **Never do two in
+In a run, there are three passes, and Pass 0 only when the run has dropped files for solutioning. **Never do two in
 one invocation.**
+
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+**You need** a problem, and what the product can and cannot do today. If the limits are missing, ask for
+them before proposing anything: an option that ignores them wastes the reader's time.
+
+If the user brought a solution instead of a problem, name the problem it seems to solve, and keep
+their solution as one of the options.
+
+**Answer with:**
+
+- The recommendation, in a sentence.
+- Two or three genuinely different options, not sizes of the same one. For each: what the user of
+  the product does differently, feasibility (high, medium, low or unknown), effort (S, M or L), and
+  what has to be true for it to work. Say which of those you verified and which you assumed.
+- Why the recommended one wins, and what would change your mind.
+- Assumptions to test. Give each a type (desirability, viability, feasibility or usability) and a
+  test that takes under two weeks. Mark exactly one as the riskiest. If a type is missing, say so.
+
+When you cannot tell whether something is feasible, write "unknown" and the question that would
+settle it. Do not guess.
 
 ## Pass 0 — ingest (`mode: ingest`)
 

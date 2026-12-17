@@ -4,7 +4,7 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 `summary.md`: the phases, the gates, the files a run produces, and the scripts that check them.
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
-At a glance, the plugin is 7 skills, 15 on-demand reference documents, 18 library modules,
+At a glance, the plugin is 7 skills, 16 on-demand reference documents, 18 library modules,
 15 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
@@ -198,13 +198,15 @@ re-rendered and compared; agent prose has to be read to be checked.
 | `discovery-critique` | Attacks the recommendation as a fresh agent |
 | `discovery-summary` | Writes the summary into the generated frame, under the budget |
 
-Only `discovery-run` is meant to be invoked by you. The others are steps it dispatches: invoked
-directly, each expects the inputs the run passes it and does nothing useful outside a run folder.
+In a run, you invoke `discovery-run` and it dispatches the others. Feedback, market research, solution,
+critique and summary also work without a run, on material you paste or upload. Each one first settles
+which mode it is in: a `slug`, a `mode` or a run's folder means a run, and everything else means the
+short section "On its own" and the shared rules in `standalone.md`. Audit needs a run.
 
 Source-specific knowledge lives in reference documents beside the skills, loaded only when
 needed: the evidence record contract, the file-drop rules, guides for Jira, Confluence,
 ProductBoard, local files and any other MCP connector, market signals, gate rules, the merge
-procedure, outcome framing, the brief template, the publish step and a writing style.
+procedure, outcome framing, the brief template, the publish step, the rules for working without a run and a writing style.
 
 ## The scripts
 

@@ -54,7 +54,9 @@ The demo critique was produced in the same pass as the run, so it is not an inde
 
 ## Requirements
 
-- **Claude Code.**
+- **Claude Code** for the full run. [Five of the skills](#skills-that-work-on-their-own) also work in
+  claude.ai, without the rest of this list: see
+  [In claude.ai](#in-claudeai).
 - **Python 3.9 or newer**, standard library only: nothing to `pip install`. The `python3` that
   stock macOS ships (3.9) is enough. If `python3` is older, the scripts say so in one line and
   stop. The hook itself runs on Python 3.8+, so an interpreter that is merely old does not
@@ -71,6 +73,25 @@ claude plugin install product-discovery@product-discovery
 Then, in Claude Code, type `/product-discovery:discovery-run`, or ask Claude to start a discovery
 run. If you have no brief, the run offers a template and can fill it in with you, one question
 at a time.
+
+### In claude.ai
+
+[Five of the skills](#skills-that-work-on-their-own) also work in a claude.ai chat. The full run does
+not: it needs Claude Code.
+
+1. Download `product-discovery.zip` from the
+   [latest release](https://github.com/igor-tregub/product-discovery/releases/latest).
+2. On the [Plugins page](https://claude.ai/plugins), choose **Add**, then **Upload plugin**. Code
+   execution and file creation must be turned on in your settings.
+
+A plugin added in claude.ai also appears in Claude Code when you sign in with the same account. If
+you use both, install it in one place only, or you will have two copies.
+
+The zip is attached to each release by hand. To build it, from a clone of this repo:
+
+```bash
+git archive --format=zip -o product-discovery.zip HEAD .claude-plugin/plugin.json hooks scripts schema skills examples/demo README.md LICENSE
+```
 
 ## Run the demo yourself
 
@@ -194,13 +215,25 @@ reads like a read gets through. The git rule is best effort: it parses the comma
 alias, `sh -c '…'`, a path written with `$VAR`, or a `git clone` of a run followed by a push from
 the clone is not caught.
 
-## The other skills
+## Skills that work on their own
 
-The other skills (feedback, market-research, solution, critique, audit, summary) are steps the run
-dispatches as subagents. You can invoke one directly, for example
-`/product-discovery:discovery-critique`, to redo that step inside an existing run, but each expects
-the inputs the run passes it and does nothing useful outside a run folder. Using them on their
-own, and as claude.ai skills, is not available yet.
+Five of the skills also work without a run, in Claude Code and in claude.ai. Paste or upload your
+material and ask, or type `/` and choose the skill.
+
+| Skill | Give it | Get back | For example |
+|---|---|---|---|
+| Feedback | Tickets, call notes or an export | Themes with counts and exact quotes, and which customers dominate | "What are customers saying about reordering?" |
+| Market research | A topic | What competitors have shipped and where you are behind, with links and dates | "Who offers stock visibility on pre-orders?" |
+| Solution | A problem and your product's limits | Two or three options, a recommendation, and assumptions to test | "Give me options for this problem" |
+| Critique | A PRD or proposal | The verdict, the objections that hold, and the missing alternative | "Critique this PRD" |
+| Summary | Finished notes or research | A one-page case for a decision | "Write up this product decision" |
+
+They cite quotes, rows and links instead of record ids, and say what they could not check. They do
+not have a run's merged evidence, audits or gates behind them, so treat the answer as one careful
+reading.
+
+In a run these same skills are steps the run dispatches. To redo one, name the run when you ask. The
+seventh skill, audit, checks a run's evidence and needs a run.
 
 ## Models
 

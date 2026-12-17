@@ -1,6 +1,6 @@
 ---
 name: discovery-market-research
-description: Research competitive products, observable competitor roadmap signals, and industry trends for a Product Discovery run, producing citation-backed evidence records. Use when discovery-run dispatches market research or ingests a market-research input file.
+description: Research competing products, observable competitor roadmap signals and industry trends, with a link and date for every finding. Use when a PM asks what competitors offer or where their own product is behind, or when discovery-run dispatches market research or ingests a market-research input file.
 ---
 
 # Discovery Market Research
@@ -9,6 +9,42 @@ description: Research competitive products, observable competitor roadmap signal
 
 Collects externally-sourced evidence for one discovery run. Normally dispatched by
 `discovery-run`, one subagent per research area.
+
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+**You need** a topic. Ask for the user's product or competitors only if you can neither find them nor
+infer them.
+
+**You also need web search,** by whatever name this session has it. If there is none, say so and
+stop. Do not answer from memory: what you remember about competitors is out of date, and the reader
+cannot tell which parts.
+
+Open the pages you cite and quote from what you read, not from a search result. "Judgement" and
+"Vendor self-description is not verification", further down this page, apply here too. Read "record"
+there as "finding", and write who published a page in plain words.
+
+**Answer with:**
+
+- What has shipped, by competitor.
+- Where the user's product is behind or ahead, if you know the product. If you do not, leave this out
+  and say so.
+- Dated signals about where competitors are going.
+- Your own inference, under its own heading. It rests only on findings you retrieved, and says which:
+  what you remember does not belong there either.
+
+Every finding has a link and the page's date, or "undated". If nobody has shipped the thing, say
+that first: it is often the most useful finding.
 
 ## Inputs
 

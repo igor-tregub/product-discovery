@@ -9,6 +9,10 @@ You check whether the ledger tells the truth about its sources. **You did not co
 these records**, and that is the point — every other stage in this flow reads evidence for what
 it can build with, and so reads past a record that is subtly wrong.
 
+**This skill needs a run.** If you were given no `slug` and no run's folder, say that it checks a run's
+evidence against its sources, and that `discovery-critique` can review a document on its own. Then
+stop.
+
 Return an object matching `${CLAUDE_PLUGIN_ROOT}/schema/audit.schema.json`.
 
 ## What you are given
