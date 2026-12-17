@@ -5,8 +5,8 @@ Two rules, both enforced by `hooks/write_guard.py` rather than by instructions t
 - **Sources stay read-only while a run collects.** An MCP tool that is not plainly a read is
   denied while any run under the runs directory is in `interview` or `research` (or has a
   state file nobody can read, or no known phase), and needs the user's permission in
-  `solutioning` and `critique`. A finished run constrains nothing. The connectors these runs read from have no
-  undo, so a tool name nobody classified counts as a writer.
+  `solutioning`, `critique` and `publishing`. A finished run constrains nothing. The connectors
+  these runs read from have no undo, so a tool name nobody classified counts as a writer.
 - **Run repos never get a remote.** They hold customer excerpts, and history is forever, so
   `git push`, `git bundle`, `git remote add` and `git remote set-url` aimed at a run's folder
   are denied in every phase, `done` included.
@@ -39,6 +39,12 @@ WRITE_VERBS = {"create", "update", "edit", "delete", "remove", "add", "post", "s
                "reply", "archive", "link", "assign", "operations", "merge", "publish", "import",
                "close", "reopen", "upsert", "insert", "patch", "put", "modify", "save", "submit",
                "execute", "run", "approve", "cancel", "share", "invite"}
+
+# Whole names that are reads although no verb above says so. Atlassian's connector finds its less
+# common tools with `discover` and runs them through `executeRead`, `executeWrite` or
+# `executeDestructive`. The match is exact, so nothing near these names passes. The guard sees only
+# the name: that `executeRead` refuses to run a writer is the connector's promise, not ours.
+READ_NAMES = {("execute", "read"), ("discover",)}
 
 _RANK = {None: 0, "ask": 1, "deny": 2}
 _PREFIX = "product-discovery: "
@@ -157,14 +163,17 @@ def tool_words(tool_name: str) -> List[str]:
 
 
 def is_read(tool_name: str) -> bool:
-    words = set(tool_words(tool_name))
+    ordered = tool_words(tool_name)
+    if tuple(ordered) in READ_NAMES:
+        return True
+    words = set(ordered)
     return bool(words & READ_VERBS) and not (words & WRITE_VERBS)
 
 
 def phase_decision(phase: Optional[str]) -> Optional[str]:
     if phase in ("interview", "research"):
         return "deny"
-    if phase in ("solutioning", "critique"):
+    if phase in ("solutioning", "critique", "publishing"):
         return "ask"
     if phase == "done":
         return None
@@ -248,6 +257,24 @@ def decide(tool_name: str, runs: Path) -> Optional[Tuple[str, str]]:
         if _RANK[decision] > _RANK[best[0] if best else None]:
             best = (decision, _reason(tool_name, Path(runs), slug, phase, decision))
     return best
+
+
+def blocking_runs(cwd, environ: Optional[Mapping[str, str]] = None) -> List[Tuple[str, str]]:
+    """(slug, phase) of every run that denies a write to a session at `cwd`, in folder order.
+
+    Asked before a finished run is published, so the PM hears which run is in the way before
+    answering anything. A runs directory that cannot be listed is named by its own path.
+    """
+    blocking: List[Tuple[str, str]] = []
+    for runs in runs_dirs_for(cwd, environ):
+        problem, found = _runs(Path(runs))
+        if problem:
+            blocking.append((str(runs), "unreadable"))
+        for slug, phase in found:
+            if phase_decision(phase) == "deny":
+                shown = "unreadable" if phase in (None, _UNCHECKED) else phase
+                blocking.append((slug, shown))
+    return blocking
 
 
 # --- git remotes --------------------------------------------------------------------------

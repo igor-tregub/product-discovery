@@ -117,6 +117,21 @@ the second audit. Its summary opens with a notice that says so.
 If the topic deserves more, say "continue this as a full run". The run offers to fill the gaps in your
 brief, then goes back to Gate 2 with its evidence and tree, and the quick summary and critique are kept beside the new ones.
 
+## Publishing the result
+
+When a run finishes, it offers to post the summary as a page in Confluence or Notion, through the
+connector you already have. You choose where it goes, read the whole page, and approve it before
+anything is posted. To do it later, ask: "publish the <name> run".
+
+The page is written for people who never open the run folder. It holds the argument as written,
+without the method section. Each evidence id becomes a number, and a source list at the end gives
+the type, date, speaker role and link of each one. The list carries no quotes or customer names, but
+the argument may, so read it with the page's audience in mind.
+
+Publishing again updates the same page, and the run asks first if somebody may have edited it. Only a
+finished run can be published, and not while another run in the same folder is still collecting
+evidence.
+
 ## Where runs live
 
 Runs go to `./discovery/<slug>` in the folder you start Claude in. Each run is its own git repo
@@ -160,10 +175,12 @@ you cannot read, a symlink loop), every non-read MCP call is denied, because tha
 run. To release it, make the child readable, or start the session elsewhere.
 
 - An MCP tool counts as a **read** only if its name contains a read verb (`get`, `list`, `search`,
-  `fetch`, …) and no write verb (`create`, `update`, `send`, …).
+  `fetch`, …) and no write verb (`create`, `update`, `send`, …). Two exact names also count:
+  `executeRead` and `discover`, which Atlassian's connector uses to reach its less common tools.
+  The guard trusts the connector to refuse a write sent through `executeRead`.
 - While a run is in **interview or research**, every non-read MCP call is **denied**. From
-  **solutioning** onward, Claude Code **asks** your permission for each one. A finished run
-  constrains nothing.
+  **solutioning** onward, and while a finished run is being **published**, Claude Code **asks** your
+  permission for each one. Otherwise a finished run constrains nothing.
 - A tool it cannot classify is treated as a write. That includes tools that write nothing, such
   as a browser's `navigate`, which are blocked while a run is in its early phases.
 - In every phase it blocks `git push`, `git bundle`, `git remote add`, `git remote set-url`, and

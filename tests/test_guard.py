@@ -84,12 +84,36 @@ class TestToolWords(unittest.TestCase):
                 self.assertFalse(guard.is_read(name))
 
 
+class TestConnectorsThatRunToolsThroughOneName(TempDirCase):
+    """Atlassian's connector reaches its less common tools with `discover` and `executeRead`.
+
+    "Execute" is a write verb here, so both were denied during research and those reads with them.
+    """
+
+    def test_the_two_read_names_pass_while_a_run_collects(self):
+        _make_run(self.runs, "x", "research")
+        for name in ("mcp__atlassian__executeRead", "mcp__claude_ai_Atlassian__execute_read",
+                     "mcp__atlassian__discover"):
+            with self.subTest(name=name):
+                self.assertTrue(guard.is_read(name))
+                self.assertIsNone(guard.decide(name, self.runs))
+
+    def test_nothing_near_them_does(self):
+        _make_run(self.runs, "x", "research")
+        for name in ("executeWrite", "executeDestructive", "execute", "executeReadWrite",
+                     "executeReadAndUpdate", "execute_read_query", "discover_and_run",
+                     "readExecute"):
+            with self.subTest(name=name):
+                self.assertEqual("deny", guard.decide(f"mcp__atlassian__{name}", self.runs)[0])
+
+
 class TestPhaseTable(unittest.TestCase):
     def test_phase_table(self):
         self.assertEqual("deny", guard.phase_decision("interview"))
         self.assertEqual("deny", guard.phase_decision("research"))
         self.assertEqual("ask", guard.phase_decision("solutioning"))
         self.assertEqual("ask", guard.phase_decision("critique"))
+        self.assertEqual("ask", guard.phase_decision("publishing"))
         self.assertIsNone(guard.phase_decision("done"))
         self.assertEqual("deny", guard.phase_decision("weird"))
         self.assertEqual("deny", guard.phase_decision(None))
@@ -126,6 +150,18 @@ class TestDecide(TempDirCase):
     def test_critique_asks(self):
         _make_run(self.runs, "x", "critique")
         self.assertEqual("ask", guard.decide(self.WRITE, self.runs)[0])
+
+    def test_publishing_asks_and_names_the_run_and_the_tool(self):
+        _make_run(self.runs, "x", "publishing")
+        decision, reason = guard.decide(self.WRITE, self.runs)
+        self.assertEqual("ask", decision)
+        self.assertIn('"x" is in publishing', reason)
+        self.assertIn(self.WRITE, reason)
+
+    def test_publishing_does_not_open_another_run_still_collecting(self):
+        _make_run(self.runs, "a", "publishing")
+        _make_run(self.runs, "b", "research")
+        self.assertEqual("deny", guard.decide(self.WRITE, self.runs)[0])
 
     def test_strictest_run_wins(self):
         _make_run(self.runs, "a-late", "critique")
@@ -689,6 +725,21 @@ class TestHookFiles(unittest.TestCase):
             self.assertEqual([{"type": "command",
                                "command": 'python3 "${CLAUDE_PLUGIN_ROOT}/hooks/write_guard.py"'}],
                              entry["hooks"])
+
+
+class TestBlockingRuns(TempDirCase):
+    """What stands between a finished run and a post, named before the PM is asked anything."""
+
+    def test_only_runs_whose_phase_denies_are_named(self):
+        for slug, phase in (("a", "research"), ("b", "interview"), ("c", "solutioning"),
+                            ("d", "done")):
+            _make_run(self.runs, slug, phase)
+        _make_run(self.runs, "e", raw="not json")
+        self.assertEqual([("a", "research"), ("b", "interview"), ("e", "unreadable")],
+                         guard.blocking_runs(self.tmp, {}))
+
+    def test_no_runs_folder_blocks_nothing(self):
+        self.assertEqual([], guard.blocking_runs(self.tmp, {}))
 
 
 if __name__ == "__main__":

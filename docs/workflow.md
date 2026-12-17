@@ -4,8 +4,8 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 `summary.md`: the phases, the gates, the files a run produces, and the scripts that check them.
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
-At a glance, the plugin is 7 skills, 14 on-demand reference documents, 17 library modules,
-14 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
+At a glance, the plugin is 7 skills, 15 on-demand reference documents, 18 library modules,
+15 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
 ## The shape of a run
@@ -34,6 +34,7 @@ flowchart TD
     I --> AU2["discovery-audit<br/>recommendation evidence"]
     AU2 --> J["discovery-summary<br/>summary.md"]
     J --> K["phase: done"]
+    K -.->|"if you want"| P["publish<br/>one Confluence or Notion page"]
 ```
 
 `discovery-run` runs in your session, because it interviews you and holds the gates. Everything
@@ -101,6 +102,19 @@ did not read.
 The summary is written into a generated frame, under a word budget derived from the tree. The run
 is committed and set to `done`.
 
+### Publishing, if you want it
+
+A finished run offers to post its summary as one page in Confluence or Notion. `render_page.py`
+builds `page.md` from part 1 of the summary: the argument as written, the tree as a list, and
+evidence ids as numbers with a source list that holds no quotes, customer names or file names. It
+refuses when the summary fails its own check, has an unwritten part, cites a record that does not
+exist, or cites a range of records instead of naming each one, and `--ready` also names any other run whose phase would block the post.
+
+You read the page and approve it. The run then moves to `publishing`, in which the hook asks before
+each connector write, posts the page, reads it back, and returns to `done`. The link and the page's
+version are kept in `state.json`, so publishing again updates the same page, and asks first if it has
+changed since.
+
 ## Quick runs and the demo
 
 A quick run is a first look. `state.json` carries `"mode": "quick"`, and the run follows the same
@@ -123,7 +137,7 @@ as the one who decided.
 ## What each gate checks mechanically
 
 Before every gate the run executes `validate_run.py`, which must exit 0. Across the library the
-tool can raise 66 named problem codes, among them: a citation to a record that does not exist,
+tool can raise 72 named problem codes, among them: a citation to a record that does not exist,
 an opportunity with no evidence that is not flagged as unsupported, inference cited as evidence,
 an opportunity with no disposition after Gate 3, an undisposed market gap, a node whose text does
 not fit the diagram, and a person's name or email address in a record.
@@ -168,6 +182,7 @@ re-rendered and compared; agent prose has to be read to be checked.
 | `audit-gate-2.json`, `audit-summary.json` | `discovery-audit` | Per-record verdicts and unreachable records |
 | `critique.json`, `critique.md` | `discovery-critique`, then `render_critique.py` | The red-team review |
 | `summary.md` | `render_summary.py`, then `discovery-summary` | The deliverable: a frame with 8 generated regions, plus a notice on quick runs, and the argument written into it |
+| `page.md` | `render_page.py` | The publishable page, written only when you publish |
 
 `inbox/` and `evidence-fragments/` hold raw material and are git-ignored inside the run.
 
@@ -189,7 +204,7 @@ directly, each expects the inputs the run passes it and does nothing useful outs
 Source-specific knowledge lives in reference documents beside the skills, loaded only when
 needed: the evidence record contract, the file-drop rules, guides for Jira, Confluence,
 ProductBoard, local files and any other MCP connector, market signals, gate rules, the merge
-procedure, outcome framing, the brief template and a writing style.
+procedure, outcome framing, the brief template, the publish step and a writing style.
 
 ## The scripts
 
@@ -211,6 +226,7 @@ on is an exit code, not the agent's reading of some output.
 | `gate3_questions.py` | Groups capability questions by the candidate they bear on |
 | `render_critique.py` | Renders `critique.md` from `critique.json` |
 | `render_summary.py` | Writes the summary frame; `--check` enforces drift and the word budget |
+| `render_page.py` | Writes `page.md`, the publishable version of a finished summary; `--ready` says whether the run can be published |
 | `continue_full.py` | Turns a quick run into a full one, back at Gate 2, keeping the evidence and tree |
 | `amend_record.py` | Corrects a record's excerpt while keeping the previous text and the reason |
 | `record_reread.py` | Records that a passage was re-read after a record it cites was amended |
@@ -227,6 +243,7 @@ on is an exit code, not the agent's reading of some output.
 | `sample.py` | Seeded, stratified audit draws |
 | `render.py` | The tree diagram and tables |
 | `summary.py` | The summary frame, its generated regions and its word budget |
+| `page.py` | Turns part 1 of a summary into a page with numbered sources |
 | `critique.py` | The critique document |
 | `capability.py` | Matching capability questions to candidates |
 | `outcome.py` | The Gate 2 outcome review |
@@ -247,7 +264,7 @@ with no such folder in reach is left alone. On an MCP call it reads `phase` from
 `./discovery`, `$CLAUDE_PROJECT_DIR/discovery`, an enclosing folder named `discovery` that holds a
 run, and the folder holding any run the session started inside. The strictest wins. While any run
 is in `interview` or `research`, it denies every MCP tool whose name is not plainly a read. In
-`solutioning` and `critique`, it asks you first. A run that is `done` constrains nothing, and a
+`solutioning`, `critique` and `publishing`, it asks you first. A run that is `done` constrains nothing, and a
 run whose state cannot be read, or names no known phase, is treated as collecting. On a Bash call
 it applies only the git rule, which ignores phase: it denies `git push`, `git bundle`,
 `git remote add` and setting a remote URL on a repo inside a folder holding a run, whatever state

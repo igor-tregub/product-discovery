@@ -130,17 +130,17 @@ def _region(name, lines):
 _ITEM_ID = re.compile(r"\b(?:SOL|ASM)-\d+\b")
 
 
-def answered_ids(document, region) -> set:
-    """IDs the author's prose directly below one generated block names, as whole tokens.
+def _prose_below(document, region) -> str:
+    """The author's prose directly below one generated block, or "" when the region is absent.
 
     "Directly below" runs from the block's closing sentinel to the next generated block or the
     next `## ` heading, whichever comes first — the prose that answers this block, and not a
-    later section that happens to mention the same solution. Empty when the region is absent.
+    later section that happens to mention the same solution.
     """
     text = str(document or "")
     start = text.find(_close(region))
     if start == -1:
-        return set()
+        return ""
     start += len(_close(region))
     end = len(text)
     nxt = text.find("<!-- generated:", start)
@@ -149,7 +149,12 @@ def answered_ids(document, region) -> set:
     heading = re.compile(r"^## ", re.M).search(text, start, end)
     if heading:
         end = heading.start()
-    return set(_ITEM_ID.findall(text[start:end]))
+    return text[start:end]
+
+
+def answered_ids(document, region) -> set:
+    """IDs the author's prose directly below one generated block names, as whole tokens."""
+    return set(_ITEM_ID.findall(_prose_below(document, region)))
 
 
 def _scaffold(write_below, guidance, done):
@@ -725,3 +730,45 @@ def drift(tree, document, ledger=None, state=None):
                 f"agent reads ost.json",
             )
     return None
+
+
+def check(tree, document, ledger, state, run) -> list:
+    """Every reason this summary is not done: drift, length, and a full run's missing second audit.
+
+    One list for the two scripts that ask, so a page can never be built from a summary the
+    summary's own gate would fail. Raises ValueError on an unclosed generated region.
+    """
+    drifted = drift(tree, document, ledger, state)
+    errors, _ = check_budget(document, tree)
+    audit_missing = mode.audit_problem(run, state)
+    return (([drifted] if drifted else []) + errors
+            + ([audit_missing] if audit_missing else []))
+
+
+def _written(text) -> bool:
+    """Whether there is anything to read once comments and rules are set aside."""
+    return bool(re.sub(r"<!--.*?-->|^---$", "", text, flags=re.S | re.M).strip())
+
+
+def unfinished(document, tree) -> list:
+    """What the author still owes: every listed item no prose names, and every section left empty.
+
+    `check` passes both, because a summary is checked while it is being written. Someone outside
+    the run would read them as finished. A section the tree lists nothing for still needs its
+    sentence, or the reader meets a bare heading.
+    """
+    text = str(document or "")
+    start = text.find("## 4. Why this, and not the others")
+    end = text.find(_open("alternatives"))
+    section = text[start:end].split("\n", 1)[1:] if 0 <= start < end else []
+    owed = [] if section and _written(section[0]) else ["section 4"]
+    pursued, alternatives, _ = _solutions_by_depth(tree)
+    for number, region, items in (
+            (5, "alternatives", alternatives[:ALTERNATIVES_SHOWN]),
+            (6, "risks", pursued),
+            (7, "tasks", tree.get("assumptions") or [])):
+        if not items and not _written(_prose_below(document, region)):
+            owed.append(f"section {number}")
+        answered = answered_ids(document, region)
+        owed += [f'{i.get("id")} (section {number})' for i in items if i.get("id") not in answered]
+    return owed

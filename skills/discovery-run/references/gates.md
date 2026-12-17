@@ -7,7 +7,8 @@ first, so a session that ends here resumes cleanly.
 ## Resuming
 
 On invocation, if `state.json` exists, read it and say where the run stands and what it is
-waiting for. Never restart a completed phase.
+waiting for. Never restart a completed phase. A run in `publishing` is finished and stopped partway
+through a post: follow "Resuming" in [publishing.md](publishing.md).
 
 Write protection needs nothing on resume. The plugin's PreToolUse hook re-reads `phase` from
 every run's `state.json` on every MCP call, so it cannot carry a stale answer from another
