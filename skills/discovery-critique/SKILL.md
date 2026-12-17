@@ -26,7 +26,29 @@ If the user points at a run's folder without saying what they want from it, ask.
 
 ## On its own
 
-Follow standalone.md.
+**You need** the document. A recommendation, a PRD and a proposal all work.
+
+**If it was written in this chat, open your answer by saying that this review is not independent,**
+and suggest pasting the document into a new chat. Then review it anyway.
+
+1. Open the links the document rests on most, up to five. Does each one say what the document
+   claims? Say which you could not open.
+2. Steps 2, 4, 5, 6 and 8 of "Method", further down this page, apply to any document. Read "record"
+   there as "a claim the document cites", and "the tree" as "the document".
+3. Look for claims with nothing behind them, above all the ones the conclusion needs.
+4. Attack your own objections. Keep only the ones that still hold.
+
+**Answer with:**
+
+- The verdict, in a sentence: does the recommendation hold?
+- The objections that hold, strongest first. For each: what is wrong, why it matters to the decision,
+  and what would answer it.
+- The missing alternative, or that you looked and found none.
+- The riskiest assumption, and whether the document's test for it could fail.
+- What you could not check.
+- How many objections you raised and withdrew, as a number only.
+
+If the document is sound, say so. Do not pad the list to look thorough.
 
 ## Inputs
 

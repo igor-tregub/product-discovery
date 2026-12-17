@@ -23,7 +23,24 @@ If the user points at a run's folder without saying what they want from it, ask.
 
 ## On its own
 
-Follow standalone.md.
+**You need** a problem, and what the product can and cannot do today. If the limits are missing, ask for
+them before proposing anything: an option that ignores them wastes the reader's time.
+
+If the user brought a solution instead of a problem, name the problem it seems to solve, and keep
+their solution as one of the options.
+
+**Answer with:**
+
+- The recommendation, in a sentence.
+- Two or three genuinely different options, not sizes of the same one. For each: what the user of
+  the product does differently, feasibility (high, medium, low or unknown), effort (S, M or L), and
+  what has to be true for it to work. Say which of those you verified and which you assumed.
+- Why the recommended one wins, and what would change your mind.
+- Assumptions to test. Give each a type (desirability, viability, feasibility or usability) and a
+  test that takes under two weeks. Mark exactly one as the riskiest. If a type is missing, say so.
+
+When you cannot tell whether something is feasible, write "unknown" and the question that would
+settle it. Do not guess.
 
 ## Pass 0 — ingest (`mode: ingest`)
 

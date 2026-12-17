@@ -51,5 +51,33 @@ class TestWhichMode(SkillText):
                 self.assertIn(needed, flat)
 
 
+class TestOnItsOwn(SkillText):
+    """What each skill promises a reader who has no run to check it against."""
+
+    NEEDED = {
+        "discovery-feedback": ("count the rows with code", "parsed rows", "in batches",
+                               "read <n> of <n> rows", "every quote appears",
+                               "apart from customers"),
+        "discovery-market-research": ("web search", "stop", "undated", "inference"),
+        "discovery-solution": ("two or three", "riskiest", "unknown"),
+        "discovery-critique": ("written in this chat", "not independent", "missing alternative"),
+        "discovery-summary": ("one page", "no source", "which option"),
+    }
+
+    def test_each_skill_keeps_its_own_promises(self):
+        for name, phrases in self.NEEDED.items():
+            section = self.section(name, "## On its own").lower()
+            for phrase in phrases:
+                with self.subTest(skill=name, phrase=phrase):
+                    self.assertIn(phrase, section)
+
+    def test_no_standalone_section_mentions_a_run_file(self):
+        for name in FIVE:
+            section = self.section(name, "## On its own")
+            for leak in ("$RUN", "ost.json", "evidence.json", "${CLAUDE_PLUGIN_ROOT}", "INF-"):
+                with self.subTest(skill=name, leak=leak):
+                    self.assertNotIn(leak, section)
+
+
 if __name__ == "__main__":
     unittest.main()

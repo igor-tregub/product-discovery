@@ -23,7 +23,27 @@ If the user points at a run's folder without saying what they want from it, ask.
 
 ## On its own
 
-Follow standalone.md.
+**You need** a topic. Ask for the user's product or competitors only if you can neither find them nor
+infer them.
+
+**You also need web search,** by whatever name this session has it. If there is none, say so and
+stop. Do not answer from memory: what you remember about competitors is out of date, and the reader
+cannot tell which parts.
+
+Open the pages you cite and quote from what you read, not from a search result. "Judgement" and
+"Vendor self-description is not verification", further down this page, apply here too. Read "record"
+there as "finding", and write who published a page in plain words.
+
+**Answer with:**
+
+- What has shipped, by competitor.
+- Where the user's product is behind or ahead, if you know the product. If you do not, leave this out
+  and say so.
+- Dated signals about where competitors are going.
+- Your own inference, under its own heading, saying which findings it rests on.
+
+Every finding has a link and the page's date, or "undated". If nobody has shipped the thing, say
+that first: it is often the most useful finding.
 
 ## Inputs
 

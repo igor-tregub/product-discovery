@@ -24,7 +24,23 @@ If the user points at a run's folder without saying what they want from it, ask.
 
 ## On its own
 
-Follow standalone.md.
+**You need** finished notes or research. If they hold no choice, ask which option the user picked.
+Offer your own recommendation beside the question, marked as yours.
+
+**Answer with one page,** in this order:
+
+- The outcome the decision serves, with its metric if the notes have one.
+- The choice, and the two or three facts that carry it.
+- Why the others lost: one specific reason each.
+- The risks, and what each would cost.
+- The next tests, cheapest first, each with the result that would change the decision.
+
+Put the source beside each claim: a quote, a file or a link. **If a claim has no source in the notes,
+keep it only if the argument needs it, and mark it "no source".** If the notes disagree with each
+other, say so instead of picking a side quietly.
+
+"State confidence honestly", "Commit to one" and "Surface every gap", under "Judgement" further down
+this page, apply here too.
 
 ## Precondition
 
