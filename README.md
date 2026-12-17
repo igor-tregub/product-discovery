@@ -54,7 +54,9 @@ The demo critique was produced in the same pass as the run, so it is not an inde
 
 ## Requirements
 
-- **Claude Code.**
+- **Claude Code** for the full run. [Five of the skills](#skills-that-work-on-their-own) also work in
+  claude.ai, without the rest of this list: see
+  [In claude.ai](#in-claudeai).
 - **Python 3.9 or newer**, standard library only: nothing to `pip install`. The `python3` that
   stock macOS ships (3.9) is enough. If `python3` is older, the scripts say so in one line and
   stop. The hook itself runs on Python 3.8+, so an interpreter that is merely old does not
@@ -85,7 +87,7 @@ not: it needs Claude Code.
 A plugin added in claude.ai also appears in Claude Code when you sign in with the same account. If
 you use both, install it in one place only, or you will have two copies.
 
-To build the zip yourself, from a clone of this repo:
+The zip is attached to each release by hand. To build it, from a clone of this repo:
 
 ```bash
 git archive --format=zip -o product-discovery.zip HEAD .claude-plugin/plugin.json hooks scripts schema skills examples/demo README.md LICENSE

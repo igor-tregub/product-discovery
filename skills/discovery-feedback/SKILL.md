@@ -33,10 +33,11 @@ If the user points at a run's folder without saying what they want from it, ask.
    need, and the feature as its context.
 3. **Check the quotes.** Before answering, check with code that every quote appears in the source,
    ignoring only differences in whitespace and quotation marks. Correct or drop one that does not.
+   If a quote names a person, choose a part of it without the name.
 
 **Answer with:**
 
-- "Read <n> of <n> rows", or the same for notes ("read 3 of 3 notes").
+- "Read <read> of <total> rows", or the same for notes ("read 3 of 3 notes").
 - The themes, strongest first. Each has a count of the rows behind it, how many customers they came
   from, and two or three quotes with their row, role and customer.
 - Where the sources disagree.

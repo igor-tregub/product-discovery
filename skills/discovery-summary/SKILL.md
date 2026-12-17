@@ -8,7 +8,7 @@ allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/*")
 
 **Before writing, read [writing-style.md](../discovery-run/references/writing-style.md).**
 
-Write `$RUN/summary.md`. This document gets quoted in a prioritisation meeting, so every claim
+In a run, write `$RUN/summary.md`. This document gets quoted in a prioritisation meeting, so every claim
 must survive someone clicking its citation.
 
 ## Which mode

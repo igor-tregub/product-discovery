@@ -40,7 +40,8 @@ there as "finding", and write who published a page in plain words.
 - Where the user's product is behind or ahead, if you know the product. If you do not, leave this out
   and say so.
 - Dated signals about where competitors are going.
-- Your own inference, under its own heading, saying which findings it rests on.
+- Your own inference, under its own heading. It rests only on findings you retrieved, and says which:
+  what you remember does not belong there either.
 
 Every finding has a link and the page's date, or "undated". If nobody has shipped the thing, say
 that first: it is often the most useful finding.

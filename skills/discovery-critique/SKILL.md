@@ -7,11 +7,11 @@ description: Attack a product recommendation, PRD or proposal, testing its evide
 
 **Before writing, read [writing-style.md](../discovery-run/references/writing-style.md).**
 
-Your job is to attack, not to balance. Another agent has produced a tree, an evidence ledger,
-and a draft recommendation. Try to break it.
+In a run, another agent has produced a tree, an evidence ledger and a draft recommendation. Your job
+is to attack it, not to balance it. Try to break it.
 
-Dispatch as a **fresh subagent** with no part in producing the recommendation. A critique from
-the author is a rationalisation.
+In a run, this skill is dispatched as a **fresh subagent** with no part in producing the
+recommendation. A critique from the author is a rationalisation.
 
 ## Which mode
 
@@ -34,7 +34,9 @@ and suggest pasting the document into a new chat. Then review it anyway.
 1. Open the links the document rests on most, up to five. Does each one say what the document
    claims? Say which you could not open.
 2. Steps 2, 4, 5, 6 and 8 of "Method", further down this page, apply to any document. Read "record"
-   there as "a claim the document cites", and "the tree" as "the document".
+   there as "a claim the document cites", and "the tree" as "the document". Of step 8, take only its
+   point: a vendor saying its product does something is the vendor's own word, not proof that it
+   works. Skip what it says about ids, roles and fields, which documents do not have.
 3. Look for claims with nothing behind them, above all the ones the conclusion needs.
 4. Attack your own objections. Keep only the ones that still hold.
 

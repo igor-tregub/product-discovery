@@ -7,7 +7,7 @@ description: Propose and compare product solutions for a customer problem, with 
 
 **Before writing, read [writing-style.md](../discovery-run/references/writing-style.md).**
 
-Three passes, and Pass 0 only when the run has dropped files for solutioning. **Never do two in
+In a run, there are three passes, and Pass 0 only when the run has dropped files for solutioning. **Never do two in
 one invocation.**
 
 ## Which mode

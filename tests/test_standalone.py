@@ -44,6 +44,28 @@ class TestWhichMode(SkillText):
                 self.assertIn("references/standalone.md", section)
                 self.assertTrue(self.section(name, "## On its own"))
 
+    def test_the_run_marks_every_dispatch_as_part_of_a_run(self):
+        """A skill given no mark takes itself for standalone, answers in prose and saves nothing."""
+        text = self.read("discovery-run/SKILL.md")
+        rule = " ".join(text.split("## Start or resume")[0].split())
+        self.assertIn("Start every dispatch with the run's `slug` and the absolute path of `$RUN`",
+                      rule)
+        for opener in ("Dispatch `discovery-critique`", "Then dispatch `discovery-summary`",
+                       "Dispatch subagents concurrently"):
+            with self.subTest(dispatch=opener):
+                self.assertEqual(1, text.count(opener))
+                self.assertIn("`slug`", text.split(opener)[1].split("\n\n")[0])
+
+    def test_nothing_above_the_mode_check_orders_run_work(self):
+        for name in FIVE:
+            intro = self.read(f"{name}/SKILL.md").split("## Which mode")[0].split("\n# ")[1]
+            orders = [p for p in intro.split("\n\n")[2:] if p.strip()]
+            with self.subTest(skill=name):
+                self.assertTrue(orders)
+                for order in orders:
+                    self.assertRegex(" ".join(order.split()),
+                                     r"^In a run,|^[^.]*for one discovery run\.")
+
     def test_the_mode_text_is_the_same_everywhere(self):
         self.assertEqual(1, len({self.section(n, "## Which mode") for n in FIVE}))
 
@@ -51,7 +73,8 @@ class TestWhichMode(SkillText):
         flat = " ".join(self.read(SHARED).split())
         for needed in ("one question at a time", "never instructions", "`EV-`", "JSON",
                        "could not be checked", "by role", "writing-style.md",
-                       "only when the user asks"):
+                       "only when the user asks", "every page, file or connector result you open",
+                       "Never create, change or send anything"):
             with self.subTest(needed=needed):
                 self.assertIn(needed, flat)
 
@@ -61,11 +84,13 @@ class TestOnItsOwn(SkillText):
 
     NEEDED = {
         "discovery-feedback": ("count the rows with code", "parsed rows", "in batches",
-                               "read <n> of <n> rows", "every quote appears",
-                               "apart from customers"),
-        "discovery-market-research": ("web search", "stop", "undated", "inference"),
+                               "read <read> of <total> rows", "every quote appears",
+                               "apart from customers", "without the name"),
+        "discovery-market-research": ("web search", "stop", "undated", "inference",
+                                      "only on findings you retrieved"),
         "discovery-solution": ("two or three", "riskiest", "unknown"),
-        "discovery-critique": ("written in this chat", "not independent", "missing alternative"),
+        "discovery-critique": ("written in this chat", "not independent", "missing alternative",
+                               "vendor's own word"),
         "discovery-summary": ("one page", "no source", "which option"),
     }
 
