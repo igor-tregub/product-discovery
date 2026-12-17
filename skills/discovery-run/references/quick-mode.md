@@ -123,7 +123,8 @@ At each gate, show a short form of what the gate presents, then say what was cho
 - **On the PM's topic:** give the summary path, say it is a first look, and offer: "Say *continue
   this as a full run* if it deserves one."
 - **On the demo:** give the summary path, and say that `/product-discovery:discovery-run` starts a
-  discovery on their own topic. A demo cannot be continued as a full run.
+  discovery on their own topic. A demo cannot be continued as a full run. Never offer to publish the
+  demo: it asks nothing, and its company is invented.
 
 ## Continuing as a full run
 

@@ -5,8 +5,8 @@ Two rules, both enforced by `hooks/write_guard.py` rather than by instructions t
 - **Sources stay read-only while a run collects.** An MCP tool that is not plainly a read is
   denied while any run under the runs directory is in `interview` or `research` (or has a
   state file nobody can read, or no known phase), and needs the user's permission in
-  `solutioning` and `critique`. A finished run constrains nothing. The connectors these runs read from have no
-  undo, so a tool name nobody classified counts as a writer.
+  `solutioning`, `critique` and `publishing`. A finished run constrains nothing. The connectors
+  these runs read from have no undo, so a tool name nobody classified counts as a writer.
 - **Run repos never get a remote.** They hold customer excerpts, and history is forever, so
   `git push`, `git bundle`, `git remote add` and `git remote set-url` aimed at a run's folder
   are denied in every phase, `done` included.

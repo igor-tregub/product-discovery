@@ -163,5 +163,54 @@ class TestQuickModeInstructions(unittest.TestCase):
         self.assertIn('"mode": "quick"', self.skill("discovery-summary/SKILL.md"))
 
 
+class TestPublishingInstructions(unittest.TestCase):
+    """The publish step is the one place a run writes outside its folder, so its order matters."""
+
+    def skill(self, path):
+        return (SKILLS / path).read_text(encoding="utf-8")
+
+    def setUp(self):
+        self.text = self.skill("discovery-run/references/publishing.md")
+        self.flat = " ".join(self.text.split())
+
+    def test_the_run_skill_and_the_gates_point_to_it(self):
+        self.assertIn("references/publishing.md", self.skill("discovery-run/SKILL.md"))
+        self.assertIn("publishing.md", self.skill("discovery-run/references/gates.md"))
+        phase_4 = self.skill("discovery-run/SKILL.md").split("## Phase 4")[1].split("\n## ")[0]
+        self.assertIn("publishing.md", phase_4)
+
+    def test_it_names_every_command_and_mark(self):
+        for needed in ('render_page.py" <slug> --ready', 'render_page.py" <slug>\n', "--title",
+                       '"publishing"', '"done"', '"published"', '"version"'):
+            with self.subTest(needed=needed):
+                self.assertIn(needed, self.text)
+
+    def test_the_steps_come_in_the_order_that_keeps_the_pm_in_charge(self):
+        steps = ["--ready", "## 2. Ask where", "## 3. Preview", '`phase: "publishing"`',
+                 "## 5. Check", "## 6. Finish"]
+        places = [self.text.find(step) for step in steps]
+        self.assertNotIn(-1, places, steps)
+        self.assertEqual(sorted(places), places)
+
+    def test_every_ending_returns_the_run_to_done(self):
+        finish = " ".join(self.text.split("## 6. Finish")[1].split("\n## ")[0].split())
+        for ending in ("posted", "cancelled", "failed"):
+            with self.subTest(ending=ending):
+                self.assertIn(ending, finish)
+        self.assertIn('`phase: "done"`', finish)
+
+    def test_a_run_resumed_in_publishing_looks_for_the_page_first(self):
+        resume = self.text.split("## Resuming")[1]
+        self.assertIn("already", resume)
+        self.assertIn("before posting", " ".join(resume.split()))
+
+    def test_the_demo_does_not_offer_it(self):
+        self.assertIn("Never offer to publish the demo",
+                      " ".join(self.skill("discovery-run/references/quick-mode.md").split()))
+
+    def test_no_subagent_posts(self):
+        self.assertIn("never from a subagent", self.flat)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,7 +4,7 @@ This page describes what happens between typing `/product-discovery:discovery-ru
 `summary.md`: the phases, the gates, the files a run produces, and the scripts that check them.
 [`examples/demo-run/`](../examples/demo-run/) is a finished run to read alongside it.
 
-At a glance, the plugin is 7 skills, 14 on-demand reference documents, 18 library modules,
+At a glance, the plugin is 7 skills, 15 on-demand reference documents, 18 library modules,
 15 command-line scripts and 6 JSON schemas. The Python uses 19 standard-library modules and
 nothing else.
 
@@ -189,7 +189,7 @@ directly, each expects the inputs the run passes it and does nothing useful outs
 Source-specific knowledge lives in reference documents beside the skills, loaded only when
 needed: the evidence record contract, the file-drop rules, guides for Jira, Confluence,
 ProductBoard, local files and any other MCP connector, market signals, gate rules, the merge
-procedure, outcome framing, the brief template and a writing style.
+procedure, outcome framing, the brief template, the publish step and a writing style.
 
 ## The scripts
 

@@ -1,6 +1,6 @@
 ---
 name: discovery-run
-description: Run an automated Product Discovery — interview the PM to frame a measurable outcome, dispatch parallel feedback and market research agents, build an evidence-cited Opportunity Solution Tree, and produce a red-teamed prioritisation recommendation. Use when a PM wants to start, resume, or continue a product discovery, take a quick first look at a topic, or run the plugin's demo.
+description: Run an automated Product Discovery — interview the PM to frame a measurable outcome, dispatch parallel feedback and market research agents, build an evidence-cited Opportunity Solution Tree, and produce a red-teamed prioritisation recommendation. Use when a PM wants to start, resume, or continue a product discovery, take a quick first look at a topic, publish a finished summary to Confluence or Notion, or run the plugin's demo.
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/*")
 ---
 
@@ -25,7 +25,8 @@ variable, wherever the dispatch mentions a script or schema. Also tell it to rea
 
 1. If the PM named an existing slug, or a run folder matches their topic, read `state.json` and
    follow [references/gates.md](references/gates.md) resume rules. Say where things stand. Asking for
-   the demo is not resuming one: see [references/quick-mode.md](references/quick-mode.md).
+   the demo is not resuming one: see [references/quick-mode.md](references/quick-mode.md). If they
+   asked to publish a finished run, follow [references/publishing.md](references/publishing.md).
 2. **If they asked for a quick run or the demo**, scaffold it as
    [references/quick-mode.md](references/quick-mode.md) says, and follow that page wherever it
    differs from this one. The same page applies when you resume a run whose `state.json` has
@@ -332,6 +333,8 @@ Set `phase: "critique"` in `state.json` first.
 6. Re-render, run the checklist, commit (`git -C`, see
    [references/merge-and-check.md](references/merge-and-check.md)), set `phase: "done"`. Report
    the summary path, the checklist result, the audit result, and the commit hash.
+7. Offer once to publish the summary to Confluence or Notion, and follow
+   [references/publishing.md](references/publishing.md) if the PM wants it. Never on the demo.
 
 ## Rules
 
@@ -365,6 +368,8 @@ Set `phase: "critique"` in `state.json` first.
   connector is user-scoped, so its nine write tools sit in every subagent's surface whether or not
   that subagent has any business with the source, and ProductBoard's own guide states nothing
   created through them can be removed. Say so when dispatching any subagent that will hold them.
+  The one exception is the publish step: one page, in the place the PM chose, posted from this
+  session after they approved its text.
 - **Report gaps.** Every `sources_failed` entry reaches Gate 2 and the summary.
 - **Probe a boundary before you write it down.** When something is refused, establish what is
   actually refused — the neighbouring operation, the other actor, the smaller input — before
