@@ -175,7 +175,9 @@ you cannot read, a symlink loop), every non-read MCP call is denied, because tha
 run. To release it, make the child readable, or start the session elsewhere.
 
 - An MCP tool counts as a **read** only if its name contains a read verb (`get`, `list`, `search`,
-  `fetch`, …) and no write verb (`create`, `update`, `send`, …).
+  `fetch`, …) and no write verb (`create`, `update`, `send`, …). Two exact names also count:
+  `executeRead` and `discover`, which Atlassian's connector uses to reach its less common tools.
+  The guard trusts the connector to refuse a write sent through `executeRead`.
 - While a run is in **interview or research**, every non-read MCP call is **denied**. From
   **solutioning** onward, and while a finished run is being **published**, Claude Code **asks** your
   permission for each one. Otherwise a finished run constrains nothing.

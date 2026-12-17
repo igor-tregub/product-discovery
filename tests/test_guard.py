@@ -84,6 +84,29 @@ class TestToolWords(unittest.TestCase):
                 self.assertFalse(guard.is_read(name))
 
 
+class TestConnectorsThatRunToolsThroughOneName(TempDirCase):
+    """Atlassian's connector reaches its less common tools with `discover` and `executeRead`.
+
+    "Execute" is a write verb here, so both were denied during research and those reads with them.
+    """
+
+    def test_the_two_read_names_pass_while_a_run_collects(self):
+        _make_run(self.runs, "x", "research")
+        for name in ("mcp__atlassian__executeRead", "mcp__claude_ai_Atlassian__execute_read",
+                     "mcp__atlassian__discover"):
+            with self.subTest(name=name):
+                self.assertTrue(guard.is_read(name))
+                self.assertIsNone(guard.decide(name, self.runs))
+
+    def test_nothing_near_them_does(self):
+        _make_run(self.runs, "x", "research")
+        for name in ("executeWrite", "executeDestructive", "execute", "executeReadWrite",
+                     "executeReadAndUpdate", "execute_read_query", "discover_and_run",
+                     "readExecute"):
+            with self.subTest(name=name):
+                self.assertEqual("deny", guard.decide(f"mcp__atlassian__{name}", self.runs)[0])
+
+
 class TestPhaseTable(unittest.TestCase):
     def test_phase_table(self):
         self.assertEqual("deny", guard.phase_decision("interview"))

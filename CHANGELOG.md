@@ -12,6 +12,10 @@ All notable changes to this project are recorded here. The format follows
   with links and no quotes. `render_page.py` builds the page and refuses a run that is unfinished,
   has unwritten sections or cites a record that does not exist (#12).
 
+### Fixed
+- The write guard no longer denies `executeRead` and `discover`, through which Atlassian's connector
+  reaches its less common read tools, while a run is collecting evidence.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added

@@ -40,6 +40,12 @@ WRITE_VERBS = {"create", "update", "edit", "delete", "remove", "add", "post", "s
                "close", "reopen", "upsert", "insert", "patch", "put", "modify", "save", "submit",
                "execute", "run", "approve", "cancel", "share", "invite"}
 
+# Whole names that are reads although no verb above says so. Atlassian's connector finds its less
+# common tools with `discover` and runs them through `executeRead`, `executeWrite` or
+# `executeDestructive`. The match is exact, so nothing near these names passes. The guard sees only
+# the name: that `executeRead` refuses to run a writer is the connector's promise, not ours.
+READ_NAMES = {("execute", "read"), ("discover",)}
+
 _RANK = {None: 0, "ask": 1, "deny": 2}
 _PREFIX = "product-discovery: "
 _ABSENT = (errno.ENOENT, errno.ENOTDIR)
@@ -157,7 +163,10 @@ def tool_words(tool_name: str) -> List[str]:
 
 
 def is_read(tool_name: str) -> bool:
-    words = set(tool_words(tool_name))
+    ordered = tool_words(tool_name)
+    if tuple(ordered) in READ_NAMES:
+        return True
+    words = set(ordered)
     return bool(words & READ_VERBS) and not (words & WRITE_VERBS)
 
 
