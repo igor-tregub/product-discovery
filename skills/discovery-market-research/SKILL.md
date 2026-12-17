@@ -10,6 +10,21 @@ description: Research competitive products, observable competitor roadmap signal
 Collects externally-sourced evidence for one discovery run. Normally dispatched by
 `discovery-run`, one subagent per research area.
 
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+Follow standalone.md.
+
 ## Inputs
 
 - `slug`, `outcome`, `terms`, `round` — as for `discovery-feedback`

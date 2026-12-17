@@ -10,6 +10,21 @@ description: Define solution options for opportunities in a Product Discovery tr
 Three passes, and Pass 0 only when the run has dropped files for solutioning. **Never do two in
 one invocation.**
 
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+Follow standalone.md.
+
 ## Pass 0 — ingest (`mode: ingest`)
 
 Dispatched in Phase 2 alongside the other collectors, one invocation per manifest entry whose

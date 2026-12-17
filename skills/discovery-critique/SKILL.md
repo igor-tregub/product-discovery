@@ -13,6 +13,21 @@ and a draft recommendation. Try to break it.
 Dispatch as a **fresh subagent** with no part in producing the recommendation. A critique from
 the author is a rationalisation.
 
+## Which mode
+
+- **Run mode:** you were given a `slug`, a `mode` or a run's folder, by `discovery-run` or by the
+  user. Follow everything below except "On its own".
+- **Standalone mode:** you were given none of them. Read
+  [standalone.md](../discovery-run/references/standalone.md), then follow only "On its own". The
+  rest of this page is about files a run has and you do not, except where that section sends you
+  to it.
+
+If the user points at a run's folder without saying what they want from it, ask.
+
+## On its own
+
+Follow standalone.md.
+
 ## Inputs
 
 `slug`, the draft recommendation, and read access to `ost.json`, `evidence.json`,
