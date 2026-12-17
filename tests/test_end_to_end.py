@@ -447,10 +447,16 @@ class TestOnlyTheEntryPointInvitesThePM(unittest.TestCase):
     enforcement, the precision audit's sample, and `sources_failed` reaching a gate. Cold
     output looks exactly like collected output and carries none of them.
 
-    `discovery-run` is the entry point and names the PM by design. The other six are dispatched.
+    `discovery-run` is the entry point and names the PM by design. Another skill may invite the PM
+    only if its body serves a call with no run behind it, which is what its "On its own" section is:
+    it needs no slug, writes no file, and says what it could not check. Audit has none.
     """
 
     ENTRY_POINT = "discovery-run"
+
+    def works_alone(self, name):
+        text = (REPO / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+        return "\n## On its own\n" in text
 
     def descriptions(self):
         found = {}
@@ -480,6 +486,10 @@ class TestOnlyTheEntryPointInvitesThePM(unittest.TestCase):
         self.assertIn("PM", trigger,
                       "discovery-run is the entry point and its trigger must invite the PM")
 
+    def test_the_audit_is_still_held_to_it(self):
+        # Without one skill that has no standalone section, the rule below checks nothing.
+        self.assertFalse(self.works_alone("discovery-audit"))
+
     def test_a_dispatched_skill_names_only_the_master_in_its_trigger(self):
         for name, description in sorted(self.descriptions().items()):
             if name == self.ENTRY_POINT:
@@ -489,6 +499,8 @@ class TestOnlyTheEntryPointInvitesThePM(unittest.TestCase):
                 self.assertIn(self.ENTRY_POINT, trigger,
                               "a dispatched skill's trigger must name discovery-run, or nothing "
                               "says where its inputs come from")
+                if self.works_alone(name):
+                    continue
                 self.assertNotIn("PM", trigger,
                                  "this trigger invites the PM to invoke a skill whose every "
                                  "declared input comes from a run it would not have")
