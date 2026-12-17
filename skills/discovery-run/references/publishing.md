@@ -46,8 +46,8 @@ carries no quotes or customer names.
 - **A change to the argument:** change it in `summary.md`, then run the script again. Never edit
   `page.md`: the next render would discard the change, and the summary and the page would disagree.
 
-**Post nothing without a clear yes to this page.** Approval of an earlier version does not carry
-over.
+**Post nothing without a clear yes to this page.** A yes covers only the text the PM was shown: if
+the page changes, show it and ask again.
 
 ## 4. Post
 

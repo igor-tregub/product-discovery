@@ -34,6 +34,7 @@ flowchart TD
     I --> AU2["discovery-audit<br/>recommendation evidence"]
     AU2 --> J["discovery-summary<br/>summary.md"]
     J --> K["phase: done"]
+    K -.->|"if you want"| P["publish<br/>one Confluence or Notion page"]
 ```
 
 `discovery-run` runs in your session, because it interviews you and holds the gates. Everything
@@ -100,6 +101,19 @@ did not read.
 
 The summary is written into a generated frame, under a word budget derived from the tree. The run
 is committed and set to `done`.
+
+### Publishing, if you want it
+
+A finished run offers to post its summary as one page in Confluence or Notion. `render_page.py`
+builds `page.md` from part 1 of the summary: the argument as written, the tree as a list, and
+evidence ids as numbers with a source list that holds no quotes, customer names or file names. It
+refuses when the summary fails its own check, has an unwritten part or cites a record that does not
+exist, and `--ready` also names any other run whose phase would block the post.
+
+You read the page and approve it. The run then moves to `publishing`, in which the hook asks before
+each connector write, posts the page, reads it back, and returns to `done`. The link and the page's
+version are kept in `state.json`, so publishing again updates the same page, and asks first if it has
+changed since.
 
 ## Quick runs and the demo
 
@@ -168,6 +182,7 @@ re-rendered and compared; agent prose has to be read to be checked.
 | `audit-gate-2.json`, `audit-summary.json` | `discovery-audit` | Per-record verdicts and unreachable records |
 | `critique.json`, `critique.md` | `discovery-critique`, then `render_critique.py` | The red-team review |
 | `summary.md` | `render_summary.py`, then `discovery-summary` | The deliverable: a frame with 8 generated regions, plus a notice on quick runs, and the argument written into it |
+| `page.md` | `render_page.py` | The publishable page, written only when you publish |
 
 `inbox/` and `evidence-fragments/` hold raw material and are git-ignored inside the run.
 
@@ -249,7 +264,7 @@ with no such folder in reach is left alone. On an MCP call it reads `phase` from
 `./discovery`, `$CLAUDE_PROJECT_DIR/discovery`, an enclosing folder named `discovery` that holds a
 run, and the folder holding any run the session started inside. The strictest wins. While any run
 is in `interview` or `research`, it denies every MCP tool whose name is not plainly a read. In
-`solutioning` and `critique`, it asks you first. A run that is `done` constrains nothing, and a
+`solutioning`, `critique` and `publishing`, it asks you first. A run that is `done` constrains nothing, and a
 run whose state cannot be read, or names no known phase, is treated as collecting. On a Bash call
 it applies only the git rule, which ignores phase: it denies `git push`, `git bundle`,
 `git remote add` and setting a remote URL on a repo inside a folder holding a run, whatever state

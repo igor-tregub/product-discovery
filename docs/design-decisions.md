@@ -38,8 +38,8 @@ have no undo. A connector's write tools sit in every subagent's tool surface whe
 subagent has any business with the source.
 
 So the plugin ships a `PreToolUse` hook rather than a paragraph. It denies any MCP tool that is not
-plainly a read while a run is collecting, and asks the PM from solutioning on, when publishing a
-result somewhere may be exactly what they want.
+plainly a read while a run is collecting, and asks the PM from solutioning on, when writing
+something somewhere may be exactly what they want.
 
 Two choices inside the hook are worth naming:
 
@@ -53,6 +53,24 @@ Two choices inside the hook are worth naming:
 
 The hook also runs on Python 3.8+ and denies on any internal error. A hook that refused to start
 on an old interpreter would let every call through.
+
+## A script writes the published page
+
+The summary cites evidence by ids that mean nothing outside the run folder, so it cannot be posted
+as it is. An agent could rewrite it for each destination. Instead a script builds the page from the
+summary and the agent only sends it.
+
+A published page has left the folder, and nobody reading it can check it against the run. So what is
+on it has to be decided before it goes: the same summary always gives the same page, the PM reads that
+text before approving it, and a missing source stops the script instead of vanishing. A page an agent
+wrote would be a second argument, free to drift from the first.
+
+Publishing is a phase of its own. A finished run constrains nothing, so the hook would not ask before
+the post. Making it ask after every finished run would put a prompt on every connector write in that
+folder for good. The phase lasts as long as the post.
+
+The cost is plain formatting: headings, lists and tables, and none of what Confluence or Notion can
+do beyond them.
 
 ## The `internal` voice
 

@@ -6,6 +6,12 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Publish step: a finished run offers to post its summary as a Confluence or Notion page through your
+  own connector, after you read and approve the page. Evidence ids become a numbered source list
+  with links and no quotes. `render_page.py` builds the page and refuses a run that is unfinished,
+  has unwritten sections or cites a record that does not exist (#12).
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
