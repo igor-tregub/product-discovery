@@ -76,13 +76,18 @@ def main() -> int:
         if owed:
             return _refuse([Problem(
                 "SUMMARY_UNFINISHED",
-                f"summary.md has nothing written for: {', '.join(owed)}. Write each one below its "
-                f"block, opening with its id, then run this again")])
+                f"summary.md has nothing written for: {', '.join(owed)}. Write below the block that "
+                f"asks for it, opening with the item's id where there is one, then run this again")])
         text = page.build(document, tree, ledger, title)
     except page.UnknownCitation as exc:
         return _refuse([Problem(
             "PAGE_CITES_UNKNOWN_RECORD",
             f"{exc}. The page would point at nothing; fix the citation in summary.md")])
+    except page.CitedRange as exc:
+        return _refuse([Problem(
+            "PAGE_CITES_RANGE",
+            f"{exc}. Name every record in full, as in (EV-3, EV-4), so each one gets its own "
+            f"source")])
     except ValueError as exc:
         return _refuse([Problem("SUMMARY_UNPARSEABLE", str(exc))])
 

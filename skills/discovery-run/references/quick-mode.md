@@ -121,7 +121,8 @@ At each gate, show a short form of what the gate presents, then say what was cho
 ## Finishing
 
 - **On the PM's topic:** give the summary path, say it is a first look, and offer: "Say *continue
-  this as a full run* if it deserves one."
+  this as a full run* if it deserves one." Then offer once to publish it, as on any run: see
+  [publishing.md](publishing.md). The page keeps the quick notice.
 - **On the demo:** give the summary path, and say that `/product-discovery:discovery-run` starts a
   discovery on their own topic. A demo cannot be continued as a full run. Never offer to publish the
   demo: it asks nothing, and its company is invented.

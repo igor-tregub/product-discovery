@@ -204,6 +204,27 @@ class TestPublishingInstructions(unittest.TestCase):
         self.assertIn("already", resume)
         self.assertIn("before posting", " ".join(resume.split()))
 
+    def test_an_interrupted_update_is_not_mistaken_for_a_finished_one(self):
+        """On an update the old page is always there, so finding a page proves nothing."""
+        resume = " ".join(self.text.split("## Resuming")[1].split())
+        self.assertIn("page_id", resume)
+        self.assertIn("the update did not happen", resume)
+        check = " ".join(self.text.split("## 5. Check")[1].split("\n## ")[0].split())
+        self.assertIn("text of each section", check)
+
+    def test_where_it_is_going_is_saved_before_the_post(self):
+        post = self.text.split("## 4. Post")[1].split("\n## ")[0]
+        self.assertIn('"publishing_to"', post)
+        self.assertIn("publishing_to", self.text.split("## 6. Finish")[1].split("## Resuming")[0])
+
+    def test_publishing_again_keeps_the_title(self):
+        preview = " ".join(self.text.split("## 3. Preview")[1].split("\n## ")[0].split())
+        self.assertIn("title under `published`", preview)
+
+    def test_a_quick_run_offers_it(self):
+        finishing = self.skill("discovery-run/references/quick-mode.md").split("## Finishing")[1]
+        self.assertIn("publishing.md", finishing.split("**On the demo:**")[0])
+
     def test_the_demo_does_not_offer_it(self):
         self.assertIn("Never offer to publish the demo",
                       " ".join(self.skill("discovery-run/references/quick-mode.md").split()))

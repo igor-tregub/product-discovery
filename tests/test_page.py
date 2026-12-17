@@ -52,6 +52,18 @@ class TestThePieces(unittest.TestCase):
         self.assertEqual("| 1 | Web page | undated | a \\| b c (vendor) | no online original |",
                          page.source_rows(["EV-1"], {"records": [rec]})[2])
 
+    def test_a_role_that_names_the_customer_is_reduced_to_the_voice(self):
+        rec = {"id": "EV-1", "source": "gong", "date": "2026-09-08", "account": "Halden Goods",
+               "speaker_role": "halden goods owner and buyer", "voice": "customer"}
+        self.assertEqual("| 1 | Gong call | 2026-09-08 | customer | no online original |",
+                         page.source_rows(["EV-1"], {"records": [rec]})[2])
+
+    def test_prose_that_only_looks_like_a_range_is_left_alone(self):
+        for text in ("(EV-6, EV-24)", "EV-3/EV-4", "EV-3 — 12 of 30 retailers agree",
+                     "(EV-6), 24 brands", "EV-3 and EV-11", "(EV-6, 24 brands)"):
+            with self.subTest(text=text):
+                self.assertEqual([], page.ranges(text))
+
     def test_an_awkward_link_cannot_break_the_table(self):
         self.assertEqual("[Open](https://x.test/a%20b%28c%29%7Cd)",
                          page.link("https://x.test/a b(c)|d"))
@@ -125,6 +137,12 @@ class TestTheDemoPage(unittest.TestCase):
         for paragraph in paragraphs:
             with self.subTest(paragraph=paragraph[:40]):
                 self.assertIn(plain(paragraph), plain(self.page))
+
+    def test_a_comment_in_the_prose_stays_in_the_run(self):
+        noted = self.document.replace("Ship availability bands",
+                                      "<!-- ask Anna,\nEV-1 -->Ship availability bands", 1)
+        built = page.build(noted, self.tree, self.ledger, "Product discovery: Demo run")
+        self.assertEqual(self.page, built)
 
     def test_a_quick_run_keeps_its_notice_above_the_outcome(self):
         quick = summary.refresh(self.tree, self.document, self.ledger, {"mode": "quick"})

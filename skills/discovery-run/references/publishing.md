@@ -42,7 +42,9 @@ It writes `$RUN/page.md` and prints the title. Show the PM the whole page, not a
 and ask whether to post it. Say that the argument is posted as written, and that the source list
 carries no quotes or customer names.
 
-- **A different title:** run it again with `--title "<title>"`.
+- **The title.** If this destination has a title under `published`, pass it with
+  `--title "<title>"`, so that publishing again does not rename the page. The PM can ask for a
+  different one, set the same way.
 - **A change to the argument:** change it in `summary.md`, then run the script again. Never edit
   `page.md`: the next render would discard the change, and the summary and the page would disagree.
 
@@ -51,8 +53,15 @@ the page changes, show it and ask again.
 
 ## 4. Post
 
-Set `phase: "publishing"` in `state.json` first. The guard then asks the PM before each connector
-write, so a permission prompt is expected here.
+First write two things to `state.json`: `phase: "publishing"`, and where the page is going, so that a
+session that stops here can be picked up:
+
+```json
+"publishing_to": {"destination": "confluence", "place": "<space or parent page, with its id>",
+                  "title": "Product discovery: …"}
+```
+
+The guard now asks the PM before each connector write, so a permission prompt is expected here.
 
 - **Post it yourself, from this session, never from a subagent.**
 - **Title and body.** The first line of `page.md`, without its `# `, is the page title. Everything
@@ -68,13 +77,15 @@ write, so a permission prompt is expected here.
 - If its version is not the `version` you recorded, or none was recorded, somebody may have edited
   it. Say so and ask: overwrite it, or create a new page.
 - If it is gone, say so and offer a new page.
+- For a new page, ask where it goes, as in step 2.
 - Otherwise replace its title and body.
 
 ## 5. Check the page
 
-Read the page back. Compare its section headings and the number of rows under Sources with
-`page.md`, and tell the PM about any difference. A page that arrived cut short looks finished to
-everyone who was not in this session.
+Read the page back. Compare the text of each section, and the number of rows under Sources, with
+`page.md`, and tell the PM about any difference in words. Matching headings prove nothing: every
+page has the same ones. A page that arrived cut short, or an update that never landed, looks
+finished to everyone who was not in this session.
 
 ## 6. Finish
 
@@ -90,13 +101,22 @@ everyone who was not in this session.
 - **Cancelled or failed:** record nothing. Say what happened, and that `page.md` can be pasted by
   hand. Do not repeat a failed post on your own: first check whether the page was created anyway.
 
-However it ended, posted, cancelled or failed, set `phase: "done"` and commit (`git -C`, see
+However it ended, posted, cancelled or failed, set `phase: "done"`, remove `publishing_to`, and commit (`git -C`, see
 [merge-and-check.md](merge-and-check.md)). While the phase is `publishing`, the guard asks before
 every connector write in this folder, whatever it is for. Then give the PM the link.
 
 ## Resuming
 
-A run found in `publishing` stopped partway through a post. The page may already exist, and posting
-again would make a second one. Look for it by its title in the place the PM chose, or ask them,
-before posting anything. If it is there, go on from step 5. If it is not, ask whether to post or to
-stop, and finish as above either way.
+A run found in `publishing` stopped partway through a post. Find out what happened before posting
+anything. `publishing_to` says where the page was going; if it is missing, ask the PM.
+
+- **It was an update:** `published` has an entry for that destination. Open the page by its
+  `page_id`. If its version is still the recorded `version`, the update did not happen: go back to
+  step 3. If the version differs or none was recorded, compare the page with `page.md` as step 5
+  says. The same text means it landed, so go on to step 6. Different text means somebody else may
+  have edited it: go back to step 4's update rules.
+- **It was a new page:** look for `title` in `place`. A new page may already be there, and posting
+  again would make a second one. If it is there, go on from step 5. If it is not, ask whether to
+  post or to stop, before posting.
+
+Either way, finish as step 6 says.

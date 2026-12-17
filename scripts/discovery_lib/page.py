@@ -22,7 +22,12 @@ NO_LINK = "no online original"
 
 _EVIDENCE_ID = re.compile(r"\bEV-[0-9]+\b")
 _BRACKETED_NUMBERS = re.compile(r"\((\[\d+\](?:, \[\d+\])*)\)")
-_SENTINEL = re.compile(r"<!-- /?generated:\w+ -->")
+# Generated sentinels, and any note the author left for themselves. Neither is for the reader.
+_COMMENT = re.compile(r"<!--.*?-->", re.S)
+# Several records cited as one span: numbering only the ends would point at unrelated sources. A
+# bare number counts only where it cannot be prose, as in "EV-16/29" or "(EV-16, 29)".
+_RANGE = re.compile(r"\bEV-[0-9]+(?:\s*(?:–|—|-|\.\.+|…|\bto\b|\bthrough\b)\s*EV-[0-9]+"
+                    r"|[–—/-][0-9]+\b(?!%)|(?:, [0-9]+)+(?=\)))")
 _MERMAID = re.compile(r"```mermaid\n.*?\n```", re.S)
 # Characters that would end a Markdown link or a table cell early.
 _URL_ESCAPES = ((" ", "%20"), ("(", "%28"), (")", "%29"), ("|", "%7C"), ("<", "%3C"), (">", "%3E"))
@@ -34,6 +39,18 @@ class UnknownCitation(ValueError):
     def __init__(self, ids):
         super().__init__(f"cited, but not in evidence.json: {', '.join(ids)}")
         self.ids = list(ids)
+
+
+class CitedRange(ValueError):
+    """The summary cites a span of ids, so the page cannot say which records it means."""
+
+    def __init__(self, spans):
+        super().__init__(f"cited as a range: {'; '.join(spans)}")
+        self.spans = list(spans)
+
+
+def ranges(text: str) -> list:
+    return [m.group() for m in _RANGE.finditer(text)]
 
 
 def title_for(slug: str) -> str:
@@ -108,6 +125,9 @@ def source_rows(ids, ledger) -> list:
     for n, evidence_id in enumerate(ids, start=1):
         rec = records[evidence_id]
         role, voice = rec.get("speaker_role"), rec.get("voice") or "not recorded"
+        account = str(rec.get("account") or "").strip()
+        if role and account and account.casefold() in str(role).casefold():
+            role = None  # The list promises no customer names, and this role holds one.
         who = f"{role} ({voice})" if role else voice
         rows.append(f'| {n} | {SOURCE_TYPES.get(rec.get("source"), "Other")} '
                     f'| {_cell(rec.get("date") or "undated")} | {_cell(who)} '
@@ -124,7 +144,12 @@ def _for_readers(region: str) -> str:
 
 
 def _part_1(document: str) -> str:
-    text = document.split("\n" + PART_2, 1)[0].rstrip()
+    text, found, _ = document.partition("\n" + PART_2 + "\n")
+    if not found:
+        raise ValueError(f"summary.md has no line {PART_2!r}, so the page cannot tell the argument "
+                         f"from the method section, which is not published. Put the line back "
+                         f"above section 8")
+    text = text.rstrip()
     if text.endswith("\n---"):
         text = text[:-len("---")]
     text = re.sub(r"\A\s*# [^\n]*\n", "", text)
@@ -133,7 +158,8 @@ def _part_1(document: str) -> str:
 
 
 def build(document: str, tree, ledger, title: str) -> str:
-    """The whole page. Raises UnknownCitation, or ValueError on an unclosed generated region."""
+    """The whole page. Raises UnknownCitation, CitedRange, or ValueError when the document's
+    own structure is broken."""
     text = _part_1(document)
     for name in ("alternatives", "risks", "tasks"):
         region = summary._extract(text, name)
@@ -143,7 +169,11 @@ def build(document: str, tree, ledger, title: str) -> str:
     if region is not None:
         listed = "\n".join(tree_list(tree))
         text = text.replace(region, _MERMAID.sub(lambda _: listed, region))
-    text, ids = number_citations(_SENTINEL.sub("", text))
+    text = _COMMENT.sub("", text)
+    spans = ranges(text)
+    if spans:
+        raise CitedRange(spans)
+    text, ids = number_citations(text)
     parts = [f"# {title}", text.strip(), "## Sources", "\n".join(source_rows(ids, ledger))]
     return re.sub(r"\n{3,}", "\n\n", "\n\n".join(parts)) + "\n"
 

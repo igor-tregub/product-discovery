@@ -105,6 +105,49 @@ class TestRenderPage(PageHarness):
         self.refused(res, "SUMMARY_UNFINISHED")
         self.assertIn("section 4", res.stdout)
 
+    def test_a_section_the_tree_lists_nothing_for_still_needs_a_sentence(self):
+        """The generated note that says so is dropped from the page, so nothing would show the gap."""
+        path = self.run_dir / "ost.json"
+        tree = json.loads(path.read_text(encoding="utf-8"))
+        tree["assumptions"] = []
+        path.write_text(json.dumps(tree), encoding="utf-8")
+        text = self.summary.read_text(encoding="utf-8")
+        for written, code in (("", 1), ("<!-- later -->", 1), ("The design pass named none.", 0)):
+            with self.subTest(written=written):
+                self.summary.write_text(
+                    re.sub(r"(<!-- /generated:tasks -->).*?(\n---\n)",
+                           lambda m: f"{m[1]}\n\n{written}\n{m[2]}", text, flags=re.S),
+                    encoding="utf-8")
+                self.assertEqual(0, self.cli("render_summary.py", "demo-run").returncode)
+                res = self.render()
+                self.assertEqual(code, res.returncode, res.stdout)
+                if code:
+                    self.refused(res, "SUMMARY_UNFINISHED")
+                    self.assertIn("section 7", res.stdout)
+
+    def test_a_lost_part_2_heading_is_refused(self):
+        """Without it nobody can tell where the argument ends and the method section begins."""
+        heading = "## Part 2 — How this conclusion was reached"
+        kept = self.summary.read_text(encoding="utf-8")
+        for other in ("", "## Part 2 - How this conclusion was reached"):
+            with self.subTest(other=other):
+                self.summary.write_text(kept.replace(heading, other), encoding="utf-8")
+                self.assertEqual(0, self.cli("render_summary.py", "demo-run", "--check").returncode)
+                res = self.render()
+                self.assertEqual(1, res.returncode, res.stdout)
+                self.assertIn(heading, res.stdout)
+                self.assertFalse(self.page.exists())
+
+    def test_a_range_of_ids_is_refused(self):
+        kept = self.summary.read_text(encoding="utf-8")
+        for cited in ("EV-3 to EV-11", "EV-3–EV-11", "EV-3 - EV-11", "EV-3–11", "EV-16/29",
+                      "EV-16, 29"):
+            with self.subTest(cited=cited):
+                self.summary.write_text(kept.replace("(EV-27)", f"({cited})", 1), encoding="utf-8")
+                res = self.render()
+                self.refused(res, "PAGE_CITES_RANGE")
+                self.assertIn(cited, res.stdout)
+
     def test_an_unclosed_region_is_refused(self):
         self.edit("<!-- /generated:risks -->", "")
         self.refused(self.render(), "SUMMARY_UNPARSEABLE")

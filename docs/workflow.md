@@ -107,8 +107,8 @@ is committed and set to `done`.
 A finished run offers to post its summary as one page in Confluence or Notion. `render_page.py`
 builds `page.md` from part 1 of the summary: the argument as written, the tree as a list, and
 evidence ids as numbers with a source list that holds no quotes, customer names or file names. It
-refuses when the summary fails its own check, has an unwritten part or cites a record that does not
-exist, and `--ready` also names any other run whose phase would block the post.
+refuses when the summary fails its own check, has an unwritten part, cites a record that does not
+exist, or cites a range of records instead of naming each one, and `--ready` also names any other run whose phase would block the post.
 
 You read the page and approve it. The run then moves to `publishing`, in which the hook asks before
 each connector write, posts the page, reads it back, and returns to `done`. The link and the page's
@@ -137,7 +137,7 @@ as the one who decided.
 ## What each gate checks mechanically
 
 Before every gate the run executes `validate_run.py`, which must exit 0. Across the library the
-tool can raise 71 named problem codes, among them: a citation to a record that does not exist,
+tool can raise 72 named problem codes, among them: a citation to a record that does not exist,
 an opportunity with no evidence that is not flagged as unsupported, inference cited as evidence,
 an opportunity with no disposition after Gate 3, an undisposed market gap, a node whose text does
 not fit the diagram, and a person's name or email address in a record.
