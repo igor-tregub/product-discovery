@@ -1,6 +1,6 @@
 ---
 name: discovery-critique
-description: Adversarially review a Product Discovery recommendation — attack the reasoning, test for evidence sampling bias, and state what would have to be true for it to be wrong. Use when discovery-run dispatches the red-team pass before the summary is written.
+description: Attack a product recommendation, PRD or proposal, testing its evidence, reasoning, missing alternatives and riskiest assumption. Use when a PM asks to critique, challenge or red-team a product decision document, or when discovery-run dispatches the red-team pass before the summary is written.
 ---
 
 # Discovery Critique

@@ -1,6 +1,6 @@
 ---
 name: discovery-feedback
-description: Collect and synthesise internal customer feedback for a Product Discovery run from Jira, Confluence, Google Drive, ProductBoard, Gong, HubSpot or any other connected source into a cited evidence ledger. Use when discovery-run dispatches feedback collection or ingests a feedback input file.
+description: Turn customer feedback into themes backed by exact quotes. Use when a PM uploads or pastes support tickets, call notes, survey answers or a feedback export and wants to know what customers are saying, or when discovery-run dispatches feedback collection or ingests a feedback input file.
 ---
 
 # Discovery Feedback Collection

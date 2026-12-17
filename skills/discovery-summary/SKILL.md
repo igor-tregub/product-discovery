@@ -1,6 +1,6 @@
 ---
 name: discovery-summary
-description: Write the final Product Discovery summary — a generated outcome, tree and shortlist, then the argument for the selection, the top three alternatives, the risks, and the tasks that validate and mitigate them. Use when discovery-run reaches the summary phase of a discovery run.
+description: Turn finished product research or discovery notes into a one-page case for a decision, with the choice, why the alternatives lost, risks and next tests. Use when a PM asks to write up a product decision, or when discovery-run reaches the summary phase. Not for summarising emails, meetings, articles or other documents.
 allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/*")
 ---
 

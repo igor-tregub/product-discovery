@@ -23,6 +23,12 @@ variable, wherever the dispatch mentions a script or schema. Also tell it to rea
 
 ## Start or resume
 
+**If this session has no tool that starts a subagent, stop before creating anything.** That is the
+case in a claude.ai chat. Say that the full run needs Claude Code, because it gives research, critique
+and audit to separate agents and guards your connected tools while it collects. Then name the five
+skills that work here on pasted or uploaded material: feedback, market research, solution, critique
+and summary.
+
 1. If the PM named an existing slug, or a run folder matches their topic, read `state.json` and
    follow [references/gates.md](references/gates.md) resume rules. Say where things stand. Asking for
    the demo is not resuming one: see [references/quick-mode.md](references/quick-mode.md). If they

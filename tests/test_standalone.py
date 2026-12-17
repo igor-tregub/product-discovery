@@ -79,5 +79,46 @@ class TestOnItsOwn(SkillText):
                     self.assertNotIn(leak, section)
 
 
+class TestStartingOnTheRightRequest(SkillText):
+    """claude.ai and Claude Code both choose a skill from its description alone."""
+
+    def description(self, name):
+        front = self.read(f"{name}/SKILL.md").split("---")[1]
+        found = re.findall(r"^description: (.*)$", front, re.M)
+        self.assertEqual(1, len(found), name)
+        return found[0]
+
+    def test_every_description_is_one_claude_ai_accepts(self):
+        for skill in sorted(p.parent.name for p in SKILLS.glob("*/SKILL.md")):
+            with self.subTest(skill=skill):
+                text = self.description(skill)
+                self.assertLessEqual(len(text), 1024)
+                self.assertNotIn(": ", text, "breaks the unquoted YAML value")
+                self.assertNotIn(" #", text, "starts a YAML comment")
+
+    def test_the_five_cover_both_uses(self):
+        for name in FIVE:
+            with self.subTest(skill=name):
+                text = self.description(name)
+                self.assertIn("Use when a PM", text)
+                self.assertIn("or when discovery-run", text)
+
+    def test_summary_turns_ordinary_summaries_away(self):
+        self.assertIn("Not for summarising emails", self.description("discovery-summary"))
+
+    def test_the_full_run_stops_where_it_cannot_work_and_names_the_five(self):
+        start = self.read("discovery-run/SKILL.md").split("## Start or resume")[1].split("\n1. ")[0]
+        flat = " ".join(start.split())
+        self.assertIn("before creating anything", flat)
+        self.assertIn("subagent", flat)
+        for word in ("feedback", "market research", "solution", "critique", "summary"):
+            self.assertIn(word, flat)
+
+    def test_the_audit_says_it_needs_a_run(self):
+        intro = " ".join(self.read("discovery-audit/SKILL.md").split("\n## ")[0].split())
+        self.assertIn("needs a run", intro)
+        self.assertIn("discovery-critique", intro)
+
+
 if __name__ == "__main__":
     unittest.main()

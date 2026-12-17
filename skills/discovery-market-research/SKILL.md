@@ -1,6 +1,6 @@
 ---
 name: discovery-market-research
-description: Research competitive products, observable competitor roadmap signals, and industry trends for a Product Discovery run, producing citation-backed evidence records. Use when discovery-run dispatches market research or ingests a market-research input file.
+description: Research competing products, observable competitor roadmap signals and industry trends, with a link and date for every finding. Use when a PM asks what competitors offer or where their own product is behind, or when discovery-run dispatches market research or ingests a market-research input file.
 ---
 
 # Discovery Market Research

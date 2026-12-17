@@ -1,6 +1,6 @@
 ---
 name: discovery-solution
-description: Define solution options for opportunities in a Product Discovery tree — thin feasibility sketches for every opportunity, then deep design for a shortlist — grounded in your product's docs and the capabilities and constraints in the brief's Product context, the counterparty platform's own documentation, and specs the PM dropped into the run. Use when discovery-run dispatches solutioning or ingests a solutioning input file.
+description: Propose and compare product solutions for a customer problem, with feasibility, effort and assumptions to test. Use when a PM brings a product problem or opportunity and wants options, or when discovery-run dispatches solutioning or ingests a solutioning input file.
 ---
 
 # Discovery Solutioning
